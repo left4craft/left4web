@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import PropTypes from 'prop-types';
 import { useEffect, useState } from 'react';
 import { FaDiscord } from 'react-icons/fa';
@@ -303,17 +302,14 @@ export function Homepage(props) {
 							</div>
 						</div>
 						<div className="px-5 inline-flex rounded-md">
-							<div className="cursor-pointer">
-								<Link href="https://discord.left4craft.org" className="relative flex flex-col items-center group" passHref legacyBehavior>
-									<div
-										id="l4c-discord"
-										className="bg-dark hover:bg-light py-3 px-4 rounded-lg text-lg text-white font-bold uppercase mt-10 transition ease-in duration-200 flex items-center gap-1"
-									>
-										<FaDiscord />
-										Discord
-									</div>
-								</Link>
-							</div>
+							<a
+								id="l4c-discord"
+								href="https://l4c.link/discord"
+								className="bg-dark hover:bg-light py-3 px-4 rounded-lg text-lg text-white font-bold uppercase mt-10 transition ease-in duration-200 flex items-center gap-1"
+							>
+								<FaDiscord />
+								Discord
+							</a>
 						</div>
 					</div>
 				</div>
