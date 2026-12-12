@@ -1,5 +1,4 @@
 /* eslint-disable sort-keys */
-import Head from 'next/head';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import Carousel from 'react-multi-carousel';
@@ -135,20 +134,23 @@ export default function ProductPage(props) {
 					</div>
 				)}
 			</Modal>
-			<Head>
-				<title>Left4Craft | Shop</title>
-				<meta name="title" content="Left4Craft | Shop" />
-				<meta name="og:title" content="Left4Craft | Shop" />
-				<meta name="twitter:title" content="Left4Craft | Shop" />
-			</Head>
 			<Navbar />
 			<Profile loading={loading} session={session} signIn={signIn} signOut={signOut} />
-			<Hero title="Shop" />
+			<Hero title="Lifetime Ranks & Cosmetics" />
 
 			{Object.keys(props.stripe_products).map((category) => (
 				<div key={category} className="container mx-auto my-8 px-4 sm:px-6 lg:px-8 xl:px-24">
 					<h2 className="text-white font-bold text-4xl my-8">{category}</h2>
-					<Carousel arrows={!selected} swipeable={true} draggable={true} showDots={true} keyBoardControl={true} responsive={responsive}>
+					<Carousel
+						ssr
+						deviceType="mobile"
+						arrows={!selected}
+						swipeable={true}
+						draggable={true}
+						showDots={true}
+						keyBoardControl={true}
+						responsive={responsive}
+					>
 						{props.stripe_products[category].map((product) => (
 							<ProductCard
 								key={product.id}

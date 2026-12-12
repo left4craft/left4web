@@ -1,4 +1,3 @@
-import Head from 'next/head';
 import Router from 'next/router';
 import { useEffect, useState } from 'react';
 import { FaExternalLinkAlt, FaSpinner } from 'react-icons/fa';
@@ -60,12 +59,6 @@ export default function Vote() {
 
 	return (
 		<div>
-			<Head>
-				<title>Left4Craft | Vote</title>
-				<meta name="title" content="Left4Craft | Vote" />
-				<meta name="og:title" content="Left4Craft | Vote" />
-				<meta name="twitter:title" content="Left4Craft | Vote" />
-			</Head>
 			<Navbar />
 			<Hero title="Vote" />
 			<div className="text-white bg-dark">
@@ -126,11 +119,11 @@ export default function Vote() {
 						<div>
 							<div className="bg-light shadow-md mx-4 sm:mx-16 p-4 sm:p-8 max-w rounded-lg grid grid-cols-1 gap-6">
 								<div className="text-gray-300">
-									<h6 className="text-white text-lg font-semibold">Why vote?</h6>
+									<h2 className="text-white text-lg font-semibold">Why vote?</h2>
 									<p>Voting grants in-game rewards and helps Left4Craft expand its community.</p>
 								</div>
 								<div className="text-gray-300">
-									<h6 className="text-white text-lg font-semibold">Rewards</h6>
+									<h2 className="text-white text-lg font-semibold">Rewards</h2>
 									<p>You are given $100 in-game when you vote.</p>
 								</div>
 							</div>

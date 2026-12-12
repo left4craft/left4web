@@ -1,4 +1,3 @@
-import Head from 'next/head';
 import Link from 'next/link';
 import PropTypes from 'prop-types';
 import { useEffect, useState } from 'react';
@@ -49,12 +48,6 @@ export default function Bans({ data, success, type }) {
 	if (success === undefined) {
 		return (
 			<div>
-				<Head>
-					<title>Left4Craft | Bans</title>
-					<meta name="title" content="Left4Craft | Bans" />
-					<meta name="og:title" content="Left4Craft | Bans" />
-					<meta name="twitter:title" content="Left4Craft | Bans" />
-				</Head>
 				<Navbar />
 				<Hero title="Punishments" />
 				<div className="text-white text-center text-4xl bg-dark font-bold">
@@ -76,12 +69,6 @@ export default function Bans({ data, success, type }) {
 	} else if (success === false) {
 		return (
 			<div>
-				<Head>
-					<title>Left4Craft | Bans</title>
-					<meta name="title" content="Left4Craft | Bans" />
-					<meta name="og:title" content="Left4Craft | Bans" />
-					<meta name="twitter:title" content="Left4Craft | Bans" />
-				</Head>
 				<Navbar />
 				<Hero title="Punishments" />
 				<div className="text-white text-center text-4xl bg-dark font-bold">
@@ -108,12 +95,6 @@ export default function Bans({ data, success, type }) {
 	}
 	return (
 		<div>
-			<Head>
-				<title>Left4Craft | Bans</title>
-				<meta name="title" content="Left4Craft | Bans" />
-				<meta name="og:title" content="Left4Craft | Bans" />
-				<meta name="twitter:title" content="Left4Craft | Bans" />
-			</Head>
 			<Navbar />
 			<Hero title="Punishments" />
 			<div className="text-white text-center text-4xl bg-dark font-bold">

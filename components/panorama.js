@@ -1,120 +1,47 @@
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import PropTypes from 'prop-types';
-import { useEffect } from 'react';
-import { BoxGeometry, ImageLoader, MathUtils, Mesh, MeshBasicMaterial, Texture } from 'three';
+import Image from 'next/image';
+import { useEffect, useRef } from 'react';
 
-let lon = 180;
-let lat = -15;
-let phi = 0;
-let theta = 0;
-
-// Loads the skybox texture and applies it to the scene.
-function SkyBox(props) {
-	const { gl, camera, scene } = useThree();
-
+// The original cubemap, viewed from inside. The horizontal rotation runs
+// on the compositor. Scrolling changes only the camera's vertical angle.
+export function Panorama() {
+	const camera = useRef(null);
 	useEffect(() => {
-		const textures = getTexturesFromAtlasFile('/images/panorama.png', 6, props.setLoaded);
-
-		const materials = [];
-		for (let i = 0; i < 6; i++) {
-			materials.push(new MeshBasicMaterial({ map: textures[i] }));
+		const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+		function tilt() {
+			const range = document.documentElement.scrollHeight - window.innerHeight;
+			const fraction = range > 0 ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
+			camera.current.style.setProperty('--pitch', motion.matches ? '-25deg' : `${-25 + 40 * fraction}deg`);
 		}
-
-		const skyBox = new Mesh(new BoxGeometry(1, 1, 1), materials);
-		skyBox.geometry.scale(1, 1, -1);
-		scene.add(skyBox);
-
-		camera.position.z = 0.01;
-
-		window.addEventListener('scroll', listenToScroll);
-		window.addEventListener('resize', onWindowResize);
-		listenToScroll();
-		onWindowResize();
-
-		// clean up useEffect stuff on unmount
+		tilt();
+		window.addEventListener('scroll', tilt, { passive: true });
+		window.addEventListener('resize', tilt);
+		motion.addEventListener('change', tilt);
 		return () => {
-			scene.remove(skyBox);
-			window.removeEventListener('scroll', listenToScroll);
-			window.removeEventListener('resize', onWindowResize);
+			window.removeEventListener('scroll', tilt);
+			window.removeEventListener('resize', tilt);
+			motion.removeEventListener('change', tilt);
 		};
 	}, []);
 
-	function getTexturesFromAtlasFile(atlasImgUrl, tilesNum, setLoaded) {
-		const textures = [];
-
-		for (let i = 0; i < tilesNum; i++) {
-			textures[i] = new Texture();
-		}
-
-		new ImageLoader().load(atlasImgUrl, (image) => {
-			let canvas, context;
-			const tileWidth = image.height;
-
-			for (let i = 0; i < textures.length; i++) {
-				canvas = document.createElement('canvas');
-				context = canvas.getContext('2d');
-				canvas.height = tileWidth;
-				canvas.width = tileWidth;
-				context.drawImage(image, tileWidth * i, 0, tileWidth, tileWidth, 0, 0, tileWidth, tileWidth);
-				textures[i].image = canvas;
-				textures[i].needsUpdate = true;
-			}
-			setLoaded(true);
-		});
-		return textures;
-	}
-
-	function listenToScroll() {
-		const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
-		const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-
-		let scrolled = winScroll / height;
-
-		// edge case when there is no scroll bar
-		if (isNaN(scrolled)) {
-			scrolled = 0;
-		}
-
-		lat = -25 + 40 * scrolled;
-	}
-
-	function onWindowResize() {
-		camera.aspect = window.innerWidth / window.innerHeight;
-		camera.updateProjectionMatrix();
-	}
-
-	// eslint-disable-next-line no-unused-vars
-	useFrame((state, delta) => {
-		lon += 0.03;
-
-		lat = Math.max(-85, Math.min(85, lat));
-		phi = MathUtils.degToRad(90 - lat);
-		theta = MathUtils.degToRad(lon);
-
-		const x = 500 * Math.sin(phi) * Math.cos(theta);
-		const y = 500 * Math.cos(phi);
-		const z = 500 * Math.sin(phi) * Math.sin(theta);
-
-		camera.lookAt(x, y, z);
-		gl.render(scene, camera);
-	});
-	return null;
-}
-
-export function Panorama(props) {
-	// use <Canvas linear> instead of <Canvas> to fix color mapping issues with react-three-fiber
 	return (
-		<>
-			<Canvas linear>
-				<SkyBox loaded={props.loaded} setLoaded={props.setLoaded} />
-			</Canvas>
-		</>
+		<div className="panorama" aria-hidden="true" ref={camera}>
+			{[3, 5, 0, 2, 1, 4].map((side) => (
+				<div className="panorama-side" key={side}>
+					<div className="camera">
+						<div className="skybox">
+							<Image
+								src={`/images/panorama/${side}.webp`}
+								width={1000}
+								height={1000}
+								className={`face-${side}`}
+								alt=""
+								loading="eager"
+								fetchPriority={side === 3 || side === 5 ? 'high' : 'low'}
+							/>
+						</div>
+					</div>
+				</div>
+			))}
+		</div>
 	);
 }
-
-Panorama.propTypes = {
-	loaded: PropTypes.bool,
-	setLoaded: PropTypes.func
-};
-
-SkyBox.propTypes = { setLoaded: PropTypes.func };

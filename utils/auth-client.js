@@ -7,7 +7,7 @@ export const { useSession } = authClient;
 
 // Matches the call sites that used next-auth's signIn()/signOut()
 export function signIn() {
-	window.location.href = '/login';
+	window.location.href = `/login?callbackUrl=${encodeURIComponent(window.location.pathname + window.location.search)}`;
 }
 
 export function signOut() {

@@ -1,9 +1,9 @@
-import Head from 'next/head';
 import Link from 'next/link';
 import PropTypes from 'prop-types';
 import { useState } from 'react';
 import { Footer } from '../../components/footer';
 import { Hero } from '../../components/hero';
+import { discord } from '../../components/join';
 import { Navbar } from '../../components/navbar';
 import { Profile } from '../../components/profile';
 import { SubscriptionCard } from '../../components/subscription_card';
@@ -18,73 +18,73 @@ export default function Shop(props) {
 
 	return (
 		<div>
-			<Head>
-				<title>Left4Craft | Shop</title>
-				<meta name="title" content="Left4Craft | Shop" />
-				<meta name="og:title" content="Left4Craft | Shop" />
-				<meta name="twitter:title" content="Left4Craft | Shop" />
-			</Head>
 			<Navbar />
 			<Profile loading={loading} session={session} signIn={signIn} signOut={signOut} />
 
 			<Hero title="Shop" />
 
-			<div className="text-white text-center text-4xl bg-dark font-bold">
-				<div className="h-8" />
-				<h2>Ranks</h2>
-			</div>
-
-			<div className="text-white text-center text-l bg-dark p-8">
-				<p>
-					Left4Craft has been around for over 8 years, and the best way to support its continued growth is by purchasing a recurring rank.
-					<br />
-					All players get a 1 month free trial on their first subscription.
-				</p>
-				<div className="h-8" />
-			</div>
-
-			<div className="flex justify-center bg-dark">
-				<div className="relative inline-block w-10 mr-2 align-middle select-none">
-					<input
-						type="checkbox"
-						name="toggle"
-						onClick={() => setAnnual(!isAnnual)}
-						id="Annual"
-						className="checked:bg-primary outline-none focus:outline-none right-4 checked:right-0 duration-200 ease-in absolute block w-6 h-6 rounded-full bg-light border-4 appearance-none cursor-pointer"
-					/>
-					<label htmlFor="Annual" className="block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer"></label>
+			<main className="craft-wrap pt-8">
+				<div className="text-center text-white">
+					<h2 className="text-3xl font-bold">Server ranks</h2>
+					<p className="max-w-xl mx-auto mt-4 leading-relaxed text-gray-300">
+						Left4Craft has been free to play since 2013. A rank helps pay for hosting and gives you extra perks.
+					</p>
+					<p className="mt-3 text-sm text-gray-300">
+						First subscription on a Minecraft account? Get a 30-day free trial. Ranks renew automatically until you cancel.
+					</p>
+					<Link href="/shop/products" className="mt-4 inline-block text-white underline underline-offset-4">
+						Lifetime ranks and cosmetics
+					</Link>
 				</div>
-				<span className="text-gray-400 font-medium align-middle">
-					<b>Annual Billing</b> (save 20%)
-				</span>
-			</div>
-			<div className="flex flex-wrap bg-dark justify-center">
-				{props.stripe_subscriptions.map((rank) => (
-					<SubscriptionCard key={rank.name} rank={rank} annual={isAnnual} />
-				))}
-			</div>
-			<OnlineTime />
-			<div className="bg-primary bg-grass-pattern bg-repeat bg-fixed animate-pan motion-reduce:animate-none py-20 px-4 text-white">
+
+				{props.stripe_subscriptions.length ? (
+					<>
+						<div className="flex justify-center my-8">
+							<div className="requires-js inline-flex gap-1 rounded-xl p-1 bg-light">
+								{['Monthly', 'Annual'].map((label, i) => (
+									<button
+										type="button"
+										key={label}
+										aria-pressed={isAnnual === (i === 1)}
+										onClick={() => setAnnual(i === 1)}
+										className="py-3 px-6 text-sm font-bold text-white rounded-lg aria-pressed:bg-primary"
+									>
+										{label}
+									</button>
+								))}
+							</div>
+						</div>
+						<div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+							{props.stripe_subscriptions.map((rank) => (
+								<SubscriptionCard key={rank.name} rank={rank} annual={isAnnual} />
+							))}
+						</div>
+					</>
+				) : (
+					<p className="my-8 text-center text-gray-300">Ranks are temporarily unavailable. Please try again later.</p>
+				)}
+				<OnlineTime />
+			</main>
+			<div className="bg-primary bg-grass-pattern bg-repeat py-16 px-4 text-white">
 				<div className="mx-auto max-w-6xl flex flex-col md:flex-row">
-					<h2 className="mr-8 w-full md:w-1/3 text-3xl font-extrabold leading-9">Frequently-asked questions</h2>
+					<h2 className="mb-8 md:pr-8 w-full md:w-1/3 text-3xl font-extrabold leading-9">Frequently asked questions</h2>
 					<dl className="w-full md:w-2/3">
 						<dt className="mb-4">
 							<h3 className="text-xl font-semibold">Why does Left4Craft need money?</h3>
 						</dt>
-						<dd className="mb-16">
+						<dd className="mb-10 text-white leading-relaxed">
 							<p>
-								Running a quality Minecraft server can be expensive in the long run. Many costs, including domain registration, website hosting, and
-								server hosting are ongoing. Subscriptions are the only way to sustainably fund Left4Craft in the long run.
+								Rank subscriptions cover ongoing costs such as server hosting, the website and domain registration. They help keep the server free to
+								join.
 							</p>
 						</dd>
 						<dt className="mb-4">
 							<h3 className="text-xl font-semibold">Is there a free trial? Can I cancel at any time?</h3>
 						</dt>
-						<dd className="mb-16">
+						<dd className="mb-10 text-white leading-relaxed">
 							<p>
-								Yes and yes. All <b>Minecraft accounts</b> (not emails) who have not subscribed before will get a free 30-day trial of any rank, after
-								which billing will begin. Subscriptions can be cancelled at any time, for any reason, including during the trial period. For full
-								details, see our{' '}
+								Each Minecraft account gets a 30-day trial on its first subscription. Billing starts at the end of the trial. You can cancel at any
+								time, including during the trial. For details, see our{' '}
 								<u>
 									<Link href="/tos">Terms of Service</Link>
 								</u>
@@ -92,15 +92,15 @@ export default function Shop(props) {
 							</p>
 						</dd>
 						<dt className="mb-4">
-							<h3 className="text-xl font-semibold">Can I buy / gift ranks for other people?</h3>
+							<h3 className="text-xl font-semibold">Can I buy a rank for someone else?</h3>
 						</dt>
-						<dd className="mb-16">
+						<dd className="mb-10 text-white leading-relaxed">
 							<p>Yes! Simply enter their Minecraft username during the checkout process. You can manage multiple active subscriptions at once.</p>
 						</dd>
 						<dt className="mb-4">
 							<h3 className="text-xl font-semibold">What are cosmetic coins and keys used for? How do I use them?</h3>
 						</dt>
-						<dd className="mb-16">
+						<dd className="mb-10 text-white leading-relaxed">
 							<p>
 								Cosmetic coins and keys can be used to obtain cosmetic items in-game such as balloons, pets, and gadgets. To open the cosmetics menu,
 								go to hub, survival, or creative and use &quot;/cosmetics&quot;. To use a key, go to hub (by the party games portal), survival spawn,
@@ -110,9 +110,17 @@ export default function Shop(props) {
 						<dt className="mb-4">
 							<h3 className="text-xl font-semibold">Where can I get help with my order?</h3>
 						</dt>
-						<dd className="mb-16">
+						<dd className="mb-10 text-white leading-relaxed">
 							<p>
-								You can reach out on the official Discord server linked in the footer of this page or email support@left4craft.org for assistance.
+								Ask for help on{' '}
+								<a className="underline" href={discord}>
+									Discord
+								</a>{' '}
+								or email{' '}
+								<a className="underline" href="mailto:support@left4craft.org">
+									support@left4craft.org
+								</a>
+								.
 							</p>
 						</dd>
 					</dl>
@@ -146,8 +154,7 @@ export async function getStaticProps() {
 		try {
 			JSON.parse(product.metadata.perks_enabled);
 			product.metadata.perks_disabled && JSON.parse(product.metadata.perks_disabled);
-		} catch (e) {
-			// console.log(e);
+		} catch {
 			continue;
 		}
 

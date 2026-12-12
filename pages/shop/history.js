@@ -1,4 +1,3 @@
-import Head from 'next/head';
 import Link from 'next/link';
 import PropTypes from 'prop-types';
 import { Footer } from '../../components/footer';
@@ -18,12 +17,6 @@ export default function HistoryPage(props) {
 	if (loading) {
 		return (
 			<>
-				<Head>
-					<title>Left4Craft | Purchase History</title>
-					<meta name="title" content="Left4Craft | Purchase History" />
-					<meta name="og:title" content="Left4Craft | Purchase History" />
-					<meta name="twitter:title" content="Left4Craft | Purchase History" />
-				</Head>
 				<Navbar />
 				<Profile loading={loading} session={session} signIn={signIn} signOut={signOut} />
 
@@ -45,12 +38,6 @@ export default function HistoryPage(props) {
 	if (!session) {
 		return (
 			<>
-				<Head>
-					<title>Left4Craft | Purchase History</title>
-					<meta name="title" content="Left4Craft | Purchase History" />
-					<meta name="og:title" content="Left4Craft | Purchase History" />
-					<meta name="twitter:title" content="Left4Craft | Purchase History" />
-				</Head>
 				<Navbar />
 				<Profile loading={loading} session={session} signIn={signIn} signOut={signOut} />
 
@@ -63,7 +50,7 @@ export default function HistoryPage(props) {
 				<div className="text-white text-center text-l bg-dark p-8">
 					You must{' '}
 					<u>
-						<Link href="/login">log in</Link>
+						<Link href={{ pathname: '/login', query: { callbackUrl: '/shop/history' } }}>log in</Link>
 					</u>{' '}
 					to view your purchase history.
 					<div className="h-8" />
@@ -75,12 +62,6 @@ export default function HistoryPage(props) {
 
 	return (
 		<div>
-			<Head>
-				<title>Left4Craft | Purchase History</title>
-				<meta name="title" content="Left4Craft | Purchase History" />
-				<meta name="og:title" content="Left4Craft | Purchase History" />
-				<meta name="twitter:title" content="Left4Craft | Purchase History" />
-			</Head>
 			<Navbar />
 			<Profile loading={loading} session={session} signIn={signIn} signOut={signOut} />
 

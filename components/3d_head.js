@@ -1,114 +1,63 @@
-import { Canvas, useFrame } from '@react-three/fiber';
 import PropTypes from 'prop-types';
-import React, { useEffect, useRef, useState } from 'react';
-import { MeshBasicMaterial, NearestFilter, TextureLoader } from 'three';
+import { useEffect, useRef } from 'react';
 
-function Box(props) {
-	// This reference will give us direct access to the mesh
-	const mesh = useRef();
-
-	useEffect(() => {
-		const loader = new TextureLoader();
-		loader.setPath(`/images/heads/${props.player}/`);
-
-		const materials = [];
-		for (const texture of ['px.png', 'nx.png', 'py.png', 'ny.png', 'pz.png', 'nz.png']) {
-			const textureMap = loader.load(texture);
-
-			// pixelated scaling to prevent blurry faces
-			textureMap.magFilter = NearestFilter;
-
-			materials.push(new MeshBasicMaterial({ map: textureMap }));
-		}
-		mesh.current.material = materials;
-	}, []);
-
-	// Subscribe this component to the render-loop, rotate the mesh every frame
-	useFrame(() => {
-		mesh.current.rotation.y = props.rotation.x;
-		mesh.current.rotation.x = props.rotation.y;
-	});
-	// Return view, these are regular three.js elements expressed in JSX
+// A skin already contains all the faces and their overlays. One texture
+// per player is enough, even for the older 64x32 skin format.
+export function PlayerHead({ player }) {
 	return (
-		<mesh ref={mesh} scale={props.scale}>
-			{/* onClick={event => setActive(!active)}
-			onPointerOver={event => setHover(true)}
-			onPointerOut={event => setHover(false)}> */}
-			<boxGeometry args={[1, 1, 1]} />
-			<meshStandardMaterial color="black" />
-		</mesh>
-	);
-}
-
-Box.propTypes = {
-	player: PropTypes.string,
-	rotation: PropTypes.object,
-	scale: PropTypes.number
-};
-
-export function PlayerHead(props) {
-	// store the HTML element to be able to extract its position
-	const [headElem, setHeadElem] = useState(null);
-
-	const [rotation, setRotation] = useState({
-		x: 0,
-		y: 0
-	});
-
-	// whenever mouse position or scroll changes, update direction
-	// the head is facing
-	useEffect(() => {
-		if (headElem !== null) {
-			const bound = headElem.getBoundingClientRect();
-			const headX = (bound.left + bound.right) / 2;
-			const headY = (bound.top + bound.bottom) / 2;
-
-			let xRot = (2 * (props.mousePos.x - headX)) / document.body.clientWidth;
-			let yRot = (2 * (props.mousePos.y - props.scroll - headY)) / window.innerHeight;
-
-			// make sure head isn't rotated too far
-			if (Math.abs(xRot) > 0.6) {
-				xRot = Math.sign(xRot) * 0.6;
-			}
-			if (Math.abs(yRot) > 0.6) {
-				yRot = Math.sign(yRot) * 0.6;
-			}
-
-			// console.log((props.mousePos.x - headX) / document.body.clientWidth);
-			// console.log((props.mousePos.y - props.scroll - headY) / window.innerHeight);
-			setRotation({
-				x: xRot,
-				y: yRot
-			});
-		}
-	}, [props.mousePos, props.scroll]);
-
-	return (
-		<div
-			ref={(el) => {
-				if (el === null || headElem === el) return;
-				setHeadElem(el);
-			}}
-		>
-			<Canvas linear className="z-10">
-				<ambientLight />
-				<pointLight position={[10, 10, 10]} />
-				{/* <ambientLight />
-				<pointLight position={[10,
-					10,
-					10]} />
-				<Box position={[-1.2,
-					0,
-					0]} /> */}
-				<Box position={[0, 0, 0]} rotation={rotation} scale={props.scale} player={props.player} />
-			</Canvas>
+		<div className="player-head" aria-hidden="true" style={{ '--skin': `url('/images/heads/${player}/skin.png')` }}>
+			<span className="head-front" />
+			<span className="head-left" />
+			<span className="head-right" />
+			<span className="head-top" />
+			<span className="head-bottom" />
 		</div>
 	);
 }
 
-PlayerHead.propTypes = {
-	mousePos: PropTypes.object,
-	player: PropTypes.string,
-	scale: PropTypes.number,
-	scroll: PropTypes.number
-};
+PlayerHead.propTypes = { player: PropTypes.string };
+
+export function useHeadTracking() {
+	const group = useRef(null);
+	useEffect(() => {
+		const enabled = window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)');
+		const heads = Array.from(group.current.querySelectorAll('.player-head'));
+		const visible = new Set();
+		const observer = new IntersectionObserver((entries) => {
+			for (const entry of entries) {
+				if (entry.isIntersecting) visible.add(entry.target);
+				else visible.delete(entry.target);
+			}
+			if (pointer && visible.size && enabled.matches && !frame) frame = requestAnimationFrame(update);
+		});
+		for (const head of heads) observer.observe(head);
+		let frame;
+		let pointer;
+		function update() {
+			frame = null;
+			const active = [...visible];
+			const bounds = active.map((head) => head.getBoundingClientRect());
+			bounds.forEach(({ top, bottom, left, width, height }, index) => {
+				if (bottom < 0 || top > window.innerHeight) return;
+				const yaw = (pointer.clientX - left - width / 2) / window.innerWidth;
+				const pitch = (top + height / 2 - pointer.clientY) / window.innerHeight;
+				const angle = (value) => Math.max(-34, Math.min(34, value * 75));
+				active[index].style.setProperty('--aim', `rotateX(${angle(pitch)}deg) rotateY(${angle(yaw)}deg)`);
+			});
+		}
+		function track(event) {
+			if (!enabled.matches) return;
+			if (event.type === 'pointermove') pointer = { clientX: event.clientX, clientY: event.clientY };
+			if (pointer && visible.size && !frame) frame = requestAnimationFrame(update);
+		}
+		window.addEventListener('pointermove', track);
+		window.addEventListener('scroll', track, { passive: true });
+		return () => {
+			observer.disconnect();
+			cancelAnimationFrame(frame);
+			window.removeEventListener('pointermove', track);
+			window.removeEventListener('scroll', track);
+		};
+	}, []);
+	return group;
+}

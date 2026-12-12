@@ -1,4 +1,3 @@
-import Head from 'next/head';
 import Link from 'next/link';
 import { Footer } from '../components/footer';
 import { Hero } from '../components/hero';
@@ -7,18 +6,12 @@ import { Navbar } from '../components/navbar';
 export default function Terms() {
 	return (
 		<div>
-			<Head>
-				<title>Left4Craft | Terms</title>
-				<meta name="title" content="Left4Craft | Terms" />
-				<meta name="og:title" content="Left4Craft | Terms" />
-				<meta name="twitter:title" content="Left4Craft | Terms" />
-			</Head>
 			<Navbar />
 			<Hero title="Terms" />
 			<div className="text-white bg-dark center flex justify-center items-center">
 				<div className="max-w-4xl p-8">
 					<div className="text-center text-4xl font-bold p-8">
-						<h1>Terms and Conditions</h1>
+						<h2>Terms and Conditions</h2>
 					</div>
 					<p>Welcome to Left4Craft!</p>
 					<br />
@@ -46,7 +39,7 @@ export default function Terms() {
 					</p>
 
 					<div className="text-center text-2xl font-bold p-4">
-						<h1>Purchases</h1>
+						<h2>Purchases</h2>
 					</div>
 					<p>
 						You must be at least 18 years old to make a purchase. You may make a purchase on behalf of someone else by specifying their Minecraft
@@ -74,7 +67,7 @@ export default function Terms() {
 					</p>
 
 					<div className="text-center text-2xl font-bold p-4">
-						<h1>Cookies</h1>
+						<h2>Cookies</h2>
 					</div>
 					<p>
 						We employ the use of cookies. By accessing Left4Craft, you agreed to use cookies in agreement with the Left4Craft&quot;s Privacy Policy.
@@ -86,7 +79,7 @@ export default function Terms() {
 					</p>
 
 					<div className="text-center text-2xl font-bold p-4">
-						<h1>License</h1>
+						<h2>License</h2>
 					</div>
 
 					<p>
@@ -137,7 +130,7 @@ export default function Terms() {
 					</p>
 
 					<div className="text-center text-2xl font-bold p-4">
-						<h1>Hyperlinking to our Content</h1>
+						<h2>Hyperlinking to our Content</h2>
 					</div>
 
 					<p>The following organizations may link to our Website without prior written approval:</p>
@@ -205,7 +198,7 @@ export default function Terms() {
 					<p>No use of Left4Craft&apos;s logo or other artwork will be allowed for linking absent a trademark license agreement.</p>
 
 					<div className="text-center text-2xl font-bold p-4">
-						<h1>iFrames</h1>
+						<h2>iFrames</h2>
 					</div>
 
 					<p>
@@ -214,7 +207,7 @@ export default function Terms() {
 					</p>
 
 					<div className="text-center text-2xl font-bold p-4">
-						<h1>Content Liability</h1>
+						<h2>Content Liability</h2>
 					</div>
 
 					<p>
@@ -224,7 +217,7 @@ export default function Terms() {
 					</p>
 
 					<div className="text-center text-2xl font-bold p-4">
-						<h1>Reservation of Rights</h1>
+						<h2>Reservation of Rights</h2>
 					</div>
 
 					<p>
@@ -234,7 +227,7 @@ export default function Terms() {
 					</p>
 
 					<div className="text-center text-2xl font-bold p-4">
-						<h1>Removal of Links from Our Website</h1>
+						<h2>Removal of Links from Our Website</h2>
 					</div>
 
 					<p>
@@ -248,7 +241,7 @@ export default function Terms() {
 					</p>
 
 					<div className="text-center text-2xl font-bold p-4">
-						<h1>Disclaimer</h1>
+						<h2>Disclaimer</h2>
 					</div>
 
 					<p>

@@ -1,4 +1,3 @@
-import Head from 'next/head';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -29,12 +28,6 @@ export default function Shop() {
 	if (loading) {
 		return (
 			<>
-				<Head>
-					<title>Left4Craft | Subscribe</title>
-					<meta name="title" content="Left4Craft | Subscribe" />
-					<meta name="og:title" content="Left4Craft | Subscribe" />
-					<meta name="twitter:title" content="Left4Craft | Subscribe" />
-				</Head>
 				<Navbar />
 				<Profile loading={loading} session={session} signIn={signIn} signOut={signOut} />
 
@@ -56,12 +49,6 @@ export default function Shop() {
 	if (!name || !price || !price_id) {
 		return (
 			<>
-				<Head>
-					<title>Left4Craft | Subscribe</title>
-					<meta name="title" content="Left4Craft | Subscribe" />
-					<meta name="og:title" content="Left4Craft | Subscribe" />
-					<meta name="twitter:title" content="Left4Craft | Subscribe" />
-				</Head>
 				<Navbar />
 				<Profile loading={loading} session={session} signIn={signIn} signOut={signOut} />
 
@@ -85,12 +72,6 @@ export default function Shop() {
 	if (!session) {
 		return (
 			<>
-				<Head>
-					<title>Left4Craft | Subscribe</title>
-					<meta name="title" content="Left4Craft | Subscribe" />
-					<meta name="og:title" content="Left4Craft | Subscribe" />
-					<meta name="twitter:title" content="Left4Craft | Subscribe" />
-				</Head>
 				<Navbar />
 				<Profile loading={loading} session={session} signIn={signIn} signOut={signOut} />
 
@@ -103,7 +84,7 @@ export default function Shop() {
 				<div className="text-white text-center text-l bg-dark p-8">
 					You must{' '}
 					<u>
-						<Link href="/login">log in</Link>
+						<Link href={{ pathname: '/login', query: { callbackUrl: router.asPath } }}>log in</Link>
 					</u>{' '}
 					to check out.
 					<div className="h-8" />
@@ -115,12 +96,6 @@ export default function Shop() {
 
 	return (
 		<div>
-			<Head>
-				<title>Left4Craft | Subscribe</title>
-				<meta name="title" content="Left4Craft | Subscribe" />
-				<meta name="og:title" content="Left4Craft | Subscribe" />
-				<meta name="twitter:title" content="Left4Craft | Subscribe" />
-			</Head>
 			<Navbar />
 			<Profile loading={loading} session={session} signIn={signIn} signOut={signOut} />
 

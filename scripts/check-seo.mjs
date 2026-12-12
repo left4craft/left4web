@@ -1,0 +1,41 @@
+// Run after next build. Inspect the actual crawler-visible output, without hydration.
+import assert from 'node:assert/strict';
+import { globSync, readFileSync } from 'node:fs';
+
+const origin = 'https://www.left4craft.org';
+const folder = '.next/server/pages';
+const sitemap = readFileSync('public/sitemap.xml', 'utf8');
+const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => url);
+const titles = new Set();
+const descriptions = new Set();
+const published = [];
+
+assert.ok(readFileSync('public/robots.txt', 'utf8').includes(`Sitemap: ${origin}/sitemap.xml`));
+assert.ok(urls.includes(`${origin}/`));
+
+for (const file of globSync('**/*.html', { cwd: folder })) {
+	const html = readFileSync(`${folder}/${file}`, 'utf8');
+	const head = html.split('</head>')[0];
+	const url = origin + (file === 'index.html' ? '/' : `/${file.slice(0, -5)}`);
+	if (head.includes('name="robots" content="noindex"')) {
+		assert.ok(!head.includes('rel="canonical"'), file);
+		continue;
+	}
+
+	published.push(url);
+	const title = head.match(/<title[^>]*>([^<]+)<\/title>/)?.[1];
+	const description = head.match(/name="description" content="([^"]+)"/)?.[1];
+	assert.ok(title && !titles.has(title), `Missing or duplicate title on ${url}`);
+	assert.ok(description && !descriptions.has(description), `Missing or duplicate description on ${url}`);
+	titles.add(title);
+	descriptions.add(description);
+
+	assert.equal(html.match(/<h1\b/g)?.length, 1, url);
+	assert.equal(head.match(/rel="canonical"/g)?.length, 1, url);
+	assert.ok(head.includes(`rel="canonical" href="${url}"`), url);
+	assert.ok(head.includes(`property="og:url" content="${url}"`), url);
+	assert.ok(head.includes(`property="og:image" content="${origin}/`), url);
+}
+
+assert.deepEqual(published.sort(), urls.sort(), 'Sitemap must match the indexable static pages');
+console.log(`Verified ${published.length} indexable pages and the sitemap.`);

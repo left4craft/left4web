@@ -35,3 +35,6 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: npm run build
+
+      - name: Check rendered SEO metadata and sitemap
+        run: node scripts/check-seo.mjs

@@ -1,4 +1,3 @@
-import Head from 'next/head';
 import { Footer } from '../../components/footer';
 import { Hero } from '../../components/hero';
 import { Navbar } from '../../components/navbar';
@@ -6,12 +5,6 @@ import { Navbar } from '../../components/navbar';
 export default function VoteFinished() {
 	return (
 		<div>
-			<Head>
-				<title>Left4Craft | Vote</title>
-				<meta name="title" content="Left4Craft | Vote" />
-				<meta name="og:title" content="Left4Craft | Vote" />
-				<meta name="twitter:title" content="Left4Craft | Vote" />
-			</Head>
 			<Navbar />
 			<Hero title="Vote" />
 			<div className="text-white bg-dark center flex justify-center items-center">

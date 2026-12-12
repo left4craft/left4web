@@ -1,5 +1,4 @@
 import { getCookie, hasCookie } from 'cookies-next';
-import Head from 'next/head';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
@@ -36,12 +35,6 @@ export default function Shop() {
 	if (loading) {
 		return (
 			<>
-				<Head>
-					<title>Left4Craft | Subscribe</title>
-					<meta name="title" content="Left4Craft | Subscribe" />
-					<meta name="og:title" content="Left4Craft | Subscribe" />
-					<meta name="twitter:title" content="Left4Craft | Subscribe" />
-				</Head>
 				<Navbar />
 				<Profile loading={loading} session={session} signIn={signIn} signOut={signOut} />
 
@@ -63,12 +56,6 @@ export default function Shop() {
 	if (!cart || cart === '{}') {
 		return (
 			<>
-				<Head>
-					<title>Left4Craft | Subscribe</title>
-					<meta name="title" content="Left4Craft | Subscribe" />
-					<meta name="og:title" content="Left4Craft | Subscribe" />
-					<meta name="twitter:title" content="Left4Craft | Subscribe" />
-				</Head>
 				<Navbar />
 				<Profile loading={loading} session={session} signIn={signIn} signOut={signOut} />
 
@@ -96,12 +83,6 @@ export default function Shop() {
 	if (!session) {
 		return (
 			<>
-				<Head>
-					<title>Left4Craft | Subscribe</title>
-					<meta name="title" content="Left4Craft | Subscribe" />
-					<meta name="og:title" content="Left4Craft | Subscribe" />
-					<meta name="twitter:title" content="Left4Craft | Subscribe" />
-				</Head>
 				<Navbar />
 				<Profile loading={loading} session={session} signIn={signIn} signOut={signOut} />
 
@@ -114,7 +95,7 @@ export default function Shop() {
 				<div className="text-white text-center text-l bg-dark p-8">
 					You must{' '}
 					<u>
-						<Link href="/api/auth/signin">log in</Link>
+						<Link href={{ pathname: '/login', query: { callbackUrl: '/shop/products/checkout' } }}>log in</Link>
 					</u>{' '}
 					to check out.
 					<div className="h-8" />
@@ -126,12 +107,6 @@ export default function Shop() {
 
 	return (
 		<div>
-			<Head>
-				<title>Left4Craft | Subscribe</title>
-				<meta name="title" content="Left4Craft | Subscribe" />
-				<meta name="og:title" content="Left4Craft | Subscribe" />
-				<meta name="twitter:title" content="Left4Craft | Subscribe" />
-			</Head>
 			<Navbar />
 			<Profile loading={loading} session={session} signIn={signIn} signOut={signOut} />
 

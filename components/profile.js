@@ -2,127 +2,36 @@ import Image from 'next/image';
 import Link from 'next/link';
 import PropTypes from 'prop-types';
 
-export function Profile(props) {
-	if (props.loading) {
-		return (
-			<div className="shadow-lg bg-dark p-4">
-				<div className="max-w-6xl mx-auto px-2">
-					<div className="flex-row gap-4 flex items-center max-w-3xl">
-						<div className="flex-shrink-0">
-							<div className="mx-auto object-cover rounded-full h-16 w-16 bg-black" />
-						</div>
-						<div className=" flex flex-col">
-							<span className="text-gray-400 text-xs">Loading...</span>
-							<span className="text-white text-lg font-medium">Loading...</span>
-						</div>
-						<button
-							type="button"
-							onClick={props.signOut}
-							className="py-2 px-4 bg-light animate-pulse text-white w-full transition ease-in duration-200 text-center text-base font-semibold shadow-md rounded-lg"
-						>
-							Loading...
-						</button>
-					</div>
-				</div>
-			</div>
-		);
-	}
-
-	if (props.session) {
-		return (
-			<div className="shadow-lg bg-dark p-4">
-				<div className="max-w-6xl mx-auto px-2">
-					<div className="flex-row items-center gap-4 flex max-w-3xl ">
-						<div className="flex-shrink-0">
-							<Image height={64} width={64} className="mx-auto object-cover rounded-full" alt="profile" src={props.session.user.image} />
-						</div>
-						<div className="flex flex-col">
-							<span className="text-gray-400 text-xs">Logged in as</span>
-							<span className="text-white text-lg font-medium">{props.session.user.email}</span>
-						</div>
-						<button
-							type="button"
-							onClick={redirect_to_manage}
-							className="hidden md:block py-2 px-4 bg-primary hover:bg-secondary text-white w-full transition ease-in duration-200 text-center text-base font-semibold shadow-md rounded-lg focus:bg-light focus:animate-pulse"
-						>
-							Manage Subscriptions
-						</button>
-						<Link href="/shop/history" passHref legacyBehavior>
-							<button
-								type="button"
-								className="hidden md:block py-2 px-4 bg-primary hover:bg-secondary text-white w-full transition ease-in duration-200 text-center text-base font-semibold shadow-md rounded-lg focus:bg-light focus:animate-pulse"
-							>
-								Purchase History
-							</button>
+export function Profile({ loading, session, signIn, signOut }) {
+	return (
+		<div className="border-b border-white/10 text-white text-sm font-semibold">
+			<div className="craft-wrap flex min-h-14 gap-x-5 gap-y-3 py-2 items-center justify-end flex-wrap">
+				{loading ? (
+					<span className="sr-only">Checking account…</span>
+				) : session ? (
+					<>
+						<span className="mr-auto flex items-center gap-3 break-all">
+							{session.user.image && <Image height={32} width={32} className="rounded-full" alt="" src={session.user.image} />}
+							{session.user.email}
+						</span>
+						<a href="/api/subscribe/manage" className="hover:underline">
+							Manage subscriptions
+						</a>
+						<Link href="/shop/history" className="hover:underline">
+							Purchase history
 						</Link>
-						<button
-							type="button"
-							onClick={props.signOut}
-							className="hidden md:block py-2 px-4 bg-primary hover:bg-secondary text-white w-full transition ease-in duration-200 text-center text-base font-semibold shadow-md rounded-lg focus:bg-light focus:animate-pulse"
-						>
-							Log Out
+						<button type="button" className="hover:underline py-2" onClick={signOut}>
+							Log out
 						</button>
-					</div>
-					<div className="md:hidden pt-4 flex-row items-center gap-4 flex max-w-3xl ">
-						<button
-							type="button"
-							onClick={redirect_to_manage}
-							className="py-2 px-4  bg-primary hover:bg-secondary text-white w-full transition ease-in duration-200 text-center text-base font-semibold shadow-md rounded-lg focus:bg-light focus:animate-pulse"
-						>
-							Manage Subscriptions
-						</button>
-					</div>
-					<Link href="/shop/history" passHref legacyBehavior>
-						<div className="md:hidden pt-4 flex-row items-center gap-4 flex max-w-3xl ">
-							<button
-								type="button"
-								onClick={redirect_to_manage}
-								className="py-2 px-4 bg-primary hover:bg-secondary text-white w-full transition ease-in duration-200 text-center text-base font-semibold shadow-md rounded-lg focus:bg-light focus:animate-pulse"
-							>
-								Purchase History
-							</button>
-						</div>
-					</Link>
-					<div className="md:hidden pt-4 flex-row items-center gap-4 flex max-w-3xl ">
-						<button
-							type="button"
-							onClick={props.signOut}
-							className="py-2 px-4 bg-primary hover:bg-secondary text-white w-full transition ease-in duration-200 text-center text-base font-semibold shadow-md rounded-lg focus:bg-light focus:animate-pulse"
-						>
-							Log Out
-						</button>
-					</div>
-				</div>
+					</>
+				) : (
+					<button type="button" className="hover:underline py-2 text-white bg-primary hover:bg-secondary rounded-lg px-5" onClick={signIn}>
+						Log In
+					</button>
+				)}
 			</div>
-		);
-	} else {
-		return (
-			<div className="shadow-lg bg-dark p-4">
-				<div className="max-w-6xl mx-auto px-2">
-					<div className="flex-row gap-4 flex items-center max-w-3xl">
-						<div className="flex-shrink-0">
-							<div className="mx-auto object-cover rounded-full h-16 w-16 bg-black" />
-						</div>
-						<div className=" flex flex-col">
-							<span className="text-gray-400 text-xs">You must log in with your email to check out</span>
-							<span className="text-white text-lg font-medium">not logged in</span>
-						</div>
-						<button
-							type="button"
-							onClick={props.signIn}
-							className="py-2 px-4 bg-primary hover:bg-secondary text-white w-full transition ease-in duration-200 text-center text-base font-semibold shadow-md rounded-lg focus:bg-light focus:animate-pulse"
-						>
-							Log In
-						</button>
-					</div>
-				</div>
-			</div>
-		);
-	}
-}
-
-function redirect_to_manage() {
-	document.location.href = '/api/subscribe/manage';
+		</div>
+	);
 }
 
 Profile.propTypes = {

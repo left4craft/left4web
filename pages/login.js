@@ -1,4 +1,3 @@
-import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useState } from 'react';
 import { FaDiscord } from 'react-icons/fa';
@@ -45,12 +44,6 @@ export default function Login() {
 
 	return (
 		<div>
-			<Head>
-				<title>Left4Craft | Log In</title>
-				<meta name="title" content="Left4Craft | Log In" />
-				<meta name="og:title" content="Left4Craft | Log In" />
-				<meta name="twitter:title" content="Left4Craft | Log In" />
-			</Head>
 			<Navbar />
 			<Hero title="Log In" />
 

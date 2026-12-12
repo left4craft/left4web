@@ -1,5 +1,4 @@
 import { deleteCookie, hasCookie } from 'cookies-next';
-import Head from 'next/head';
 import Link from 'next/link';
 import { useEffect } from 'react';
 import { Footer } from '../../components/footer';
@@ -13,12 +12,6 @@ export default function ShopFinished() {
 
 	return (
 		<div>
-			<Head>
-				<title>Left4Craft | Shop</title>
-				<meta name="title" content="Left4Craft | Shop" />
-				<meta name="og:title" content="Left4Craft | Shop" />
-				<meta name="twitter:title" content="Left4Craft | Shop" />
-			</Head>
 			<Navbar />
 			<Hero title="Shop" />
 			<div className="text-white text-center text-4xl font-bold p-8">

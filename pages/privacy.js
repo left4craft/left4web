@@ -1,4 +1,3 @@
-import Head from 'next/head';
 import { Footer } from '../components/footer';
 import { Hero } from '../components/hero';
 import { Navbar } from '../components/navbar';
@@ -6,18 +5,12 @@ import { Navbar } from '../components/navbar';
 export default function Privacy() {
 	return (
 		<div>
-			<Head>
-				<title>Left4Craft | Privacy</title>
-				<meta name="title" content="Left4Craft | Privacy" />
-				<meta name="og:title" content="Left4Craft | Privacy" />
-				<meta name="twitter:title" content="Left4Craft | Privacy" />
-			</Head>
 			<Navbar />
 			<Hero title="Privacy" />
 			<div className="text-white bg-dark center flex justify-center items-center">
 				<div className="max-w-4xl p-8">
 					<div className="text-center text-4xl font-bold p-8">
-						<h1>Privacy Policy for Left4Craft</h1>
+						<h2>Privacy Policy for Left4Craft</h2>
 					</div>
 
 					<p>
@@ -36,13 +29,13 @@ export default function Privacy() {
 					</p>
 
 					<div className="text-center text-2xl font-bold p-4">
-						<h1>Consent</h1>
+						<h2>Consent</h2>
 					</div>
 
 					<p>By using our website, you hereby consent to our Privacy Policy and agree to its terms.</p>
 
 					<div className="text-center text-2xl font-bold p-4">
-						<h1>Information We Collect</h1>
+						<h2>Information We Collect</h2>
 					</div>
 
 					<p>
@@ -61,7 +54,7 @@ export default function Privacy() {
 					</p>
 
 					<div className="text-center text-2xl font-bold p-4">
-						<h1>How We Use Your Information</h1>
+						<h2>How We Use Your Information</h2>
 					</div>
 
 					<p>We use the information we collect in various ways, including to:</p>
@@ -79,7 +72,7 @@ export default function Privacy() {
 					</ul>
 
 					<div className="text-center text-2xl font-bold p-4">
-						<h1>Log Files</h1>
+						<h2>Log Files</h2>
 					</div>
 
 					<p>
@@ -91,7 +84,7 @@ export default function Privacy() {
 					</p>
 
 					<div className="text-center text-2xl font-bold p-4">
-						<h1>Cookies and Web Beacons</h1>
+						<h2>Cookies and Web Beacons</h2>
 					</div>
 
 					<p>
@@ -106,7 +99,7 @@ export default function Privacy() {
 					</p>
 
 					<div className="text-center text-2xl font-bold p-4">
-						<h1>Third Party Privacy Policies</h1>
+						<h2>Third Party Privacy Policies</h2>
 					</div>
 
 					<p>
@@ -121,7 +114,7 @@ export default function Privacy() {
 					</p>
 
 					<div className="text-center text-2xl font-bold p-4">
-						<h1>CCPA Privacy Rights (Do Not Sell My Personal Information)</h1>
+						<h2>CCPA Privacy Rights (Do Not Sell My Personal Information)</h2>
 					</div>
 
 					<p>Under the CCPA, among other rights, California consumers have the right to:</p>
@@ -137,7 +130,7 @@ export default function Privacy() {
 					<p>If you make a request, we have one month to respond to you. If you would like to exercise any of these rights, please contact us.</p>
 
 					<div className="text-center text-2xl font-bold p-4">
-						<h1>GDPR Data Protection Rights</h1>
+						<h2>GDPR Data Protection Rights</h2>
 					</div>
 
 					<p>We would like to make sure you are fully aware of all of your data protection rights. Every user is entitled to the following:</p>
@@ -164,7 +157,7 @@ export default function Privacy() {
 					<p>If you make a request, we have one month to respond to you. If you would like to exercise any of these rights, please contact us.</p>
 
 					<div className="text-center text-2xl font-bold p-4">
-						<h1>Children&apos;s Information</h1>
+						<h2>Children&apos;s Information</h2>
 					</div>
 
 					<p>
