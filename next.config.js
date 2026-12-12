@@ -27,8 +27,13 @@ const nextConfig = {
 
 module.exports = nextConfig;
 
-// lets `next dev` access Cloudflare bindings (Hyperdrive) via wrangler's local proxy
 if (process.env.NODE_ENV === 'development') {
-	const { initOpenNextCloudflareForDev } = require('@opennextjs/cloudflare');
-	initOpenNextCloudflareForDev();
+	// Next forwards Node CLI flags to its workers via NODE_OPTIONS, which rejects --env-file-if-exists.
+	if (require('node:fs').existsSync('.dev.vars')) process.loadEnvFile('.dev.vars');
+
+	// Wrangler requires a local connection string. Without one, utils/db.js uses DATABASE_URL directly.
+	if (process.env.CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE) {
+		const { initOpenNextCloudflareForDev } = require('@opennextjs/cloudflare');
+		initOpenNextCloudflareForDev();
+	}
 }

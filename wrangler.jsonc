@@ -7,7 +7,7 @@
 	"compatibility_date": "2026-08-01",
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
 	"hyperdrive": [
-		// local dev reads WRANGLER_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE
+		// local dev reads CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE
 		// from the environment (see .dev.vars.example)
 		{
 			"binding": "HYPERDRIVE",

@@ -25,6 +25,9 @@ npm install
 npm run dev                      # next dev with wrangler's local binding proxy
 ```
 
+Restart `npm run dev` after editing `.dev.vars`. Set `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE`
+to use Wrangler's local proxy, or leave it unset to use `DATABASE_URL` directly.
+
 `next build` needs `DATABASE_URL`, `STRIPE_SECRET_KEY`, and `NEXT_PUBLIC_*` set to fully pre-render;
 without them the ISR pages build empty and self-heal at runtime.
 

@@ -37,7 +37,7 @@
 		"auth:schema": "npx @better-auth/cli generate --config utils/auth-cli.mjs --output migrations/001_better_auth.sql",
 		"build": "next build",
 		"deploy": "npm run opennext -- build && npm run opennext -- deploy",
-		"dev": "node --env-file-if-exists=.dev.vars node_modules/next/dist/bin/next dev",
+		"dev": "next dev",
 		"lint": "biome check .",
 		"lint:fix": "biome check --write .",
 		"opennext": "node --env-file-if-exists=.dev.vars node_modules/@opennextjs/cloudflare/dist/cli/index.js",
