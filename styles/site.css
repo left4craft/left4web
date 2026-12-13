@@ -1,0 +1,90 @@
+@import "tailwindcss" source(none);
+@import "@left4craft/ui/tailwind.css";
+@import "./home.css";
+@import "./catalog.css";
+@import "./moderation.css";
+@import "./vote.css";
+
+@source "../components";
+@source "../pages";
+
+body {
+	margin: 0;
+}
+#__next {
+	min-height: 100svh;
+	display: flex;
+	flex-direction: column;
+}
+.skip-link {
+	position: absolute;
+	left: 12px;
+	top: -100px;
+	background: var(--l4c-panel);
+	padding: 8px 16px;
+	z-index: 4;
+}
+.skip-link:focus {
+	top: 12px;
+}
+.site-content,
+.site-home {
+	flex: 1;
+}
+.site-content {
+	display: flex;
+	flex-direction: column;
+	width: min(92%, 1160px);
+	margin-inline: auto;
+	padding-block: clamp(20px, 3vw, 36px) 64px;
+	gap: 32px;
+}
+.l4c-modal .l4c-account {
+	flex-direction: column;
+	align-items: flex-start;
+	overflow-wrap: anywhere;
+}
+.l4c-footer {
+	margin-block: 0;
+}
+.l4c-article :where(ol, ul) {
+	padding-inline-start: 1.5em;
+	list-style: revert;
+}
+.l4c-article a,
+.l4c-account a,
+.l4c-check a {
+	text-decoration: underline;
+}
+@media (max-width: 420px) {
+	.l4c-header nav {
+		gap: 4px;
+	}
+	.l4c-header .l4c-button {
+		padding-inline: 10px;
+	}
+}
+@media (max-width: 350px) {
+	.l4c-header .l4c-brand img {
+		display: none;
+	}
+}
+@media (scripting: none) {
+	.l4c-header button,
+	.l4c-address button,
+	.l4c-command button,
+	.l4c-account,
+	.requires-js {
+		display: none;
+	}
+	.l4c-header nav {
+		flex-wrap: wrap;
+		padding-block: 12px;
+	}
+	.l4c-header nav > div {
+		position: static;
+		display: flex;
+		flex-wrap: wrap;
+		order: 3;
+	}
+}

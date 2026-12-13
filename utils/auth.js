@@ -1,20 +1,16 @@
 import { betterAuth } from 'better-auth';
+import { fromNodeHeaders } from 'better-auth/node';
 import { magicLink } from 'better-auth/plugins';
 import { db } from './db';
+import { siteUrl } from './links';
 import { sendEmail } from './ses';
 
-// Built per call — construction is cheap, and holding an instance across
-// requests would hold its pg pool's sockets across requests too, which
-// Workers forbid. db() itself is request-scoped (see utils/db.js).
+// Each instance uses the current Worker's request-scoped database pool.
 export function getAuth() {
 	return betterAuth({
-		// Resolved from each request's host so next dev (3000), wrangler preview
-		// (8787), workers.dev deploys, and production all build correct origins
-		// and OAuth redirects; the allowlist keeps a spoofed Host header out of
-		// magic-link emails.
 		baseURL: {
 			allowedHosts: ['localhost:*', '127.0.0.1:*', 'left4craft.org', '*.left4craft.org', '*.workers.dev'],
-			fallback: process.env.NEXT_PUBLIC_URL
+			fallback: siteUrl()
 		},
 		database: db(),
 		plugins: [
@@ -32,7 +28,6 @@ export function getAuth() {
 			})
 		],
 		secret: process.env.BETTER_AUTH_SECRET,
-		// validate sessions from a signed cookie for 5 minutes between database hits
 		session: {
 			cookieCache: {
 				enabled: true,
@@ -48,13 +43,6 @@ export function getAuth() {
 	});
 }
 
-// Session for pages-router API routes and getServerSideProps.
-// Returns { user, session } or null — callers use session.user.email like before.
-export async function getServerSession(req) {
-	const headers = new Headers();
-	for (const [key, value] of Object.entries(req.headers)) {
-		if (typeof value === 'string') headers.set(key, value);
-		else if (Array.isArray(value)) for (const v of value) headers.append(key, v);
-	}
-	return await getAuth().api.getSession({ headers });
+export function getServerSession(req) {
+	return getAuth().api.getSession({ headers: fromNodeHeaders(req.headers) });
 }

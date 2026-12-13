@@ -1,7 +1,5 @@
 import { AwsClient } from 'aws4fetch';
 
-// Sends via the SES v2 HTTP API — nodemailer/SMTP doesn't work on Workers.
-// Uses an IAM user scoped to ses:SendEmail only.
 export async function sendEmail({ to, subject, text, html }) {
 	const region = process.env.SES_REGION || 'us-east-1';
 	const aws = new AwsClient({

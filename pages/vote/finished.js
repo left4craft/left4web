@@ -1,21 +1,10 @@
-import { Footer } from '../../components/footer';
-import { Hero } from '../../components/hero';
-import { Navbar } from '../../components/navbar';
+import { ButtonLink, PageHero } from '@left4craft/ui';
+import { festival } from '@left4craft/ui/scenes/festival';
 
 export default function VoteFinished() {
 	return (
-		<div>
-			<Navbar />
-			<Hero title="Vote" />
-			<div className="text-white bg-dark center flex justify-center items-center">
-				<div className="max-w-4xl p-8">
-					<div className="font-bold m-4 sm:m-12">
-						<p className="text-4xl">Thank you for voting.</p>
-					</div>
-				</div>
-			</div>
-
-			<Footer />
-		</div>
+		<PageHero scene={festival} title="Thanks for voting!">
+			<ButtonLink href="/vote">Back to voting sites</ButtonLink>
+		</PageHero>
 	);
 }

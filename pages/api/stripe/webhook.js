@@ -1,10 +1,9 @@
-/* eslint-disable max-depth */
 import { enqueueJob, query } from '../../../utils/db';
 import { stripe } from '../../../utils/stripe';
 
 export const config = { api: { bodyParser: false } };
 
-// signature verification needs the raw request body (previously micro's buffer())
+// Stripe verifies the signature against the original bytes.
 function rawBody(req) {
 	return new Promise((resolve, reject) => {
 		const chunks = [];
@@ -29,15 +28,11 @@ export default async (req, res) => {
 
 		try {
 			event = stripe.webhooks.constructEvent(buf, sig, process.env.STRIPE_WEBHOOK_SECRET);
-
-			// add uuid to free trials table to enforce one free trial per mc account
 			if (event.type === 'customer.subscription.created') {
 				if (event.data.object.status === 'trialing' && event.data.object.metadata !== undefined) {
 					await query('INSERT INTO stripe_trials (mc_uuid) VALUES ($1) ON CONFLICT (mc_uuid) DO NOTHING', [event.data.object.metadata.mc_uuid]);
 				}
 			}
-
-			// idempotency: the insert only wins for the first delivery of an event
 			const inserted = await query(
 				`INSERT INTO stripe_events (id, event_timestamp, data)
 				 VALUES ($1, $2, $3)
@@ -45,7 +40,6 @@ export default async (req, res) => {
 				[event.id, event.created, JSON.stringify(event)]
 			);
 			if (inserted.rowCount > 0) {
-				// invoice paid event, used to handle subscriptions
 				if (event.type === 'invoice.paid') {
 					const lineItems = event.data.object.lines.data;
 					for (const lineItem of lineItems) {
@@ -64,7 +58,6 @@ export default async (req, res) => {
 						const product = await stripe.products.retrieve(lineItem.price.product);
 
 						for (const [key, value] of Object.entries(product.metadata)) {
-							// repeat commands for higher quantities of subscriptions
 							for (let i = 0; i < lineItem.quantity; i += 1) {
 								if (key.startsWith(`mc_${type}_cmd`)) {
 									let command = value;
@@ -77,7 +70,6 @@ export default async (req, res) => {
 						}
 					}
 				}
-				// checkout session completed event, used to handle one-time payments
 				if (event.type === 'checkout.session.completed') {
 					if (event.data.object.mode !== 'payment') {
 						warnings.push('checkout.session.completed called in non-payment mode');
@@ -89,7 +81,6 @@ export default async (req, res) => {
 						for (const lineItem of lineItems.data) {
 							const product = await stripe.products.retrieve(lineItem.price.product);
 							for (const [key, value] of Object.entries(product.metadata)) {
-								// repeat commands for higher quantities of subscriptions
 								for (let i = 0; i < lineItem.quantity; i += 1) {
 									if (key.startsWith('mc_lifetime_cmd')) {
 										let command = value;
@@ -102,13 +93,11 @@ export default async (req, res) => {
 						}
 					}
 				}
-
-				// hand the rank commands to Left4Hub via the Postgres job queue (was SQS)
 				await enqueueJob(event.id, {
 					commands: JSON.stringify(commands),
 					livemode: event.livemode,
-					username: username,
-					uuid: uuid,
+					username,
+					uuid,
 					warnings: JSON.stringify(warnings)
 				});
 			} else {
@@ -123,9 +112,9 @@ export default async (req, res) => {
 		res.json({
 			commands: JSON.stringify(commands),
 			received: true,
-			time: time,
-			username: username,
-			uuid: uuid,
+			time,
+			username,
+			uuid,
 			warnings: JSON.stringify(warnings)
 		});
 	} else {

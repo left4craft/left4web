@@ -7,8 +7,6 @@
 	"compatibility_date": "2026-08-01",
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
 	"hyperdrive": [
-		// local dev reads CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE
-		// from the environment (see .dev.vars.example)
 		{
 			"binding": "HYPERDRIVE",
 			"id": "a1114c16d47e4488a07ac63687228d98"
@@ -19,10 +17,7 @@
 	"observability": {
 		"enabled": true
 	},
-	// public repo: no preview URLs for uploaded versions
 	"preview_urls": false,
-	// R2 bucket backing the Next.js incremental cache (ISR pages: /shop, /punishments/*).
-	// Create it once with: npx wrangler r2 bucket create left4web-inc-cache
 	"r2_buckets": [
 		{
 			"binding": "NEXT_INC_CACHE_R2_BUCKET",
@@ -35,8 +30,7 @@
 			"pattern": "www.left4craft.org"
 		}
 	],
-	// the OpenNext memory queue triggers ISR revalidation by fetching the
-	// worker through this self-referencing service binding
+	// OpenNext revalidates cached pages through this binding.
 	"services": [
 		{
 			"binding": "WORKER_SELF_REFERENCE",
@@ -45,13 +39,8 @@
 	],
 	"vars": {
 		"EMAIL_FROM": "Left4Craft <noreply@left4craft.org>",
-		// public, non-secret configuration; secrets go in `wrangler secret put` / .dev.vars:
-		//   BETTER_AUTH_SECRET, DISCORD_CLIENT_ID, DISCORD_CLIENT_SECRET,
-		//   STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET,
-		//   SES_ACCESS_KEY_ID, SES_SECRET_ACCESS_KEY
-		"NEXT_PUBLIC_URL": "https://www.left4craft.org",
-		"SES_REGION": "us-east-1"
+		"SES_REGION": "us-east-1",
+		"SITE_URL": "https://www.left4craft.org"
 	},
-	// public repo: don't expose the site on left4web.<account>.workers.dev
 	"workers_dev": false
 }

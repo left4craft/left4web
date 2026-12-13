@@ -1,26 +1,20 @@
 {
 	"dependencies": {
+		"@left4craft/ui": "github:left4craft/design#92db16ad65038147e4ee3d40789675ffb6206cac1e96f72354b4bd8fbc72f95c",
 		"@opennextjs/cloudflare": "^1.21.0",
-		"@react-three/fiber": "^9.8.2",
-		"autoprefixer": "^10.7.1",
 		"aws4fetch": "^1.0.20",
 		"better-auth": "^1.7.30",
-		"cookies-next": "^4.3.0",
 		"next": "^16.5.1",
 		"pg": "^8.23.1",
-		"postcss": "^8.5.35",
-		"prop-types": "^15.8.1",
 		"react": "^19.3.1",
 		"react-dom": "^19.3.1",
-		"react-icons": "^5.7.0",
-		"react-modal": "^3.16.3",
-		"react-multi-carousel": "2.8.5",
-		"stripe": "^18.5.0",
-		"tailwindcss": "^3.4.19",
-		"three": "^0.160.1"
+		"stripe": "^18.5.0"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.11",
+		"@tailwindcss/postcss": "^4.3.5",
+		"postcss": "^8.5.35",
+		"tailwindcss": "^4.3.5",
 		"wrangler": "^4.173.1"
 	},
 	"engines": {

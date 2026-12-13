@@ -1,117 +1,87 @@
+import { Button, LoginForm, PageHero } from '@left4craft/ui';
+import { login } from '@left4craft/ui/scenes/login';
 import { useRouter } from 'next/router';
-import { useState } from 'react';
-import { FaDiscord } from 'react-icons/fa';
-import { Footer } from '../components/footer';
-import { Hero } from '../components/hero';
-import { Spinner } from '../components/loader';
-import { Navbar } from '../components/navbar';
+import { useEffect, useRef, useState } from 'react';
 import { authClient } from '../utils/auth-client';
 
 export default function Login() {
-	const router = useRouter();
-	// where to land after signing in; defaults to the shop
-	const callbackURL = typeof router.query.callbackUrl === 'string' ? router.query.callbackUrl : '/shop';
+	const { query } = useRouter();
+	const callbackURL = typeof query.callbackUrl === 'string' ? query.callbackUrl : '/shop';
+	const [pending, setPending] = useState(null);
+	const [sentTo, setSentTo] = useState('');
+	const [error, setError] = useState(null);
+	const confirmation = useRef(null);
+	const form = useRef(null);
+	const returning = useRef(false);
 
-	const [email, setEmail] = useState('');
-	const [sending, setSending] = useState(false);
-	const [sent, setSent] = useState(false);
-	const [error, setError] = useState('');
+	useEffect(() => {
+		if (sentTo) confirmation.current?.focus();
+		else if (returning.current) form.current?.querySelector('input[name="email"]')?.focus();
+	}, [sentTo]);
 
-	async function sendMagicLink() {
-		setError('');
-		if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-			setError('Please enter a valid email address.');
+	async function signIn(method, email) {
+		if (pending) return;
+		const byEmail = method === 'email';
+		if (byEmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+			setError({ email: 'Please enter a valid email address.' });
 			return;
 		}
-		setSending(true);
-		const { error: err } = await authClient.signIn.magicLink({
-			callbackURL: callbackURL,
-			email: email
-		});
-		setSending(false);
-		if (err) setError(err.message || 'Failed to send the sign-in email.');
-		else setSent(true);
-	}
 
-	async function discordLogin() {
-		setError('');
-		const { error: err } = await authClient.signIn.social({
-			callbackURL: callbackURL,
-			provider: 'discord'
-		});
-		if (err) setError(err.message || 'Discord sign-in failed.');
+		setError(null);
+		setPending(method);
+		const fallback = byEmail ? 'Could not send the sign-in link. Please try again.' : 'Could not log in with Discord. Please try again.';
+		try {
+			const result = byEmail
+				? await authClient.signIn.magicLink({ callbackURL, email })
+				: await authClient.signIn.social({ callbackURL, provider: 'discord' });
+			if (result.error) setError({ [method]: result.error.message || fallback });
+			else if (byEmail) setSentTo(email);
+		} catch {
+			setError({ [method]: fallback });
+		} finally {
+			setPending(null);
+		}
 	}
 
 	return (
-		<div>
-			<Navbar />
-			<Hero title="Log In" />
-
-			<div className="flex flex-wrap justify-center text-white text-center text-l bg-dark p-8">
-				<div className="text-left w-96 relative">
-					{sent ? (
-						<div className="text-center">
-							<p className="text-2xl font-bold">Check your email</p>
-							<div className="h-4" />
-							<p>
-								A sign-in link has been sent to <b>{email}</b>. You can close this page.
-							</p>
-						</div>
-					) : (
-						<>
-							<label htmlFor="email" className="text-white">
-								Email
-							</label>
-							<input
-								type="email"
-								id="email"
-								value={email}
-								onChange={(e) => setEmail(e.target.value)}
-								onKeyDown={(e) => e.key === 'Enter' && sendMagicLink()}
-								placeholder="you@example.com"
-								className="rounded-lg border-transparent flex-1 appearance-none border border-gray-300 w-full py-2 px-4 bg-white text-gray-700 placeholder-gray-400 shadow-sm text-base focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-							/>
-							<div className="h-4" />
-							{error !== '' && (
-								<label htmlFor="magic-link" className="text-red-500">
-									{error}
-								</label>
-							)}
-							<button
-								type="button"
-								id="magic-link"
-								disabled={sending}
-								onClick={sendMagicLink}
-								className="flex justify-center items-center py-2 px-4 bg-primary hover:bg-secondary text-white w-full transition ease-in duration-200 text-center text-base font-semibold shadow-md rounded-lg"
-							>
-								{sending ? (
-									<>
-										<Spinner /> <p>Sending...</p>
-									</>
-								) : (
-									'Email me a sign-in link'
-								)}
-							</button>
-							<div className="h-4" />
-							<div className="flex items-center">
-								<div className="flex-grow border-t border-light" />
-								<span className="px-4 text-gray-400">or</span>
-								<div className="flex-grow border-t border-light" />
-							</div>
-							<div className="h-4" />
-							<button
-								type="button"
-								onClick={discordLogin}
-								className="flex justify-center items-center gap-2 py-2 px-4 bg-[#5865F2] hover:opacity-90 text-white w-full transition ease-in duration-200 text-center text-base font-semibold shadow-md rounded-lg"
-							>
-								<FaDiscord size={20} /> Continue with Discord
-							</button>
-						</>
-					)}
+		<PageHero scene={login} title={sentTo ? 'Check your email' : 'Log in'}>
+			{sentTo ? (
+				<div className="grid min-w-0 gap-5 justify-items-start">
+					<p ref={confirmation} tabIndex={-1} role="status" className="wrap-anywhere">
+						We sent a sign-in link to <strong>{sentTo}</strong>.
+					</p>
+					<Button
+						variant="secondary"
+						onClick={() => {
+							returning.current = true;
+							setSentTo('');
+						}}
+					>
+						Use another email
+					</Button>
 				</div>
-			</div>
-
-			<Footer />
-		</div>
+			) : (
+				<fieldset ref={form} className="requires-js w-full min-w-0 max-w-96" disabled={!!pending} onChange={() => setError(null)}>
+					<LoginForm
+						onEmail={(email) => signIn('email', email.trim())}
+						pending={pending === 'email'}
+						error={error?.email}
+						provider={
+							<>
+								<Button variant="secondary" onClick={() => signIn('discord')}>
+									{pending === 'discord' ? 'Connecting…' : 'Continue with Discord'}
+								</Button>
+								{error?.discord && (
+									<div role="alert" className="text-sm text-(--l4c-danger)">
+										{error.discord}
+									</div>
+								)}
+							</>
+						}
+					/>
+				</fieldset>
+			)}
+			<noscript>Enable JavaScript to log in.</noscript>
+		</PageHero>
 	);
 }

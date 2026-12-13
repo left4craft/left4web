@@ -1,0 +1,265 @@
+.home-hero {
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 28px;
+	min-height: clamp(480px, 68svh, 680px);
+	padding: 56px 4% 72px;
+	color: #fff5d8;
+	text-align: center;
+}
+
+.home-hero .l4c-title {
+	text-shadow: 0 2px 8px #071615bd;
+}
+
+.home-hero .l4c-title > span {
+	justify-content: center;
+	color: #ffcb73;
+	text-shadow:
+		0 2px 2px #071615,
+		0 0 12px #071615;
+	font: 400 clamp(18px, 2vw, 22px) / 1 var(--l4c-display);
+	letter-spacing: 0.045em;
+}
+
+.home-hero h1 {
+	margin: 20px 0;
+	font-size: clamp(38px, min(12.6vw, 12.5svh), 104px);
+	letter-spacing: -0.012em;
+	line-height: 0.84;
+	text-shadow:
+		0 4px #102625b3,
+		0 6px 18px #07161594;
+}
+
+.home-hero p {
+	max-width: 480px;
+	margin-inline: auto;
+	color: inherit;
+	font-size: clamp(15px, 1.3vw, 18px);
+	font-weight: 600;
+	line-height: 1.5;
+	text-wrap: balance;
+}
+
+.home-hero .l4c-address {
+	padding: 6px 6px 6px 16px;
+	box-shadow: 0 4px 12px #07161547;
+}
+
+.home-hero .l4c-address code {
+	color: var(--l4c-text);
+	font-size: clamp(14px, 4vw, 17px);
+}
+
+.home-hero .l4c-address button {
+	background: var(--l4c-primary);
+	color: var(--l4c-on-primary);
+	min-height: 40px;
+	padding-inline: 14px;
+	font-size: 14px;
+	box-shadow: var(--l4c-raised);
+}
+
+.home-content {
+	width: min(92%, 1160px);
+	margin-inline: auto;
+	padding-block: 36px 56px;
+	display: grid;
+	gap: 40px;
+}
+
+.home-content section {
+	scroll-margin-top: 24px;
+}
+
+.home-community {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	border-radius: var(--l4c-panel-radius);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	padding: 36px 16px 160px;
+	color: #2f2125;
+}
+
+.home-community .l4c-campfire {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: linear-gradient(#ffda91 60%, #102625 90%);
+}
+
+.home-community h2 {
+	margin-top: 20px;
+}
+
+.home-community p {
+	color: inherit;
+	margin: 8px 0 16px;
+	max-width: 32ch;
+	text-wrap: balance;
+	font-weight: 600;
+}
+
+/* The hat layer is four tiles to the right of the base on both skin formats. */
+.player-head {
+	--size: clamp(28px, 7.5vw, 36px);
+	/* Let adjacent edges overlap by half a pixel to prevent seams. */
+	--depth: calc((var(--size) - 1px) / 2);
+	--y: calc(-1 * var(--size));
+	flex: none;
+	width: var(--size);
+	height: var(--size);
+	margin-inline: 5px;
+	position: relative;
+}
+.player-head > * {
+	position: absolute;
+	inset: 0;
+	background-image: var(--skin), var(--skin);
+	background-size: 800% auto;
+	background-position:
+		calc(var(--x) - var(--size) * 4) var(--y),
+		var(--x) var(--y);
+	image-rendering: pixelated;
+	backface-visibility: hidden;
+	transform: perspective(240px) var(--aim, rotateX(-10deg) rotateY(-16deg)) var(--rotate, rotateX(0deg)) translateZ(var(--depth));
+}
+.head-front {
+	--x: calc(-1 * var(--size));
+}
+.head-left {
+	--rotate: rotateY(-90deg);
+	--x: 0px;
+}
+.head-right {
+	--rotate: rotateY(90deg);
+	--x: calc(-2 * var(--size));
+}
+.head-back {
+	--rotate: rotateY(180deg);
+	--x: calc(-3 * var(--size));
+}
+.head-top {
+	--rotate: rotateX(90deg);
+	--x: calc(-1 * var(--size));
+	--y: 0px;
+}
+.head-bottom {
+	/* Both tiles run back to front. Keep left and right aligned under the chin. */
+	--rotate: rotateX(-90deg) scaleY(-1);
+	--x: calc(-2 * var(--size));
+	--y: 0px;
+}
+
+.panorama {
+	position: absolute;
+	inset: 0;
+	container-type: size;
+	pointer-events: none;
+	overflow: hidden;
+	z-index: -1;
+	background: #102625;
+}
+
+.panorama::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	/* A wide ellipse approximates a linear fade with less work in Firefox. */
+	background-image:
+		radial-gradient(ellipse 5000% 100% at top, transparent 86%, var(--l4c-background)),
+		radial-gradient(ellipse at center, #041413b3, #04141366 51%, #04141317);
+}
+
+@property --panorama-pitch {
+	syntax: "<angle>";
+	inherits: true;
+	initial-value: -25deg;
+}
+
+.panorama-camera {
+	/* 0.5 / tan(37.5deg) gives a 75 degree vertical field of view. */
+	--focal: 65.16cqh;
+	--view: translateZ(var(--focal)) rotateX(var(--panorama-pitch, -25deg));
+	position: absolute;
+	inset: 0;
+	perspective: var(--focal);
+}
+
+@supports (animation-timeline: scroll(root)) and (animation-range-end: 100cqh) {
+	@media (prefers-reduced-motion: no-preference) {
+		.panorama-camera {
+			animation: panorama-tilt auto linear both;
+			animation-timeline: scroll(root);
+			animation-range-end: 100cqh;
+		}
+	}
+}
+
+@keyframes panorama-tilt {
+	to {
+		--panorama-pitch: 15deg;
+	}
+}
+
+@keyframes panorama-pan {
+	from {
+		transform: var(--view) rotateY(0deg) var(--tile);
+	}
+	to {
+		transform: var(--view) rotateY(360deg) var(--tile);
+	}
+}
+
+/* A one-pixel overlap on each side covers fractional edge coordinates. */
+.panorama-camera img {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 1002px;
+	height: 1002px;
+	max-width: none;
+	/* Negative margins can make Firefox cull visible faces on narrow screens. */
+	transform-origin: 0 0;
+	--tile: var(--face) translate(-50%, -50%);
+	transform: var(--view) rotateY(12deg) var(--tile);
+}
+
+.face-3 {
+	--face: translateZ(-500px);
+}
+.face-0 {
+	--face: rotateY(-90deg) translateZ(-500px);
+}
+.face-1 {
+	--face: rotateY(180deg) translateZ(-500px);
+}
+.face-2 {
+	--face: rotateY(90deg) translateZ(-500px);
+}
+.face-4 {
+	--face: rotateX(-90deg) translateZ(-500px) rotateZ(-90deg);
+}
+.face-5 {
+	--face: rotateX(90deg) translateZ(-500px) rotateZ(90deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.panorama-camera img {
+		animation: panorama-pan 200s linear -6s infinite;
+	}
+
+	.panorama[data-paused] img {
+		animation-play-state: paused;
+	}
+}

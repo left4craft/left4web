@@ -1,4 +1,3 @@
-// Run after next build. Inspect the actual crawler-visible output, without hydration.
 import assert from 'node:assert/strict';
 import { globSync, readFileSync } from 'node:fs';
 
@@ -17,6 +16,12 @@ for (const file of globSync('**/*.html', { cwd: folder })) {
 	const html = readFileSync(`${folder}/${file}`, 'utf8');
 	const head = html.split('</head>')[0];
 	const url = origin + (file === 'index.html' ? '/' : `/${file.slice(0, -5)}`);
+	if (file !== '404.html' && file !== '500.html') {
+		assert.equal(html.match(/<main\b/g)?.length, 1, url);
+		assert.equal(html.match(/<h1\b/g)?.length, 1, url);
+		assert.equal(html.match(/<canvas\b/g)?.length, 1, url);
+		assert.match(head, /<title[^>]*>[^<]+<\/title>/, url);
+	}
 	if (head.includes('name="robots" content="noindex"')) {
 		assert.ok(!head.includes('rel="canonical"'), file);
 		continue;
@@ -30,7 +35,6 @@ for (const file of globSync('**/*.html', { cwd: folder })) {
 	titles.add(title);
 	descriptions.add(description);
 
-	assert.equal(html.match(/<h1\b/g)?.length, 1, url);
 	assert.equal(head.match(/rel="canonical"/g)?.length, 1, url);
 	assert.ok(head.includes(`rel="canonical" href="${url}"`), url);
 	assert.ok(head.includes(`property="og:url" content="${url}"`), url);

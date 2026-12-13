@@ -1,12 +1,10 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
+import { origin } from '../utils/links';
 
-const origin = 'https://www.left4craft.org';
 const image = `${origin}/images/left4craft.jpg`;
 const imageAlt = 'Flags above the rooftops of Avalon on the Left4Craft Minecraft server';
 
-// Only published pages get canonical URLs and an entry in public/sitemap.xml.
-// Use the route, never the query string, for search and social metadata.
 const pages = {
 	'/': {
 		description:
@@ -47,6 +45,11 @@ const pages = {
 
 const utilityTitles = {
 	'/login': 'Log In',
+	'/onboarding/guangxin': 'FizzBuzz — Guangxin',
+	'/onboarding/james': 'FizzBuzz — James',
+	'/onboarding/kylernorr8': 'FizzBuzz — kylernorr8',
+	'/onboarding/trevor': 'FizzBuzz — Trevor',
+	'/onboarding/trevordemo': 'FizzBuzz — Trevor’s demo',
 	'/punishments': 'Punishments',
 	'/punishments/[...args]': 'Punishments',
 	'/shop/history': 'Purchase History',

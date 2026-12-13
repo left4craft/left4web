@@ -1,6 +1,3 @@
-// Proxies the composited head render (base + hat layer) from mc-heads.net;
-// jimp can't run on Workers (its bundled PNG codec is incompatible with
-// workerd's node:zlib). 32px matches the size the tables display at.
 export default async (req, res) => {
 	const { uuid } = req.query;
 

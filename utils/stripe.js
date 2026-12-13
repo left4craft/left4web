@@ -1,7 +1,6 @@
 import Stripe from 'stripe';
 
-// Instantiated lazily: on Workers process.env is populated per-request,
-// so the key may not exist at module-import time.
+// Worker secrets are available at request time.
 let client = null;
 
 function instance() {

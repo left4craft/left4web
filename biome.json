@@ -8,6 +8,7 @@
 		},
 		"enabled": true
 	},
+	"css": { "parser": { "tailwindDirectives": true } },
 	"files": {
 		"includes": ["**", "!.next", "!.open-next", "!node_modules"]
 	},

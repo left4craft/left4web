@@ -1,0 +1,43 @@
+.l4c-votes {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+	gap: 12px;
+}
+.l4c-votes progress {
+	grid-column: 1 / -1;
+	margin-bottom: 8px;
+	appearance: none;
+	height: 6px;
+	background: var(--l4c-rule);
+	border: 0;
+	border-radius: 6px;
+	overflow: hidden;
+}
+.l4c-votes progress::-webkit-progress-bar {
+	background: transparent;
+}
+.l4c-votes progress::-webkit-progress-value {
+	background: var(--l4c-primary);
+	border-radius: inherit;
+}
+.l4c-votes progress::-moz-progress-bar {
+	background: var(--l4c-primary);
+	border-radius: inherit;
+}
+.l4c-votes a {
+	border: 1px solid var(--l4c-stroke);
+	border-radius: var(--l4c-control-radius);
+	background: var(--l4c-panel);
+	padding: 16px;
+}
+.l4c-votes a:is(:hover, :focus-visible) {
+	border-color: var(--l4c-accent);
+}
+.l4c-votes a span {
+	flex-shrink: 0;
+}
+@media (scripting: none) {
+	.l4c-votes progress {
+		display: none;
+	}
+}

@@ -17,19 +17,25 @@ The [left4craft.org](https://www.left4craft.org) website: [Next.js](https://next
 - **Punishments**: LiteBans tables queried directly (`utils/litebans.js`); `/api/punishments/check`
   serves the client-side ban search.
 
+## Design system
+
+The website uses React 19, Tailwind CSS v4 and [Ember Pixel](https://github.com/Left4Craft/design).
+The lockfile pins `@left4craft/ui` to a Git commit with the compiled package and artwork.
+Import individual scenes from `@left4craft/ui/scenes/<name>` to keep other pages’ art out of the route bundle.
+After publishing a design update, run `npm install github:left4craft/design#<commit>` and include both npm files in the update.
+
 ## Development
 
 ```bash
 cp .dev.vars.example .dev.vars   # fill in secrets
-npm install
+npm ci
 npm run dev                      # next dev with wrangler's local binding proxy
 ```
 
-Restart `npm run dev` after editing `.dev.vars`. Set `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE`
+Restart `npm run dev` after editing `.dev.vars`. Set `SITE_URL` to the local origin for checkout redirects. Set `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE`
 to use Wrangler's local proxy, or leave it unset to use `DATABASE_URL` directly.
 
-`next build` needs `DATABASE_URL`, `STRIPE_SECRET_KEY`, and `NEXT_PUBLIC_*` set to fully pre-render;
-without them the ISR pages build empty and self-heal at runtime.
+Set `DATABASE_URL` and `STRIPE_SECRET_KEY` for a full build. If either service is unavailable, the affected pages retry on the Worker.
 
 ## Deploy
 

@@ -1,71 +1,67 @@
-import { Footer } from '../components/footer';
-import { Hero } from '../components/hero';
-import { discord, JoinSteps, ServerAddress, wiki } from '../components/join';
-import { Navbar } from '../components/navbar';
+import { Command, Disclosure, PageHero, Panel, ServerAddress } from '@left4craft/ui';
+import { join } from '@left4craft/ui/scenes/join';
+import { JoinSteps } from '../components/join';
+import { discord, wiki } from '../utils/links';
 
 export default function JoinGuide() {
 	return (
 		<>
-			<Navbar />
-			<main>
-				<Hero title="How to Join Left4Craft" />
-				<div className="max-w-3xl mx-auto px-6 py-10 text-white leading-relaxed space-y-10">
-					<section>
-						<h2 className="text-2xl font-bold mb-3">Minecraft server IP</h2>
-						<div className="inline-block bg-primary px-3 py-1 rounded-lg">
-							<ServerAddress />
-						</div>
-						<p className="mt-4">
-							Left4Craft is free to join with a Minecraft Java Edition account. Read the{' '}
-							<a className="underline" href={`${wiki}/rules/`}>
-								server rules
-							</a>{' '}
-							before you play.
-						</p>
-					</section>
-					<section className="[&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mt-3">
-						<h2 className="text-2xl font-bold">Connect from Java Edition</h2>
-						<JoinSteps />
-					</section>
-					<section>
-						<h2 className="text-2xl font-bold mb-3">Your first home in Survival</h2>
-						<p>
-							Find an unclaimed spot and place your first chest on the ground. Look for the temporary markers around your 9×9 claim. Use{' '}
-							<code>/kit claim</code> to get a golden shovel when you need more room. The{' '}
-							<a className="underline" href={`${wiki}/claims/`}>
-								land claim guide
-							</a>{' '}
-							explains how to expand your plot or let a friend build with you.
-						</p>
-					</section>
-					<section className="space-y-4">
-						<h2 className="text-2xl font-bold">Having trouble joining?</h2>
-						<p>
-							<strong>Can’t find the server?</strong> Check that the address contains only the server IP above. Leave out spaces and the{' '}
-							<code>https://</code> prefix.
-						</p>
-						<p>
-							<strong>Playing on Bedrock?</strong> You’ll also need a Java Edition account. See the{' '}
-							<a className="underline" href={`${wiki}/welcome/`}>
-								Wiki’s Bedrock instructions
-							</a>{' '}
-							for setup.
-						</p>
-						<p>
-							<strong>Lost your compass?</strong> Type <code>/game</code> to open the server menu. You can also use <code>/survival</code>,{' '}
-							<code>/creative</code> or <code>/partygames</code> directly.
-						</p>
-						<p>
-							If you still can’t connect,{' '}
-							<a className="underline" href={discord}>
-								ask on Discord
-							</a>
-							. Include your Minecraft edition, version and the error message you see.
-						</p>
-					</section>
-				</div>
-			</main>
-			<Footer />
+			<PageHero title="Join Left4Craft" scene={join}>
+				<ServerAddress />
+			</PageHero>
+			<div className="grid gap-8 md:grid-cols-2">
+				<Panel id="connect" className="flex flex-col gap-6">
+					<h2>Connect from Java Edition</h2>
+					<JoinSteps />
+					<p>
+						It’s free to play with a Java Edition account. Please read the{' '}
+						<a className="underline" href={`${wiki}/rules/`}>
+							server rules
+						</a>{' '}
+						before joining.
+					</p>
+				</Panel>
+				<section className="flex flex-col gap-4 md:py-6">
+					<h2>Your first home in Survival</h2>
+					<p>Find an unclaimed spot and place your first chest on the ground. The markers around it show the 9 × 9 area you’ve protected.</p>
+					<Command value="/kit claim">Get a golden shovel to expand your claim.</Command>
+					<p>
+						The{' '}
+						<a className="underline" href={`${wiki}/claims/`}>
+							land claim guide
+						</a>{' '}
+						shows how to move the borders or let a friend build with you.
+					</p>
+				</section>
+			</div>
+			<section id="help">
+				<h2>Help joining</h2>
+				<Disclosure open summary="Can I play on Bedrock Edition?">
+					Yes, if you also have a Java Edition account. Add Left4Craft to your server list using the address above and leave the port at its default.
+					See the{' '}
+					<a className="underline" href={`${wiki}/welcome/`}>
+						Bedrock instructions
+					</a>{' '}
+					for the sign-in steps.
+				</Disclosure>
+				<Disclosure summary="Why can’t Minecraft find the server?">
+					Check that the address has no spaces or <code>https://</code> prefix. You can also check the{' '}
+					<a className="underline" href="https://status.left4craft.org/">
+						server status
+					</a>
+					.
+				</Disclosure>
+				<Disclosure summary="How do I switch games without a compass?">
+					Type <code>/game</code> to open the menu, or go straight to <code>/survival</code>, <code>/creative</code> or <code>/partygames</code>.
+				</Disclosure>
+				<p className="pt-5">
+					Still stuck?{' '}
+					<a className="underline" href={discord}>
+						Ask on Discord
+					</a>{' '}
+					with your Minecraft edition, version and the error message.
+				</p>
+			</section>
 		</>
 	);
 }

@@ -1,38 +1,44 @@
-import { deleteCookie, hasCookie } from 'cookies-next';
-import Link from 'next/link';
+import { ButtonLink, PageHero } from '@left4craft/ui';
+import { delivery } from '@left4craft/ui/scenes/delivery';
 import { useEffect } from 'react';
-import { Footer } from '../../components/footer';
-import { Hero } from '../../components/hero';
-import { Navbar } from '../../components/navbar';
-export default function ShopFinished() {
-	// clear cookies on shopping success
+import { getServerSession } from '../../utils/auth';
+import { finishCheckout } from '../../utils/cart';
+import { stripe } from '../../utils/stripe';
+import { getStripeCustomerId } from '../../utils/stripe_customer';
+
+export default function ShopFinished({ mode, orderId }) {
 	useEffect(() => {
-		if (hasCookie('cart')) deleteCookie('cart');
-	}, []);
+		if (mode === 'payment') finishCheckout(orderId);
+	}, [mode, orderId]);
 
+	const subscription = mode === 'subscription';
+	const title = subscription ? 'Subscription started' : mode === 'payment' ? 'Order complete' : 'Order status';
 	return (
-		<div>
-			<Navbar />
-			<Hero title="Shop" />
-			<div className="text-white text-center text-4xl font-bold p-8">
-				<div className="h-8" />
-				<h2>Thanks for Contributing to Left4Craft</h2>
+		<PageHero scene={delivery} title={title}>
+			{!mode && <p>Check your purchase history before placing another order.</p>}
+			<div className="flex flex-wrap gap-3">
+				<ButtonLink href={subscription ? '/api/subscribe/manage' : '/shop/history'} variant="primary">
+					{subscription ? 'Manage subscriptions' : 'View purchase history'}
+				</ButtonLink>
+				<ButtonLink href="/shop">Back to shop</ButtonLink>
 			</div>
-			<div className="text-white text-center text-l p-8">
-				<p>You will recieve an email with your recipt shortly.</p>
-			</div>
-			<div className="text-white text-center text-l p-8">
-				<u>
-					<Link href="/shop/history">View Order History</Link>
-				</u>
-			</div>
-			<div className="text-white text-center text-l p-8">
-				<u>
-					<Link href="/shop">Return to store</Link>
-				</u>
-			</div>
-
-			<Footer />
-		</div>
+		</PageHero>
 	);
+}
+
+export async function getServerSideProps({ req, query }) {
+	const id = query.session_id;
+	const unknown = { props: {} };
+	if (typeof id !== 'string' || !/^cs_[a-zA-Z0-9_]+$/.test(id)) return unknown;
+	try {
+		const session = await getServerSession(req);
+		if (!session) return unknown;
+		const customer = await getStripeCustomerId(session.user.email);
+		if (!customer) return unknown;
+		const checkout = await stripe.checkout.sessions.retrieve(id);
+		if (checkout.customer !== customer || checkout.status !== 'complete' || checkout.payment_status === 'unpaid') return unknown;
+		return { props: { mode: checkout.mode, orderId: id } };
+	} catch {
+		return unknown;
+	}
 }

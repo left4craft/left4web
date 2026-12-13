@@ -1,166 +1,83 @@
-import Link from 'next/link';
-import PropTypes from 'prop-types';
+import { ButtonLink, Feedback, PageHero, Panel } from '@left4craft/ui';
+import { moderation } from '@left4craft/ui/scenes/moderation';
+import { records } from '@left4craft/ui/scenes/records';
+import { report } from '@left4craft/ui/scenes/report';
 import { useEffect, useState } from 'react';
 import { SearchBar } from '../../components/ban_search';
-import { Footer } from '../../components/footer';
-import { Hero } from '../../components/hero';
 import { HistoryTable } from '../../components/history_table';
-import { InfoTable } from '../../components/info_table';
-import { ListTable } from '../../components/list_table';
-import { Loader } from '../../components/loader';
-import { Navbar } from '../../components/navbar';
-import { list } from '../../utils/litebans';
+import { InfoTable, Player, punishmentTypes, RecordTime } from '../../components/info_table';
+import { Categories, ListTable } from '../../components/list_table';
+import { getRecords } from '../../utils/litebans';
 
-// type: type of info to display (bans, mutes, info, punishments, etc)
-// data: data to display
-// success: true if successful, false if not, undefined if loading
-export default function Bans({ data, success, type }) {
-	const [errorMessage, setErrorMessage] = useState('');
-	const [title, setTitle] = useState('Recent Punishments');
-
-	useEffect(() => {
-		if (type === undefined) return;
-		if (type[0] === 'list') {
-			if (type[1] === 'bans') {
-				setTitle('Recent Bans');
-			} else if (type[1] === 'mutes') {
-				setTitle('Recent Mutes');
-			} else if (type[1] === 'kicks') {
-				setTitle('Recent Kicks');
-			} else if (type[1] === 'warnings') {
-				setTitle('Recent Warnings');
-			}
-		} else if (type[0] === 'history') {
-			setTitle(`Punishments ${type[1]} ${data.minecraft.username}`);
-		} else if (type[0] === 'info' && type[2]) {
-			if (type[1] === 'bans') {
-				setTitle(`Ban #${type[2]}`);
-			} else if (type[1] === 'mutes') {
-				setTitle(`Mute #${type[2]}`);
-			} else if (type[1] === 'kicks') {
-				setTitle(`Kick #${type[2]}`);
-			} else if (type[1] === 'warnings') {
-				setTitle(`Warning #${type[2]}`);
-			}
-		}
-	}, [type]);
-
-	if (success === undefined) {
+function Heading({ type, minecraft }) {
+	const [view, category, id] = type;
+	if (view === 'info') return <PageHero scene={report} title={`${punishmentTypes[category]} #${id}`} />;
+	if (view === 'history') {
 		return (
-			<div>
-				<Navbar />
-				<Hero title="Punishments" />
-				<div className="text-white text-center text-4xl bg-dark font-bold">
-					<div className="h-8" />
-					<h2>Loading</h2>
-				</div>
-				<div className="h-8" />
-				<div className="h-96">
-					<div className="flex flex-row justify-center w-screen">
-						<Loader height={60} width={60} color={'4caf50'} />
-					</div>
-					{/* <div className='text-white text-center w-screen'>
-						<p>Loading...</p>
-					</div> */}
-				</div>
-				<Footer />
-			</div>
-		);
-	} else if (success === false) {
-		return (
-			<div>
-				<Navbar />
-				<Hero title="Punishments" />
-				<div className="text-white text-center text-4xl bg-dark font-bold">
-					<div className="h-8" />
-					<h2>Error</h2>
-				</div>
-				<div className="h-8" />
-				<div className="h-96">
-					<div className="text-white text-center w-screen">
-						<p>Invalid URL</p>
-						<div className="h-8" />
-						<div className="h-16 flex justify-center text-white">
-							<Link href="/punishments" passHref legacyBehavior>
-								<button className="bg-light hover:bg-secondary h-12 px-8 rounded-lg focus:outline-none transition ease-in duration-200">
-									Back to List
-								</button>
-							</Link>
-						</div>
-					</div>
-				</div>
-				<Footer />
-			</div>
+			<PageHero scene={records} title="Player history">
+				{minecraft && <Player name={minecraft.username} uuid={minecraft.uuid} />}
+			</PageHero>
 		);
 	}
-	return (
-		<div>
-			<Navbar />
-			<Hero title="Punishments" />
-			<div className="text-white text-center text-4xl bg-dark font-bold">
-				<div className="h-8" />
-				<h2>{title}</h2>
-			</div>
-			<div className="h-8" />
-			<div className="flex justify-center">
-				<SearchBar setErrorText={setErrorMessage} />
-			</div>
-			<div className="text-red-500 text-center">{errorMessage}</div>
-			<div className="h-8" />
-			<div className="flex justify-center">
-				<div className="w-11/12">
-					{type[0] === 'list' && <ListTable data={data} success={success} type={type} />}
-					{type[0] === 'history' && <HistoryTable data={data} success={success} type={type} />}
-					{type[0] === 'info' && <InfoTable data={data} success={success} type={type} />}
-				</div>
-			</div>
-			<div className="h-8" />
-			<div className="flex justify-center">
-				<div className="text-white">Last updated {data === undefined ? 'loading' : new Date(data.timestamp).toLocaleString()}</div>
-			</div>
-			<div className="h-8" />
-			{/* <div>
-				<p>Type: {type ? type.join(', ') : ''}</p>
-				<p>Data: {JSON.stringify(data)}</p>
-				<p>Success: {success ? 'true' : 'false'} </p>
-			</div> */}
-			<Footer />
-		</div>
-	);
-	// return(
-	// 	<>
-	// 		<p>Type: {type ? type.join(', ') : ''}</p>
-	// 		<p>Data: {JSON.stringify(data)}</p>
-	// 		<p>Success: {success ? 'true' : 'false'} </p>
-	// 	</>
-	// );
+	return <PageHero scene={moderation} title="Punishments" />;
 }
 
-Bans.propTypes = {
-	data: PropTypes.object,
-	success: PropTypes.bool,
-	type: PropTypes.array
-};
+function BackToRecords({ category }) {
+	const [previous, setPrevious] = useState(null);
+	useEffect(() => {
+		if (!document.referrer) return;
+		const { origin, pathname } = new URL(document.referrer);
+		if (origin === location.origin && pathname.startsWith('/punishments/') && !pathname.includes('/info/')) setPrevious(pathname);
+	}, []);
+	return (
+		<ButtonLink size="small" href={previous || `/punishments/${category}/1`}>
+			{previous ? 'Back to list' : `Back to ${category}`}
+		</ButtonLink>
+	);
+}
 
-// /punishments always shows the first page of recent bans
-export async function getStaticProps() {
+export default function Punishments({ data, type = [] }) {
+	const [view, category] = type;
+	return (
+		<>
+			<Heading type={type} minecraft={data?.minecraft} />
+			{!data?.success ? (
+				<Feedback state="error" title={data?.message || 'Couldn’t load moderation records'}>
+					<ButtonLink href="/punishments">Back to list</ButtonLink>
+				</Feedback>
+			) : (
+				<Panel className="moderation">
+					{view === 'list' && (
+						<>
+							<SearchBar />
+							<Categories current={category} />
+							<ListTable data={data} category={category} path={`/punishments/${category}`} />
+						</>
+					)}
+					{view === 'history' && <HistoryTable data={data} scope={category} />}
+					{view === 'info' && (
+						<>
+							<InfoTable record={data.result} category={category} />
+							<BackToRecords category={category} />
+						</>
+					)}
+					<small className="moderation-updated">
+						Records fetched <RecordTime timestamp={data.timestamp} />
+					</small>
+				</Panel>
+			)}
+		</>
+	);
+}
+
+export async function getStaticProps({ params }) {
 	try {
-		const data = await list('bans', 0, 15);
-		data.timestamp = Date.now();
-
-		return {
-			props: {
-				data: data,
-				success: data.success,
-				type: ['list', 'bans']
-			}, // will be passed to the page component as props
-			revalidate: 300
-		};
-	} catch (e) {
-		console.error(e);
-		return {
-			props: { success: false },
-			revalidate: 300
-		};
+		const records = await getRecords(params?.args);
+		if (!records) return { notFound: true };
+		records.data.timestamp = Date.now();
+		return { props: records, revalidate: 300 };
+	} catch (error) {
+		console.error('Could not load moderation records', error.message);
+		return { props: {}, revalidate: 60 };
 	}
 }

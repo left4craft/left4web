@@ -1,13 +1,1 @@
-import { Footer } from '../components/footer';
-import { Homepage } from '../components/homepage';
-import { Navbar } from '../components/navbar';
-
-export default function Home() {
-	return (
-		<>
-			<Navbar />
-			<Homepage />
-			<Footer />
-		</>
-	);
-}
+export { Homepage as default } from '../components/homepage';

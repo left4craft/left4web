@@ -1,9 +1,5 @@
 import { query } from './db';
 
-// LiteBans queries, ported to Postgres from ../litebans-serverless (MySQL).
-// Response shapes are kept identical to the old API, including the
-// `pragnation` field name the table components expect.
-
 const TABLES = {
 	bans: 'litebans_bans',
 	history: 'litebans_history',
@@ -14,23 +10,30 @@ const TABLES = {
 
 const TYPES = ['bans', 'mutes', 'warnings', 'kicks'];
 
-// latest known name for every uuid; the DISTINCT ON replaces MySQL's
-// `WHERE date IN (SELECT max(date) ... GROUP BY uuid)` + GROUP BY dedup
 const LATEST_NAMES = `SELECT DISTINCT ON (uuid) name, uuid FROM ${TABLES.history} ORDER BY uuid, date DESC`;
 
-// silent::int works whether the migrated column ended up boolean or smallint
 const NOT_SILENT = 'silent::int = 0';
 
-function clampPaging(pageIn, perPageIn) {
-	let page = Number(pageIn);
-	let perPage = Number(perPageIn);
-	if (isNaN(page) || isNaN(perPage)) return null;
-	page = Math.max(0, Math.min(9999, page));
-	perPage = Math.max(0, Math.min(100, perPage));
-	return {
-		page,
-		perPage
-	};
+const perPage = 15;
+
+export async function getRecords(args = ['bans']) {
+	const [category, target, id] = args;
+	if (args.length > 3) return null;
+
+	if (TYPES.includes(category) && target === 'info' && /^\d{1,6}$/.test(id)) {
+		return { data: await info(category, Number(id)), type: ['info', category, id] };
+	}
+
+	const isHistory = category === 'by' || category === 'for';
+	const page = (isHistory ? id : target) ?? '1';
+	if (!/^[1-9]\d{0,4}$/.test(page) || Number(page) > 10000) return null;
+	if (isHistory && /^(?:[a-z0-9-]{36}|console)$/i.test(target)) {
+		return { data: await history(category, target, Number(page) - 1), type: ['history', category] };
+	}
+	if (TYPES.includes(category) && args.length <= 2) {
+		return { data: await list(category, Number(page) - 1), type: ['list', category] };
+	}
+	return null;
 }
 
 function dashify(uuid) {
@@ -38,7 +41,6 @@ function dashify(uuid) {
 	return `${uuid.slice(0, 8)}-${uuid.slice(8, 12)}-${uuid.slice(12, 16)}-${uuid.slice(16, 20)}-${uuid.slice(20)}`;
 }
 
-// GET /check equivalent: resolve a username or uuid to the latest name/uuid pair
 export async function check(nameIn) {
 	let name = nameIn;
 	let column = 'name';
@@ -67,23 +69,7 @@ export async function check(nameIn) {
 	};
 }
 
-// GET /list equivalent: one page of recent punishments of a type
-export async function list(type, pageIn, perPageIn) {
-	if (!TYPES.includes(type)) {
-		return {
-			message: 'Invalid punishment type',
-			success: false
-		};
-	}
-	const paging = clampPaging(pageIn, perPageIn);
-	if (!paging) {
-		return {
-			message: 'Invalid page numbers',
-			success: false
-		};
-	}
-	const { page, perPage } = paging;
-
+async function list(type, page) {
 	const removedCols = type !== 'kicks' ? ', t1.removed_by_name AS removed_by_name, t1.removed_by_uuid AS removed_by_uuid' : '';
 
 	const result = await query(
@@ -100,34 +86,16 @@ export async function list(type, pageIn, perPageIn) {
 	);
 
 	const pages = await query(`SELECT COUNT(id) AS count FROM ${TABLES[type]} WHERE ${NOT_SILENT}`);
+	const total = Number(pages.rows[0].count);
 
 	return {
-		pragnation: {
-			page: page,
-			pages: Math.floor(Number(pages.rows[0].count) / perPage)
-		},
+		pagination: { page, perPage, total },
 		result: result.rows,
 		success: true
 	};
 }
 
-// GET /history equivalent: punishments for (received by) or by (issued by) a uuid
-export async function history(type, uuid, pageIn, perPageIn) {
-	if (!(/^[0-9a-zA-Z-]{36}$/.test(uuid) || uuid.toLowerCase() === 'console') || (type !== 'by' && type !== 'for')) {
-		return {
-			message: 'Invalid name, UUID, or other options',
-			success: false
-		};
-	}
-	const paging = clampPaging(pageIn, perPageIn);
-	if (!paging) {
-		return {
-			message: 'Invalid page numbers',
-			success: false
-		};
-	}
-	const { page, perPage } = paging;
-
+async function history(type, uuid, page) {
 	const nameResult = await query(`SELECT name FROM ${TABLES.history} WHERE uuid = $1 ORDER BY date DESC LIMIT 1`, [uuid]);
 	if (!nameResult.rows[0]) {
 		return {
@@ -137,18 +105,12 @@ export async function history(type, uuid, pageIn, perPageIn) {
 	}
 	const name = nameResult.rows[0].name;
 
-	// which column identifies the subject: punishments *for* a player match uuid,
-	// punishments *by* a staff member match banned_by_uuid
 	const matchCol = type === 'for' ? 'uuid' : 'banned_by_uuid';
 
-	let count = 0;
-	for (const table of TYPES) {
-		const c = await query(`SELECT COUNT(id) AS count FROM ${TABLES[table]} WHERE ${NOT_SILENT} AND ${matchCol} = $1`, [uuid]);
-		count += Number(c.rows[0].count);
-	}
+	const counts = TYPES.map((table) => `SELECT count(*) AS n FROM ${TABLES[table]} WHERE ${NOT_SILENT} AND ${matchCol} = $1`);
+	const totals = await query(`SELECT sum(n) AS total FROM (${counts.join(' UNION ALL ')}) counts`, [uuid]);
+	const total = Number(totals.rows[0].total);
 
-	// per-type SELECT: the known side gets the literal name, the other side is
-	// joined against the latest-names subquery (same as the old MySQL UNION)
 	const part = (table) => {
 		const removedCols =
 			table !== 'kicks'
@@ -171,31 +133,13 @@ export async function history(type, uuid, pageIn, perPageIn) {
 			username: name,
 			uuid: uuid
 		},
-		pragnation: {
-			page: page,
-			pages: Math.floor(count / perPage)
-		},
+		pagination: { page, perPage, total },
 		result: result.rows,
 		success: true
 	};
 }
 
-// GET /info equivalent: one punishment by id
-export async function info(type, idIn) {
-	if (!TYPES.includes(type)) {
-		return {
-			message: 'Invalid punishment type',
-			success: false
-		};
-	}
-	const id = Number(idIn);
-	if (isNaN(id) || id < 0 || id > 999999) {
-		return {
-			message: 'Invalid ban id',
-			success: false
-		};
-	}
-
+async function info(type, id) {
 	const removedCols =
 		type !== 'kicks'
 			? ', t1.removed_by_name AS removed_by_name, t1.removed_by_uuid AS removed_by_uuid, t1.removed_by_reason AS removed_by_reason'

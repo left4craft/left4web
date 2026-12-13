@@ -1,91 +1,87 @@
-import { BsArrowDown } from 'react-icons/bs';
+import { ButtonLink, Campfire, GameModeCard, PageTitle, Panel, ServerAddress } from '@left4craft/ui';
+import { discord, wiki } from '../utils/links';
 import { PlayerHead, useHeadTracking } from './3d_head';
-import { DiscordLink, discord, Join, PlayLink, ServerAddress, wiki } from './join';
+import { JoinSteps } from './join';
 import { Panorama } from './panorama';
 
 const modes = [
 	{
-		description:
-			'Play semi-vanilla Survival with land claims and a player economy. Protect your first home, trade with your neighbors or build a town together.',
+		description: 'Claim land, trade with other players and build a town together.',
 		name: 'Survival',
-		path: 'survival',
-		player: 'eartharoid'
+		path: 'survival'
 	},
 	{
-		description: 'Try out your next Survival base on a 101×101 plot, experiment with redstone or explore years of builds by other players.',
+		description: 'Test redstone or plan your next base on your own 101 × 101 plot.',
 		name: 'Creative',
-		path: 'creative',
-		player: 'captain_sisko'
+		path: 'creative'
 	},
 	{
-		description: 'Get a group of 4–8 players together for a round of Party Games. We built over a dozen minigames just for Left4Craft.',
+		description: 'Gather 4–8 players for a round of minigames we built for Left4Craft.',
 		name: 'Party Games',
-		path: 'partygames',
-		player: 'cpt_myles'
+		path: 'partygames'
 	}
 ];
 
-export function Homepage() {
-	const cards = useHeadTracking();
+function Community() {
+	const players = useHeadTracking();
 	return (
-		<main className="homepage text-white">
-			<Panorama />
-			<section className="welcome container mx-auto px-6 md:px-12" aria-labelledby="welcome-heading">
-				<div className="welcome-copy">
-					<h1 id="welcome-heading" className="font-bold">
-						Small Community Minecraft
-					</h1>
-					<p className="mt-5 max-w-lg text-lg sm:text-xl font-medium">
-						We’ve been building together since 2013. Join Left4Craft for free and play semi-vanilla Survival on Java Edition.
-					</p>
-					<div className="flex gap-4 mt-7 mb-3">
-						<PlayLink />
-						<DiscordLink />
-					</div>
-					<ServerAddress />
-				</div>
-				<a className="down-arrow" href="#survival" aria-label="Explore the server">
-					<BsArrowDown className="motion-safe:animate-bounce" aria-hidden="true" />
-				</a>
-			</section>
-			<div ref={cards} className="max-w-6xl px-5 sm:px-8 mx-auto text-center">
-				<section id="survival" aria-label="Game modes" className="feature-row">
-					{modes.map(({ name, player, description, path }) => (
-						<a key={player} className="feature" href={`${wiki}/gamemodes/${path}/`}>
-							<PlayerHead player={player} />
-							<h2>{name}</h2>
-							<p>{description}</p>
-						</a>
-					))}
-				</section>
-				<section id="community" aria-label="Community" className="feature-row">
-					<article className="feature">
-						<PlayerHead player="snickreny" />
-						<h2>Since 2013</h2>
-						<p>
-							Left4Craft has been online since November 2013. Meet the people behind the builds and find someone to play with on{' '}
-							<a href={discord}>Discord</a>.
-						</p>
-					</article>
-					<article className="feature">
-						<PlayerHead player="twigo" />
-						<h2>Custom Code</h2>
-						<p>
-							We write our own plugins and maintain this website ourselves. You can explore our open source projects on{' '}
-							<a href="https://github.com/Left4Craft">GitHub</a>.
-						</p>
-					</article>
-					<article className="feature">
-						<PlayerHead player="xtimbo" />
-						<h2>Blazing Fast</h2>
-						<p>
-							We run our own servers to keep gameplay smooth. Check the <a href="https://status.left4craft.org/">status page</a> for uptime and
-							performance.
-						</p>
-					</article>
-				</section>
+		<section id="community" className="home-community" aria-labelledby="community-heading">
+			<Campfire />
+			<div ref={players} className="flex justify-center gap-2">
+				{['eartharoid', 'captain_sisko', 'cpt_myles', 'snickreny', 'twigo', 'xtimbo'].map((player) => (
+					<PlayerHead key={player} player={player} />
+				))}
 			</div>
-			<Join />
-		</main>
+			<h2 id="community-heading">Meet your neighbors</h2>
+			<p>Show us your latest build or find a fourth for Party Games.</p>
+			<ButtonLink href={discord}>Join Discord</ButtonLink>
+		</section>
+	);
+}
+
+export function Homepage() {
+	return (
+		<>
+			<section className="home-hero">
+				<Panorama />
+				<PageTitle
+					eyebrow="Building together since 2013"
+					description="Join a small Java Edition server. Build a home, protect your land and play semi-vanilla Survival for free."
+				>
+					Minecraft is better
+					<br /> with neighbors.
+				</PageTitle>
+				<ServerAddress />
+			</section>
+			<div className="home-content">
+				<section id="survival" aria-labelledby="modes-heading">
+					<div className="flex items-center gap-4">
+						<h2 id="modes-heading">Game modes</h2>
+						<span className="h-px flex-1 bg-current/15" />
+						<a className="text-sm font-bold hover:underline" href={`${wiki}/welcome/`}>
+							Player guide <span aria-hidden="true">↗</span>
+						</a>
+					</div>
+					<div className="grid gap-x-5 gap-y-10 pt-10 md:grid-cols-3">
+						{modes.map(({ name, description, path }) => (
+							<GameModeCard key={path} mode={path} name={name} href={`${wiki}/gamemodes/${path}/`}>
+								{description}
+							</GameModeCard>
+						))}
+					</div>
+				</section>
+				<div className="grid gap-6 md:grid-cols-2">
+					<Panel id="join" className="flex flex-col items-start gap-5" aria-labelledby="join-heading" tabIndex={-1}>
+						<h2 id="join-heading">How to join Left4Craft</h2>
+						<ServerAddress />
+						<JoinSteps />
+						<a className="font-bold hover:underline" href="/join#help">
+							Bedrock setup and troubleshooting <span aria-hidden="true">→</span>
+						</a>
+					</Panel>
+					<Community />
+				</div>
+			</div>
+		</>
 	);
 }

@@ -1,6 +1,5 @@
 import { check } from '../../../utils/litebans';
 
-// client-side ban search: /api/punishments/check?name=<username|uuid>
 export default async (req, res) => {
 	const { name } = req.query;
 	if (!name) {
