@@ -70,9 +70,14 @@ export default function Punishments({ data, type = [] }) {
 	);
 }
 
+// Build the first response on the Worker, where Hyperdrive is available.
+export function getStaticPaths() {
+	return { fallback: 'blocking', paths: [] };
+}
+
 export async function getStaticProps({ params }) {
 	try {
-		const records = await getRecords(params?.args);
+		const records = await getRecords(params.args);
 		if (!records) return { notFound: true };
 		records.data.timestamp = Date.now();
 		return { props: records, revalidate: 300 };

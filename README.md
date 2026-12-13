@@ -35,7 +35,8 @@ npm run dev                      # next dev with wrangler's local binding proxy
 Restart `npm run dev` after editing `.dev.vars`. Set `SITE_URL` to the local origin for checkout redirects. Set `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE`
 to use Wrangler's local proxy, or leave it unset to use `DATABASE_URL` directly.
 
-Set `DATABASE_URL` and `STRIPE_SECRET_KEY` for a full build. If either service is unavailable, the affected pages retry on the Worker.
+Set `STRIPE_SECRET_KEY` to pre-render the shop. The Worker loads moderation records on the first
+request for each page and revalidates them every five minutes.
 
 ## Deploy
 

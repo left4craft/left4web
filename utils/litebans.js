@@ -16,8 +16,8 @@ const NOT_SILENT = 'silent::int = 0';
 
 const perPage = 15;
 
-export async function getRecords(args = ['bans']) {
-	const [category, target, id] = args;
+export async function getRecords(args = []) {
+	const [category = 'bans', target, id] = args;
 	if (args.length > 3) return null;
 
 	if (TYPES.includes(category) && target === 'info' && /^\d{1,6}$/.test(id)) {
