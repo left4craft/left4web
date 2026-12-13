@@ -38,6 +38,16 @@ to use Wrangler's local proxy, or leave it unset to use `DATABASE_URL` directly.
 Set `STRIPE_SECRET_KEY` to pre-render the shop. The Worker loads moderation records on the first
 request for each page and revalidates them every five minutes.
 
+## Spawn tour
+
+The home page serves the Classic layout in HTML. Browsers with WebGL 2 load the interactive tour over a
+still image. Reduced motion and data saving select Classic by default. Use `/?view=classic` and `/?view=3d`
+to compare views, or link to a stop with a fragment such as `/#creative`.
+
+Tour stops and their links live in `components/tour/tour.js`. Each stop needs a landscape and portrait
+preview in `public/views`. The renderer loads the terrain and textures from `public/world`.
+Run `npm test` for the camera and renderer checks and `node scripts/check-seo.mjs` after a production build.
+
 ## Deploy
 
 ```bash

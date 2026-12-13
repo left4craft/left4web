@@ -11,7 +11,7 @@ export default function Terms() {
 					<p>Welcome to Left4Craft!</p>
 					<p>
 						These terms and conditions outline the rules and regulations for the use of Left4Craft&apos;s Website, located at{' '}
-						<Link href="/">https://www.left4craft.org</Link>. Left4Craft is not affiliated with Mojang AB.
+						<a href="/">https://www.left4craft.org</a>. Left4Craft is not affiliated with Mojang AB.
 					</p>
 					<p>
 						By accessing this website we assume you accept these terms and conditions. Do not continue to use Left4Craft if you do not agree to all of

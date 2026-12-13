@@ -21,7 +21,7 @@ export default function HistoryPage({ orders, userId, failed }) {
 						<div className="requires-js">
 							<Feedback state="loading" title="Loading purchases…" />
 						</div>
-						<noscript>Enable JavaScript to view your receipts.</noscript>
+						<p className="static-only">Enable JavaScript to view your receipts.</p>
 					</>
 				) : failed || (error && error.status !== 401) || (session && session.user.id !== userId) ? (
 					<Feedback state="error" title="Could not load purchases" retry={() => window.location.reload()} />

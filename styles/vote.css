@@ -36,8 +36,3 @@
 .l4c-votes a span {
 	flex-shrink: 0;
 }
-@media (scripting: none) {
-	.l4c-votes progress {
-		display: none;
-	}
-}

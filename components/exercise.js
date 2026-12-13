@@ -11,7 +11,10 @@ export function Exercise({ title, scene }) {
 				<output className="font-display text-6xl text-ember" aria-label="Result">
 					{fizzBuzz(count)}
 				</output>
-				<Button onClick={() => setCount(count + 1)}>Add 1</Button>
+				<Button className="requires-js" onClick={() => setCount(count + 1)}>
+					Add 1
+				</Button>
+				<p className="static-only">Enable JavaScript to play FizzBuzz.</p>
 			</Panel>
 		</>
 	);

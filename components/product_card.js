@@ -27,6 +27,7 @@ export default function ShopProduct({ product, item, ready, add }) {
 	return (
 		<>
 			<ProductCard art={<Image src={image} width={80} height={80} alt="" />} name={product.name} price={price}>
+				{description && <p className="static-only whitespace-pre-line">{description}</p>}
 				<div className="catalog-actions requires-js">
 					{addButton}
 					{description && (

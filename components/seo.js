@@ -44,6 +44,8 @@ const pages = {
 };
 
 const utilityTitles = {
+	'/404': 'Page Not Found',
+	'/500': 'Server Error',
 	'/login': 'Log In',
 	'/onboarding/guangxin': 'FizzBuzz — Guangxin',
 	'/onboarding/james': 'FizzBuzz — James',

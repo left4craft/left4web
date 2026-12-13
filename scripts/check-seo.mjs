@@ -22,6 +22,18 @@ for (const file of globSync('**/*.html', { cwd: folder })) {
 		assert.equal(html.match(/<canvas\b/g)?.length, 1, url);
 		assert.match(head, /<title[^>]*>[^<]+<\/title>/, url);
 	}
+	if (file === 'index.html') {
+		const main = html.split('<main')[1].split('</main>')[0];
+		assert.match(main, /mc\.left4craft\.org/);
+		assert.match(main, /href="\/join"/);
+		assert.match(main, /id="join"/);
+		assert.match(main, /id="community"/);
+		assert.match(main, /src="\/images\/panorama\/3\.webp"/);
+		assert.doesNotMatch(head, /http-equiv="refresh"/i);
+	} else {
+		const scene = html.match(/\/images\/scenes\/[^"<>]+?\.webp/)?.[0];
+		assert.ok(scene && readFileSync(`public${scene}`).length, `Missing static artwork on ${url}`);
+	}
 	if (head.includes('name="robots" content="noindex"')) {
 		assert.ok(!head.includes('rel="canonical"'), file);
 		continue;

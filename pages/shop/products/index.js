@@ -27,6 +27,7 @@ export default function ProductPage({ catalog }) {
 			</PageHero>
 			{categories.length ? (
 				<div className="catalog-section">
+					<p className="static-only">Enable JavaScript to add items to your cart and check out.</p>
 					<div className="catalog-toolbar requires-js">
 						<SegmentedControl
 							label="Product category"

@@ -81,7 +81,7 @@ export default function Login() {
 					/>
 				</fieldset>
 			)}
-			<noscript>Enable JavaScript to log in.</noscript>
+			<p className="static-only">Enable JavaScript to log in.</p>
 		</PageHero>
 	);
 }

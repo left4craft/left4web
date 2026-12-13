@@ -45,16 +45,18 @@ export function Panorama() {
 		<div className="panorama" aria-hidden="true" ref={camera}>
 			<div className="panorama-camera">
 				{[3, 5, 0, 2, 1, 4].map((side) => (
-					<Image
-						key={side}
-						src={`/images/panorama/${side}.webp`}
-						width={1000}
-						height={1000}
-						className={`face-${side}`}
-						alt=""
-						loading="eager"
-						fetchPriority={side === 3 || side === 5 ? 'high' : 'low'}
-					/>
+					<picture key={side}>
+						<source type="image/avif" srcSet={`/images/panorama/${side}.avif`} />
+						<Image
+							src={`/images/panorama/${side}.webp`}
+							width={1000}
+							height={1000}
+							className={`face-${side}`}
+							alt=""
+							loading="lazy"
+							fetchPriority={side === 3 || side === 5 ? 'high' : 'low'}
+						/>
+					</picture>
 				))}
 			</div>
 		</div>

@@ -1,3 +1,22 @@
+/* Match the web fonts while they load. */
+@font-face {
+	font-family: "Jersey Fallback";
+	src: local("Arial"), local("Roboto"), local("Liberation Sans");
+	size-adjust: 84.25%;
+	ascent-override: 95%;
+	descent-override: 32%;
+	line-gap-override: 0%;
+}
+@font-face {
+	font-family: "Jakarta Fallback";
+	src: local("Arial Bold"), local("Roboto Bold"), local("Liberation Sans Bold");
+	font-weight: 600 800;
+	size-adjust: 94%;
+	ascent-override: 110%;
+	descent-override: 23%;
+	line-gap-override: 0%;
+}
+
 .home-hero {
 	position: relative;
 	isolation: isolate;
@@ -10,14 +29,12 @@
 	padding: 56px 4% 72px;
 	color: #fff5d8;
 	text-align: center;
-}
-
-.home-hero .l4c-title {
 	text-shadow: 0 2px 8px #071615bd;
 }
 
-.home-hero .l4c-title > span {
-	justify-content: center;
+.home-hero .kicker {
+	display: block;
+	text-transform: uppercase;
 	color: #ffcb73;
 	text-shadow:
 		0 2px 2px #071615,
@@ -27,6 +44,9 @@
 }
 
 .home-hero h1 {
+	font-family: var(--l4c-display);
+	font-weight: 400;
+	white-space: nowrap;
 	margin: 20px 0;
 	font-size: clamp(38px, min(12.6vw, 12.5svh), 104px);
 	letter-spacing: -0.012em;
@@ -52,11 +72,13 @@
 }
 
 .home-hero .l4c-address code {
+	min-width: 8.9em;
 	color: var(--l4c-text);
 	font-size: clamp(14px, 4vw, 17px);
 }
 
 .home-hero .l4c-address button {
+	min-width: 104px;
 	background: var(--l4c-primary);
 	color: var(--l4c-on-primary);
 	min-height: 40px;
@@ -78,6 +100,7 @@
 }
 
 .home-community {
+	container-type: inline-size;
 	position: relative;
 	isolation: isolate;
 	overflow: hidden;
@@ -90,11 +113,24 @@
 	color: #2f2125;
 }
 
-.home-community .l4c-campfire {
+.campfire {
 	position: absolute;
 	inset: 0;
 	z-index: -1;
-	background: linear-gradient(#ffda91 60%, #102625 90%);
+	image-rendering: pixelated;
+	background:
+		url("/images/scenes/campfire.webp") center / 100% 100%,
+		linear-gradient(#ffda91 60%, #102625 90%);
+}
+
+.campfire .l4c-campfire {
+	background: transparent;
+}
+
+@container (max-width: 400px) {
+	.campfire {
+		background-image: url("/images/scenes/campfire-compact.webp"), linear-gradient(#ffda91 60%, #102625 90%);
+	}
 }
 
 .home-community h2 {
@@ -120,6 +156,12 @@
 	height: var(--size);
 	margin-inline: 5px;
 	position: relative;
+}
+@container (max-width: 260px) {
+	.player-head {
+		--size: 24px;
+		margin-inline: 3px;
+	}
 }
 .player-head > * {
 	position: absolute;
@@ -167,7 +209,9 @@
 	pointer-events: none;
 	overflow: hidden;
 	z-index: -1;
-	background: #102625;
+	background:
+		var(--poster, none) center / cover,
+		#102625;
 }
 
 .panorama::after {
@@ -188,12 +232,17 @@
 }
 
 .panorama-camera {
-	/* 0.5 / tan(37.5deg) gives a 75 degree vertical field of view. */
-	--focal: 65.16cqh;
+	/* Limit the field of view to 75° vertically and about 130° horizontally. */
+	--focal: max(65.16cqh, 23cqw);
 	--view: translateZ(var(--focal)) rotateX(var(--panorama-pitch, -25deg));
 	position: absolute;
 	inset: 0;
 	perspective: var(--focal);
+}
+
+/* The camera's perspective must apply directly to each image. */
+.panorama-camera picture {
+	display: contents;
 }
 
 @supports (animation-timeline: scroll(root)) and (animation-range-end: 100cqh) {

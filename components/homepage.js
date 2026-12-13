@@ -1,8 +1,9 @@
-import { ButtonLink, Campfire, GameModeCard, PageTitle, Panel, ServerAddress } from '@left4craft/ui';
+import { ButtonLink, GameModeCard, Panel, ServerAddress } from '@left4craft/ui';
 import { discord, wiki } from '../utils/links';
 import { PlayerHead, useHeadTracking } from './3d_head';
+import { Campfire } from './campfire';
 import { JoinSteps } from './join';
-import { Panorama } from './panorama';
+import { SpawnTour } from './tour';
 
 const modes = [
 	{
@@ -12,11 +13,13 @@ const modes = [
 	},
 	{
 		description: 'Test redstone or plan your next base on your own 101 × 101 plot.',
+		id: 'creative',
 		name: 'Creative',
 		path: 'creative'
 	},
 	{
 		description: 'Gather 4–8 players for a round of minigames we built for Left4Craft.',
+		id: 'party',
 		name: 'Party Games',
 		path: 'partygames'
 	}
@@ -42,17 +45,7 @@ function Community() {
 export function Homepage() {
 	return (
 		<>
-			<section className="home-hero">
-				<Panorama />
-				<PageTitle
-					eyebrow="Building together since 2013"
-					description="Join a small Java Edition server. Build a home, protect your land and play semi-vanilla Survival for free."
-				>
-					Minecraft is better
-					<br /> with neighbors.
-				</PageTitle>
-				<ServerAddress />
-			</section>
+			<SpawnTour />
 			<div className="home-content">
 				<section id="survival" aria-labelledby="modes-heading">
 					<div className="flex items-center gap-4">
@@ -63,8 +56,8 @@ export function Homepage() {
 						</a>
 					</div>
 					<div className="grid gap-x-5 gap-y-10 pt-10 md:grid-cols-3">
-						{modes.map(({ name, description, path }) => (
-							<GameModeCard key={path} mode={path} name={name} href={`${wiki}/gamemodes/${path}/`}>
+						{modes.map(({ id, name, description, path }) => (
+							<GameModeCard key={path} id={id} mode={path} name={name} href={`${wiki}/gamemodes/${path}/`}>
 								{description}
 							</GameModeCard>
 						))}
@@ -72,7 +65,9 @@ export function Homepage() {
 				</section>
 				<div className="grid gap-6 md:grid-cols-2">
 					<Panel id="join" className="flex flex-col items-start gap-5" aria-labelledby="join-heading" tabIndex={-1}>
-						<h2 id="join-heading">How to join Left4Craft</h2>
+						<h2 id="join-heading">
+							<span id="play">How to join Left4Craft</span>
+						</h2>
 						<ServerAddress />
 						<JoinSteps />
 						<a className="font-bold hover:underline" href="/join#help">

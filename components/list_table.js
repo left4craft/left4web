@@ -94,10 +94,10 @@ export function ListTable({ data, category, path, scope }) {
 					<div className="requires-js">
 						<Pagination page={page + 1} pageSize={perPage} total={total} onChange={(next) => router.push(`${path}/${next}`)} />
 					</div>
-					<noscript>
+					<nav className="static-only flex flex-wrap gap-2" aria-label="Record pages">
 						{page > 0 && <ButtonLink href={`${path}/${page}`}>Previous page</ButtonLink>}
 						{(page + 1) * perPage < total && <ButtonLink href={`${path}/${page + 2}`}>Next page</ButtonLink>}
-					</noscript>
+					</nav>
 				</>
 			)}
 		</div>

@@ -1,0 +1,178 @@
+[
+	{
+		"color": "black",
+		"glow": false,
+		"lines": ["GO NO FURTHER", "-", "EVIL AHEAD", "-"],
+		"pos": [-15, 10, -69],
+		"rotation": 14,
+		"type": "oak_sign"
+	},
+	{
+		"color": "light_blue",
+		"glow": true,
+		"lines": ["", "Survival", "Portal", ""],
+		"pos": [0, 29, -19],
+		"rotation": 0,
+		"type": "warped_sign"
+	},
+	{
+		"color": "green",
+		"facing": "south",
+		"glow": true,
+		"lines": ["kingXgaming1", "-", "Builder", ""],
+		"pos": [52, 29, -8],
+		"type": "oak_wall_sign"
+	},
+	{
+		"color": "green",
+		"facing": "south",
+		"glow": true,
+		"lines": ["LeiaLen", "-", "Helper", ""],
+		"pos": [58, 29, -8],
+		"type": "oak_wall_sign"
+	},
+	{
+		"color": "green",
+		"facing": "west",
+		"glow": true,
+		"lines": ["xTimbo", "-", "Helper", "Builder"],
+		"pos": [58, 29, -7],
+		"type": "oak_wall_sign"
+	},
+	{
+		"color": "green",
+		"facing": "west",
+		"glow": true,
+		"lines": ["n1ghtn0x", "-", "Helper", ""],
+		"pos": [58, 29, -5],
+		"type": "oak_wall_sign"
+	},
+	{
+		"color": "blue",
+		"facing": "west",
+		"glow": true,
+		"lines": ["HeroQuinster", "-", "Moderator", "Builder"],
+		"pos": [58, 29, -3],
+		"type": "oak_wall_sign"
+	},
+	{
+		"color": "cyan",
+		"facing": "west",
+		"glow": true,
+		"lines": ["vleeskeesie", "-", "Admin", "Builder"],
+		"pos": [58, 29, -1],
+		"type": "oak_wall_sign"
+	},
+	{
+		"color": "light_blue",
+		"glow": true,
+		"lines": ["", "Party", "Games", ""],
+		"pos": [-21, 29, 2],
+		"rotation": 12,
+		"type": "warped_sign"
+	},
+	{
+		"color": "green",
+		"facing": "west",
+		"glow": true,
+		"lines": ["Twigo", "-", "Head Builder", "Moderator"],
+		"pos": [58, 29, 2],
+		"type": "oak_wall_sign"
+	},
+	{
+		"color": "cyan",
+		"facing": "west",
+		"glow": true,
+		"lines": ["EnTo34redstone", "-", "Admin", ""],
+		"pos": [58, 29, 5],
+		"type": "oak_wall_sign"
+	},
+	{
+		"color": "blue",
+		"facing": "west",
+		"glow": true,
+		"lines": ["Melkjongenw", "-", "Moderator", "Builder"],
+		"pos": [58, 29, 7],
+		"type": "oak_wall_sign"
+	},
+	{
+		"color": "blue",
+		"facing": "west",
+		"glow": true,
+		"lines": ["Snickreny", "-", "Moderator", "Builder"],
+		"pos": [58, 29, 9],
+		"type": "oak_wall_sign"
+	},
+	{
+		"color": "blue",
+		"facing": "west",
+		"glow": true,
+		"lines": ["Yuukina", "-", "Moderator", "Builder"],
+		"pos": [58, 29, 11],
+		"type": "oak_wall_sign"
+	},
+	{
+		"color": "green",
+		"facing": "north",
+		"glow": true,
+		"lines": ["Librada", "-", "Builder", ""],
+		"pos": [52, 29, 12],
+		"type": "oak_wall_sign"
+	},
+	{
+		"color": "blue",
+		"facing": "north",
+		"glow": true,
+		"lines": ["Tedduck", "-", "Moderator", "Builder"],
+		"pos": [58, 29, 12],
+		"type": "oak_wall_sign"
+	},
+	{
+		"color": "light_blue",
+		"glow": true,
+		"lines": ["", "Creative", "Portal", ""],
+		"pos": [0, 29, 23],
+		"rotation": 8,
+		"type": "warped_sign"
+	},
+	{
+		"color": "cyan",
+		"facing": "west",
+		"glow": true,
+		"lines": ["Eartharoid", "-", "Admin", ""],
+		"pos": [58, 30, 1],
+		"type": "oak_wall_sign"
+	},
+	{
+		"color": "black",
+		"facing": "west",
+		"glow": false,
+		"lines": ["-=-=-=-=-=-=-=-", "Server", "Information", "-=-=-=-=-=-=-=-"],
+		"pos": [41, 30, 2],
+		"type": "oak_wall_sign"
+	},
+	{
+		"color": "cyan",
+		"facing": "west",
+		"glow": true,
+		"lines": ["CPT_Myles", "-", "Admin", "Builder"],
+		"pos": [58, 30, 3],
+		"type": "oak_wall_sign"
+	},
+	{
+		"color": "red",
+		"facing": "west",
+		"glow": true,
+		"lines": ["Captain_Sisko", "-", "Owner", ""],
+		"pos": [58, 31, 2],
+		"type": "oak_wall_sign"
+	},
+	{
+		"color": "light_blue",
+		"glow": true,
+		"lines": ["More", "Parkour", "In The Hub Of", "/Partygames"],
+		"pos": [-89, 44, 37],
+		"rotation": 10,
+		"type": "oak_sign"
+	}
+]

@@ -29,6 +29,7 @@ export default function Shop({ ranks: subscriptions }) {
 						<div>
 							<h2>Rank subscriptions</h2>
 							<p>First 30 days free per Minecraft account. Subscriptions renew automatically. Cancel anytime.</p>
+							<p className="static-only">Enable JavaScript to subscribe.</p>
 						</div>
 						<div className="requires-js">
 							<SegmentedControl label="Billing interval" options={billingOptions} value={billing} onChange={setBilling} />

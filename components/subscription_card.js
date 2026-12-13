@@ -15,6 +15,10 @@ export function SubscriptionCard({ rank, annual }) {
 			price={
 				<>
 					{price} <small>/ {annual ? 'year' : 'month'}</small>
+					<span className="static-only">
+						<br />
+						{toReadablePrice(rank.price[1])} <small>/ year</small>
+					</span>
 				</>
 			}
 			description={annual && savings > 0 ? `Save ${toReadablePrice(savings)} per year` : undefined}
@@ -27,7 +31,7 @@ export function SubscriptionCard({ rank, annual }) {
 					))}
 				</ul>
 			)}
-			<ButtonLink href={`/shop/subscription/checkout?${query}`} variant="primary" aria-label={`Subscribe to ${rank.name}`}>
+			<ButtonLink className="requires-js" href={`/shop/subscription/checkout?${query}`} variant="primary" aria-label={`Subscribe to ${rank.name}`}>
 				Subscribe
 			</ButtonLink>
 		</ProductCard>

@@ -1,9 +1,26 @@
+import localFont from 'next/font/local';
 import Head from 'next/head';
+import Script from 'next/script';
+import { useEffect } from 'react';
 import Layout from '../components/layout';
 import { Seo } from '../components/seo';
 import '../styles/site.css';
 
+const display = localFont({
+	adjustFontFallback: false,
+	fallback: ['Jersey Fallback', 'sans-serif'],
+	src: '../node_modules/@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2',
+	weight: '400'
+});
+const body = localFont({
+	adjustFontFallback: false,
+	fallback: ['Jakarta Fallback', 'system-ui', 'sans-serif'],
+	src: '../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2',
+	weight: '200 800'
+});
+
 export default function App({ Component, pageProps }) {
+	useEffect(() => window.siteReady?.(), []);
 	return (
 		<>
 			<Head>
@@ -12,7 +29,16 @@ export default function App({ Component, pageProps }) {
 				<meta name="theme-color" content="#102625" />
 				<link rel="icon" href="/favicon.ico" />
 			</Head>
+			<style jsx global>{`
+        html.l4c-theme {
+          --l4c-display: ${display.style.fontFamily};
+          --l4c-body: ${body.style.fontFamily};
+        }
+      `}</style>
 			<Seo />
+			{process.env.NODE_ENV === 'production' && (
+				<Script src="https://analytics.ahrefs.com/analytics.js" data-key="nhOc9TBo6ykbaDieJxn7fA" strategy="lazyOnload" />
+			)}
 			<Layout>
 				<Component {...pageProps} />
 			</Layout>

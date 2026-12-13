@@ -10,6 +10,9 @@ const nextConfig = {
 			'node_modules/pg-cloudflare/**',
 			'node_modules/stripe/**'
 		]
+	},
+	async redirects() {
+		return [{ destination: '/?view=classic', permanent: false, source: '/classic' }];
 	}
 };
 

@@ -10,7 +10,7 @@ export function CheckoutLoading({ title }) {
 			<div className="requires-js">
 				<Feedback state="loading" title={title} />
 			</div>
-			<noscript>Enable JavaScript to verify your Minecraft account and check out.</noscript>
+			<p className="static-only">Enable JavaScript to verify your Minecraft account and check out.</p>
 		</>
 	);
 }

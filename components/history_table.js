@@ -21,13 +21,13 @@ export function HistoryTable({ data, scope }) {
 						onChange={(next) => router.push(`/punishments/${next}/${uuid}/1`)}
 					/>
 				</div>
-				<noscript>
+				<nav className="static-only flex flex-wrap gap-2" aria-label="Player history">
 					{scopes.map(({ label, value }) => (
 						<ButtonLink key={value} href={`/punishments/${value}/${uuid}/1`}>
 							{label}
 						</ButtonLink>
 					))}
-				</noscript>
+				</nav>
 				<ButtonLink size="small" href="/punishments">
 					Back to list
 				</ButtonLink>
