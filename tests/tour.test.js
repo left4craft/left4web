@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm';
 import { createParallax } from '../components/tour/camera.js';
 import { selectView } from '../components/tour/entry.js';
 import { route, sight, travelTime } from '../components/tour/route.js';
-import { touchStop } from '../components/tour/scroll.js';
+import { touchPosition, touchStop } from '../components/tour/scroll.js';
 import { fileFor, indexOfHash, joinStep, last, modes, stops } from '../components/tour/tour.js';
 
 test('A blocked WebGL context stays on Classic before the first paint, even with an explicit 3D link', () => {
@@ -27,15 +27,22 @@ test('A blocked WebGL context stays on Classic before the first paint, even with
 	}
 });
 
-test('Touch momentum can finish a turn without starting the next one', () => {
-	assert.equal(touchStop(0, 0.14, 0.3), undefined);
-	assert.equal(touchStop(0, 0.3, 1.35), 1);
-	assert.equal(touchStop(3, 2.7, 0.8), 2);
-	assert.equal(touchStop(2, 2.018, 0.65), 1);
-	assert.equal(touchStop(0.98, 1.2, 1.8), 2);
-	assert.equal(touchStop(1.02, 0.8, 0.2), 0);
-	assert.equal(touchStop(0, 1.4, 2.6), 2);
-	assert.equal(touchStop(3, 1.6, 0.4), 1);
+test('Light vertical swipes advance from rest even if the page did not scroll', () => {
+	assert.equal(touchStop(0, 16), 1);
+	assert.equal(touchStop(2, -16), 1);
+	assert.equal(touchStop(0.98, 18), 2);
+	assert.equal(touchStop(1.02, -18), 0);
+	assert.equal(touchStop(1, 0), undefined);
+	assert.equal(touchStop(1, 6), undefined);
+	assert.equal(touchStop(1, 22, -65), undefined);
+});
+
+test('A single drag and its momentum stay within one chapter of the starting view', () => {
+	assert.equal(touchPosition(2, 2.4), 2.4);
+	assert.equal(touchPosition(2, 5.5), 3);
+	assert.equal(touchStop(2, 1200), 3);
+	assert.equal(touchPosition(4, 0.5), 3);
+	assert.equal(touchStop(4, -1200), 3);
 });
 
 test('The three playable modes lead to the join prompt before the optional tour', () => {

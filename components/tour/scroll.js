@@ -2,15 +2,15 @@ import { createLenisWheel } from './lenis-wheel.js';
 import { travelTime } from './route.js';
 
 const turnThreshold = 0.32;
+const swipePixels = 14;
 
-// Momentum can finish a turn. Only a deliberate drag can commit another one.
-export function touchStop(start, release, position) {
+export function touchStop(start, dy, dx = 0) {
+	if (Math.abs(dy) >= swipePixels && Math.abs(dy) > Math.abs(dx)) return Math.round(start) + Math.sign(dy);
+}
+
+export function touchPosition(start, position) {
 	const chapter = Math.round(start);
-	const sign = Math.sign(position - start);
-	if ((position - chapter) * sign < turnThreshold) return;
-	const dragged = (release - chapter) * sign;
-	const turns = Math.max(1, Math.floor(dragged + 1 - turnThreshold));
-	return chapter + sign * turns;
+	return Math.max(chapter - 1, Math.min(chapter + 1, position));
 }
 
 // Lenis handles wheel gestures. Touch and keyboard share
@@ -96,7 +96,7 @@ export function createScroll({ count, initial = 0, onUpdate, onInput }) {
 			publish(value);
 		} else {
 			// Track a finger closely, then let momentum ease out after release.
-			const touching = touch && touch.release === undefined;
+			const touching = touch && !touch.released;
 			const mix = 1 - Math.exp(-dt / (touching ? 62 : 185));
 			const distance = target - progress;
 			const rate = (touching ? 1.28 : 0.8) + Math.max(0, Math.abs(distance) - 1) * 0.95;
@@ -150,11 +150,12 @@ export function createScroll({ count, initial = 0, onUpdate, onInput }) {
 		clearTimeout(rest);
 		if (locked || tween) return;
 		if (touch) {
-			if (touch.release === undefined) return;
-			if (direction) {
-				const position = lastY / step;
-				touch.stop ??= touchStop(touch.start, touch.release, position);
-				target = touch.stop ?? position;
+			if (!touch.released) return;
+			if (direction && touch.origin) {
+				touch.stop ??= touchStop(touch.start, lastY - touch.start * step, touch.dx);
+			}
+			if (touch.stop !== undefined) {
+				target = clamp(touch.stop);
 				schedule();
 			}
 			// Wait for native inertia to end before syncing the scroll track.
@@ -187,6 +188,7 @@ export function createScroll({ count, initial = 0, onUpdate, onInput }) {
 		coasting = false;
 		tween = null;
 		target = clamp(y / step);
+		if (touch) target = touchPosition(touch.start, target);
 		onInput?.();
 		schedule();
 		settle();
@@ -197,18 +199,28 @@ export function createScroll({ count, initial = 0, onUpdate, onInput }) {
 	listen('scroll', nativeScroll);
 	listen('resize', measure);
 	listen('touchstart', (event) => {
-		if (locked || event.touches.length > 1) return;
+		if (locked) return;
+		if (event.touches.length > 1) {
+			if (touch) touch.origin = null;
+			return;
+		}
 		clearTimeout(rest);
 		if (touch || tween || target !== progress || wheel?.moving) {
 			cancel();
 			onInput?.();
 		}
 		direction = 0;
-		touch = { start: progress };
+		touch = { origin: event.touches[0], start: progress };
 	});
 	function release(event) {
 		if (!touch || event.touches.length) return;
-		touch.release = target;
+		touch.released = true;
+		// Safari can consume a short swipe without moving the document.
+		const end = event.changedTouches?.[0];
+		if (event.type === 'touchend' && touch.origin && end) {
+			touch.dx = touch.origin.clientX - end.clientX;
+			touch.stop = touchStop(touch.start, touch.origin.clientY - end.clientY, touch.dx);
+		}
 		settle();
 	}
 	listen('touchend', release);
