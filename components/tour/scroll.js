@@ -1,6 +1,18 @@
 import { createLenisWheel } from './lenis-wheel.js';
 import { travelTime } from './route.js';
 
+const turnThreshold = 0.32;
+
+// Momentum can finish a turn. Only a deliberate drag can commit another one.
+export function touchStop(start, release, position) {
+	const chapter = Math.round(start);
+	const sign = Math.sign(position - start);
+	if ((position - chapter) * sign < turnThreshold) return;
+	const dragged = (release - chapter) * sign;
+	const turns = Math.max(1, Math.floor(dragged + 1 - turnThreshold));
+	return chapter + sign * turns;
+}
+
 // Lenis handles wheel gestures. Touch and keyboard share
 // its chapter spacing and publish the same progress coordinate.
 export function createScroll({ count, initial = 0, onUpdate, onInput }) {
@@ -22,7 +34,7 @@ export function createScroll({ count, initial = 0, onUpdate, onInput }) {
 	let target = progress;
 	let lastY = 0;
 	let locked = false;
-	let touching = false;
+	let touch;
 	let tween = null;
 	let coasting = false;
 	let frame = 0;
@@ -40,6 +52,7 @@ export function createScroll({ count, initial = 0, onUpdate, onInput }) {
 	function measure() {
 		const interrupted = wheel?.moving;
 		if (interrupted) cancel();
+		const previousStep = step;
 		const pos = step ? clamp(lastY / step) : target;
 		const h = root.clientHeight;
 		// Mobile address bars can resize the viewport throughout a single swipe.
@@ -50,7 +63,7 @@ export function createScroll({ count, initial = 0, onUpdate, onInput }) {
 			step = Math.round(Math.max(390, Math.min(760, h * 0.68)));
 		}
 		track.style.height = `${h + step * last}px`;
-		write(pos);
+		if (step !== previousStep) write(pos);
 		wheel?.resize();
 		if (interrupted) settle();
 	}
@@ -83,6 +96,7 @@ export function createScroll({ count, initial = 0, onUpdate, onInput }) {
 			publish(value);
 		} else {
 			// Track a finger closely, then let momentum ease out after release.
+			const touching = touch && touch.release === undefined;
 			const mix = 1 - Math.exp(-dt / (touching ? 62 : 185));
 			const distance = target - progress;
 			const rate = (touching ? 1.28 : 0.8) + Math.max(0, Math.abs(distance) - 1) * 0.95;
@@ -102,6 +116,7 @@ export function createScroll({ count, initial = 0, onUpdate, onInput }) {
 		wheel?.cancel();
 		clearTimeout(rest);
 		cancelAnimationFrame(frame);
+		touch = null;
 		tween = null;
 		coasting = false;
 		frame = 0;
@@ -133,12 +148,29 @@ export function createScroll({ count, initial = 0, onUpdate, onInput }) {
 
 	function settle() {
 		clearTimeout(rest);
-		if (locked || touching || tween || !direction) return;
+		if (locked || tween) return;
+		if (touch) {
+			if (touch.release === undefined) return;
+			if (direction) {
+				const position = lastY / step;
+				touch.stop ??= touchStop(touch.start, touch.release, position);
+				target = touch.stop ?? position;
+				schedule();
+			}
+			// Wait for native inertia to end before syncing the scroll track.
+			rest = setTimeout(() => {
+				touch = null;
+				direction = 0;
+				if (Math.abs(target * step - lastY) >= 1) write(target);
+			}, 230);
+			return;
+		}
+		if (!direction) return;
 		// Let small gestures accumulate. Once the text starts to hand over,
 		// finish the pan so the destination stays framed after a pause.
 		const phase = target % 1;
 		const travel = direction > 0 ? phase : 1 - phase;
-		if (travel < 0.32 || travel >= 1) return;
+		if (travel < turnThreshold || travel >= 1) return;
 		rest = setTimeout(() => {
 			target = direction > 0 ? Math.ceil(target) : Math.floor(target);
 			coasting = true;
@@ -160,28 +192,24 @@ export function createScroll({ count, initial = 0, onUpdate, onInput }) {
 		settle();
 	}
 
-	function interrupt() {
-		if (locked) return;
-		clearTimeout(rest);
-		if (tween || coasting || wheel?.moving) {
-			// Let the next gesture take over at the current scroll position.
-			stop();
-			target = progress;
-			onInput?.();
-		}
-	}
-
 	const listeners = new AbortController();
 	const listen = (type, fn) => window.addEventListener(type, fn, { passive: true, signal: listeners.signal });
 	listen('scroll', nativeScroll);
 	listen('resize', measure);
 	listen('touchstart', (event) => {
-		touching = true;
-		if (!event.target.closest('a,button,dialog')) interrupt();
+		if (locked || event.touches.length > 1) return;
+		clearTimeout(rest);
+		if (touch || tween || target !== progress || wheel?.moving) {
+			cancel();
+			onInput?.();
+		}
+		direction = 0;
+		touch = { start: progress };
 	});
 	function release(event) {
-		touching = !!event.touches.length;
-		if (!touching) settle();
+		if (!touch || event.touches.length) return;
+		touch.release = target;
+		settle();
 	}
 	listen('touchend', release);
 	listen('touchcancel', release);

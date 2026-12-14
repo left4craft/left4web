@@ -28,7 +28,10 @@ for (const file of globSync('**/*.html', { cwd: folder })) {
 		assert.match(main, /href="\/join"/);
 		assert.match(main, /id="join"/);
 		assert.match(main, /id="community"/);
-		assert.match(main, /src="\/images\/panorama\/3\.webp"/);
+		for (let side = 0; side < 6; side++) {
+			const face = `/images/panorama/${side}.jpg`;
+			assert.ok(main.includes(`src="${face}"`) && readFileSync(`public${face}`).length, `Missing panorama face ${side}`);
+		}
 		assert.doesNotMatch(head, /http-equiv="refresh"/i);
 	} else {
 		const scene = html.match(/\/images\/scenes\/[^"<>]+?\.webp/)?.[0];

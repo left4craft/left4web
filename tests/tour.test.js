@@ -1,9 +1,42 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
 import { createParallax } from '../components/tour/camera.js';
+import { selectView } from '../components/tour/entry.js';
 import { route, sight, travelTime } from '../components/tour/route.js';
+import { touchStop } from '../components/tour/scroll.js';
 import { fileFor, indexOfHash, joinStep, last, modes, stops } from '../components/tour/tour.js';
+
+test('A blocked WebGL context stays on Classic before the first paint, even with an explicit 3D link', () => {
+	for (const getContext of [
+		() => null,
+		() => {
+			throw new Error('WebGL blocked');
+		}
+	]) {
+		const dataset = {};
+		runInNewContext(selectView, {
+			CSS: { supports: () => true },
+			document: { addEventListener() {}, createElement: () => ({ getContext }), documentElement: { dataset } },
+			location: { search: '?view=3d' },
+			URLSearchParams,
+			window: { HTMLDialogElement: true, WebGL2RenderingContext: true }
+		});
+		assert.deepEqual(dataset, {});
+	}
+});
+
+test('Touch momentum can finish a turn without starting the next one', () => {
+	assert.equal(touchStop(0, 0.14, 0.3), undefined);
+	assert.equal(touchStop(0, 0.3, 1.35), 1);
+	assert.equal(touchStop(3, 2.7, 0.8), 2);
+	assert.equal(touchStop(2, 2.018, 0.65), 1);
+	assert.equal(touchStop(0.98, 1.2, 1.8), 2);
+	assert.equal(touchStop(1.02, 0.8, 0.2), 0);
+	assert.equal(touchStop(0, 1.4, 2.6), 2);
+	assert.equal(touchStop(3, 1.6, 0.4), 1);
+});
 
 test('The three playable modes lead to the join prompt before the optional tour', () => {
 	assert.deepEqual(

@@ -88,14 +88,17 @@ export function start(root, { signal, fallback, setMode }) {
 	}
 
 	let painted = -1;
+	let wasMoving = false;
 	function paint(p) {
-		if (p === painted) return;
+		const moving = scroll?.moving;
+		if (p === painted && moving === wasMoving) return;
 		painted = p;
+		wasMoving = moving;
 		const i = Math.round(p);
 		if (i !== current) activate(i);
 		environment.style.setProperty('--shade', smooth(clamp((p - 0.1) / 0.58)));
 		const phase = p - i;
-		const weight = smooth(clamp((Math.abs(phase) - 0.25) / 0.25));
+		const weight = moving ? smooth(clamp((Math.abs(phase) - 0.25) / 0.25)) : 0;
 		frames[i].style.setProperty('--offset', -Math.sign(phase) * weight);
 		frames[i].style.opacity = 1 - weight;
 		railFill.style.transform = `scaleY(${p / last})`;

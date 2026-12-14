@@ -1,20 +1,31 @@
-async function inWorker(canvas, { signal, compact, onProgress, onPaint, fallback }) {
-	const worker = new Worker(new URL('./renderer.worker.js', import.meta.url), { type: 'module' });
+function inWorker(canvas, { signal, compact, onProgress, onPaint, fallback }) {
+	let worker;
+	try {
+		worker = new Worker(new URL('./renderer.worker.js', import.meta.url), { type: 'module' });
+	} catch {
+		return null;
+	}
 	signal.addEventListener('abort', () => worker.terminate(), { once: true });
 	return new Promise((resolve, reject) => {
 		signal.addEventListener('abort', () => reject(signal.reason), { once: true });
-		worker.onerror = fallback;
+		function retryOnMainThread() {
+			worker.terminate();
+			resolve(null);
+		}
+		worker.onerror = retryOnMainThread;
 		worker.onmessage = ({ data }) => {
 			if (signal.aborted) return;
-			if (data.unsupported) {
-				worker.terminate();
-				resolve(null);
-			} else if (data.supported) {
+			if (data.unsupported) return retryOnMainThread();
+			if (data.supported) {
+				let surface;
 				try {
-					const surface = canvas.transferControlToOffscreen();
+					surface = canvas.transferControlToOffscreen();
+					// Once transferred, the page can no longer render to this canvas.
+					worker.onerror = fallback;
 					worker.postMessage({ canvas: surface, compact }, [surface]);
 				} catch (error) {
-					reject(error);
+					if (surface) reject(error);
+					else retryOnMainThread();
 				}
 			} else if (data.error) fallback();
 			else if (data.ready) resolve({ show: (frame, size) => worker.postMessage({ frame, size }) });
