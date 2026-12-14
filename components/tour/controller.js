@@ -1,7 +1,7 @@
 import { createParallax, verticalSway } from './camera.js';
 import { createRenderer } from './renderer.js';
 import { clamp, route, smooth } from './route.js';
-import { createScroll } from './scroll.js';
+import { createScroll, listenForSwipes } from './scroll.js';
 import { fileFor, indexOfHash, last, stops } from './tour.js';
 
 export function start(root, { signal, fallback, setMode }) {
@@ -358,6 +358,13 @@ export function start(root, { signal, fallback, setMode }) {
 		}
 	});
 	scroll.setLocked(true);
+	listenForSwipes(
+		root,
+		(direction) => {
+			if (live && !dialogOpen()) move(direction);
+		},
+		signal
+	);
 	listen(document.querySelector('.skip-link'), 'click', (e) => {
 		e.preventDefault();
 		focusAction(frames[current]);

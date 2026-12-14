@@ -144,8 +144,12 @@ html[data-tour] #tour {
 		opacity: var(--shade, 0);
 		background-image: url("/views/shade/left.webp");
 	}
+	.stage,
+	header,
+	footer {
+		touch-action: pan-x pinch-zoom;
+	}
 	.stage {
-		touch-action: pan-y pinch-zoom;
 		outline: none;
 	}
 	header,

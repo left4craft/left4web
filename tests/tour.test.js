@@ -5,7 +5,7 @@ import { runInNewContext } from 'node:vm';
 import { createParallax } from '../components/tour/camera.js';
 import { selectView } from '../components/tour/entry.js';
 import { route, sight, travelTime } from '../components/tour/route.js';
-import { touchPosition, touchStop } from '../components/tour/scroll.js';
+import { listenForSwipes } from '../components/tour/scroll.js';
 import { fileFor, indexOfHash, joinStep, last, modes, stops } from '../components/tour/tour.js';
 
 test('A blocked WebGL context stays on Classic before the first paint, even with an explicit 3D link', () => {
@@ -27,22 +27,55 @@ test('A blocked WebGL context stays on Classic before the first paint, even with
 	}
 });
 
-test('Light vertical swipes advance from rest even if the page did not scroll', () => {
-	assert.equal(touchStop(0, 16), 1);
-	assert.equal(touchStop(2, -16), 1);
-	assert.equal(touchStop(0.98, 18), 2);
-	assert.equal(touchStop(1.02, -18), 0);
-	assert.equal(touchStop(1, 0), undefined);
-	assert.equal(touchStop(1, 6), undefined);
-	assert.equal(touchStop(1, 22, -65), undefined);
-});
+test('A vertical swipe moves one chapter on release, independent of distance or native scrolling', () => {
+	const surface = new EventTarget();
+	const controller = new AbortController();
+	const moves = [];
+	surface.closest = () => null;
+	listenForSwipes(surface, (direction) => moves.push(direction), controller.signal);
 
-test('A single drag and its momentum stay within one chapter of the starting view', () => {
-	assert.equal(touchPosition(2, 2.4), 2.4);
-	assert.equal(touchPosition(2, 5.5), 3);
-	assert.equal(touchStop(2, 1200), 3);
-	assert.equal(touchPosition(4, 0.5), 3);
-	assert.equal(touchStop(4, -1200), 3);
+	function send(type, points) {
+		const event = new Event(type, { cancelable: true });
+		const touches = points.map(([clientX, clientY]) => ({ clientX, clientY }));
+		event.touches = type === 'touchend' ? [] : touches;
+		event.changedTouches = touches;
+		surface.dispatchEvent(event);
+		return event.defaultPrevented;
+	}
+	const start = () => send('touchstart', [[100, 500]]);
+	start();
+	send('touchmove', [[100, 100]]);
+	send('touchmove', [[100, 20]]);
+	assert.deepEqual(moves, []);
+	assert.ok(send('touchend', [[100, 20]]));
+	start();
+	assert.ok(send('touchend', [[101, 484]]));
+	start();
+	assert.ok(send('touchend', [[98, 800]]));
+	assert.deepEqual(moves, [1, 1, -1]);
+
+	for (const end of [
+		[100, 500],
+		[100, 506],
+		[150, 475]
+	]) {
+		start();
+		assert.equal(send('touchend', [end]), false);
+	}
+	start();
+	send('touchcancel', []);
+	send('touchend', [[100, 50]]);
+	start();
+	send('touchstart', [
+		[100, 500],
+		[140, 550]
+	]);
+	send('touchend', [[100, 50]]);
+	surface.closest = () => ({});
+	start();
+	send('touchend', [[100, 50]]);
+	controller.abort();
+	assert.deepEqual(moves, [1, 1, -1]);
 });
 
 test('The three playable modes lead to the join prompt before the optional tour', () => {
