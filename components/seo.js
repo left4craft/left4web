@@ -1,9 +1,7 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { origin } from '../utils/links';
-
-const image = `${origin}/images/left4craft.jpg`;
-const imageAlt = 'Flags above the rooftops of Avalon on the Left4Craft Minecraft server';
+import { modes } from './tour/tour';
 
 const pages = {
 	'/': {
@@ -11,10 +9,20 @@ const pages = {
 			'Join Left4Craft, a small Minecraft Java community since 2013. Play semi-vanilla Survival with land claims, build on Creative plots or try custom minigames.',
 		title: 'Left4Craft — Small Minecraft Survival Server Since 2013'
 	},
+	'/creative': {
+		description:
+			'Claim a 101 × 101 Creative plot on Left4Craft. Test redstone, plan a Survival base and choose when friends can build with you in Minecraft Java Edition.',
+		title: 'Minecraft Creative Plot Server • 101 × 101 Plots | Left4Craft'
+	},
 	'/join': {
 		description:
 			'Connect to mc.left4craft.org in Minecraft Java Edition. Find Survival from the Hub, protect your first home and get help if you can’t connect.',
 		title: 'How to Join Left4Craft — Minecraft Server IP and Setup'
+	},
+	'/party-games': {
+		description:
+			'Play six rounds of Minecraft minigames on Left4Craft. Four players start the countdown. See how scoring works in Party Games and how to join from Java Edition.',
+		title: 'Minecraft Party Games Server • Spleef & TNT Run | Left4Craft'
 	},
 	'/privacy': {
 		description:
@@ -30,6 +38,11 @@ const pages = {
 		description:
 			'Browse one-time purchases for Left4Craft. Compare lifetime Minecraft ranks, cosmetic coins and chest keys without a recurring subscription.',
 		title: 'Lifetime Ranks, Cosmetic Coins and Keys | Left4Craft Shop'
+	},
+	'/survival': {
+		description:
+			'Join Left4Craft’s small semi-vanilla Minecraft Survival server. Protect your first home, build with friends and trade on the player market. PvP is by agreement.',
+		title: 'Semi-Vanilla Minecraft Survival Server with Land Claims | Left4Craft'
 	},
 	'/tos': {
 		description:
@@ -82,6 +95,9 @@ export function Seo() {
 
 	const { title, description } = page;
 	const url = origin + pathname;
+	const cover = modes.find((mode) => mode.path === pathname)?.cover;
+	const image = cover ? `${origin}/images/games/${cover.name}.webp` : `${origin}/images/left4craft.jpg`;
+	const imageAlt = cover?.alt ?? 'Flags above the rooftops of Avalon on the Left4Craft Minecraft server';
 	return (
 		<Head>
 			<title>{title}</title>
@@ -94,8 +110,8 @@ export function Seo() {
 			<meta property="og:description" content={description} />
 			<meta property="og:url" content={url} />
 			<meta property="og:image" content={image} />
-			<meta property="og:image:width" content="1200" />
-			<meta property="og:image:height" content="630" />
+			<meta property="og:image:width" content={cover ? '1920' : '1200'} />
+			<meta property="og:image:height" content={cover ? '1052' : '630'} />
 			<meta property="og:image:alt" content={imageAlt} />
 			<meta name="twitter:card" content="summary_large_image" />
 			<meta name="twitter:title" content={title} />

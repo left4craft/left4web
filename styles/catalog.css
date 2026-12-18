@@ -239,3 +239,8 @@ html:not(.static-site) {
 		content: "Refunded ";
 	}
 }
+/* Keep Log in and Account in the same space while the session resolves. */
+.shop-actions > button.l4c-button {
+	min-width: 90px;
+	padding-inline: 12px;
+}

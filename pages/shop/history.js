@@ -1,6 +1,7 @@
 import { Button, ButtonLink, Feedback, PageHero, Panel } from '@left4craft/ui';
 import { history } from '@left4craft/ui/scenes/history';
 import History from '../../components/history';
+import { ShopActions } from '../../components/profile';
 import { getServerSession } from '../../utils/auth';
 import { signIn, useSession } from '../../utils/auth-client';
 import { stripe } from '../../utils/stripe';
@@ -11,9 +12,11 @@ export default function HistoryPage({ orders, userId, failed }) {
 	return (
 		<>
 			<PageHero scene={history} title="Purchase history">
-				<ButtonLink href="/shop" size="small">
-					Back to shop
-				</ButtonLink>
+				<ShopActions>
+					<ButtonLink href="/shop" size="small">
+						Back to shop
+					</ButtonLink>
+				</ShopActions>
 			</PageHero>
 			<Panel className="shop-history grid min-w-0 gap-5">
 				{isPending ? (

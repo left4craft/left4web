@@ -20,7 +20,15 @@ const body = localFont({
 });
 
 export default function App({ Component, pageProps }) {
-	useEffect(() => window.siteReady?.(), []);
+	useEffect(() => {
+		window.siteReady?.();
+		// A linked image can still start a drag on its parent anchor.
+		function preventImageDrag(event) {
+			if (event.target.matches('img, a:has(img)')) event.preventDefault();
+		}
+		document.addEventListener('dragstart', preventImageDrag);
+		return () => document.removeEventListener('dragstart', preventImageDrag);
+	}, []);
 	return (
 		<>
 			<Head>

@@ -1,4 +1,4 @@
-import { ModeSprite, ServerAddress } from '@left4craft/ui';
+import { ButtonLink, ModeSprite, ServerAddress } from '@left4craft/ui';
 import Head from 'next/head';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
@@ -32,16 +32,10 @@ function Actions() {
 function TourHeader() {
 	return (
 		<header>
-			<a className="brand" href="#spawn" aria-label="Left4Craft home">
-				<Image src="/images/logo.png" width="40" height="40" alt="" loading="eager" />
+			<a className="brand" draggable={false} href="#spawn" aria-label="Left4Craft home">
+				<Image draggable={false} src="/images/logo.png" width="40" height="40" alt="" loading="eager" />
 				<span>Left4Craft</span>
 			</a>
-			<nav aria-label="Community">
-				<a href="/vote">Vote</a>
-				<a href="/shop">Shop</a>
-				<a href={wiki}>Wiki</a>
-				<a href={discord}>Discord</a>
-			</nav>
 			<Actions />
 			<button type="button" className="circle menu" aria-label="Open menu" aria-haspopup="dialog" data-dialog="guide">
 				<Icon name="menu" />
@@ -60,10 +54,18 @@ function Home() {
 					Minecraft is better
 					<br /> with neighbors.
 				</h1>
-				<p className="intro">Join a small Java Edition server. Build a home, protect your land and play semi-vanilla Survival for free.</p>
+				<p className="intro">
+					Play semi-vanilla Survival on a small Minecraft Java server. Claim land, trade with neighbors and build a home for free.
+				</p>
 			</div>
 			<div className="actions">
 				<ServerAddress className="address" />
+				<ButtonLink href="/?view=3d" className="switch-tour" size="small">
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
+						<path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10" />
+					</svg>
+					3D tour
+				</ButtonLink>
 			</div>
 			<nav className="modes" aria-label="Explore game modes">
 				{modes.map((s) => (
@@ -78,11 +80,7 @@ function Home() {
 }
 
 function Chapter({ stop: s }) {
-	const link = s.wiki
-		? s.id === 'party'
-			? ['Find players', discord, 'discord']
-			: ['Game guide', `${wiki}/gamemodes/${s.wiki}/`, 'external']
-		: s.link;
+	const link = s.path ? ['Game guide', s.path, 'book'] : s.link;
 	return (
 		<section className="frame chapter" data-id={s.id}>
 			<p className="kicker">
@@ -94,7 +92,7 @@ function Chapter({ stop: s }) {
 			<div className="detail-actions">
 				<Play mode={s.wiki && s.title} />
 				{link ? (
-					<a href={link[1]}>
+					<a href={link[1]} aria-label={s.path ? `${s.title} game guide` : undefined}>
 						{link[0]}
 						<Icon name={link[2]} />
 					</a>

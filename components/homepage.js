@@ -4,25 +4,12 @@ import { PlayerHead, useHeadTracking } from './3d_head';
 import { Campfire } from './campfire';
 import { JoinSteps } from './join';
 import { SpawnTour } from './tour';
+import { modes } from './tour/tour';
 
-const modes = [
-	{
-		description: 'Claim land, trade with other players and build a town together.',
-		name: 'Survival',
-		path: 'survival'
-	},
-	{
-		description: 'Test redstone or plan your next base on your own 101 × 101 plot.',
-		id: 'creative',
-		name: 'Creative',
-		path: 'creative'
-	},
-	{
-		description: 'Gather 4–8 players for a round of minigames we built for Left4Craft.',
-		id: 'party',
-		name: 'Party Games',
-		path: 'partygames'
-	}
+const cards = [
+	['survival', 'Claim land, trade with other players and build a town together.'],
+	['creative', 'Test redstone or plan your next base on your own 101 × 101 plot.'],
+	['party', 'Bring three friends for six rounds of custom minigames.']
 ];
 
 function Community() {
@@ -56,11 +43,14 @@ export function Homepage() {
 						</a>
 					</div>
 					<div className="grid gap-x-5 gap-y-10 pt-10 md:grid-cols-3">
-						{modes.map(({ id, name, description, path }) => (
-							<GameModeCard key={path} id={id} mode={path} name={name} href={`${wiki}/gamemodes/${path}/`}>
-								{description}
-							</GameModeCard>
-						))}
+						{cards.map(([id, description]) => {
+							const { title, wiki: mode, path } = modes.find((stop) => stop.id === id);
+							return (
+								<GameModeCard key={path} id={id === 'survival' ? undefined : id} mode={mode} name={title} href={path} draggable={false}>
+									{description}
+								</GameModeCard>
+							);
+						})}
 					</div>
 				</section>
 				<div className="grid gap-6 md:grid-cols-2">

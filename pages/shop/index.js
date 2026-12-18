@@ -2,6 +2,7 @@ import { ButtonLink, Disclosure, Feedback, PageHero, SegmentedControl } from '@l
 import { ranks } from '@left4craft/ui/scenes/ranks';
 import Link from 'next/link';
 import { useState } from 'react';
+import { ShopActions } from '../../components/profile';
 import { SubscriptionCard } from '../../components/subscription_card';
 import { OnlineTime } from '../../components/time_online';
 import { discord } from '../../utils/links';
@@ -19,9 +20,11 @@ export default function Shop({ ranks: subscriptions }) {
 		<>
 			<PageHero scene={ranks} title="Server shop">
 				<p>Left4Craft is free to play. Your rank helps cover hosting.</p>
-				<ButtonLink href="/shop/products" size="small">
-					Lifetime ranks &amp; cosmetics
-				</ButtonLink>
+				<ShopActions showLogin>
+					<ButtonLink href="/shop/products" size="small">
+						Lifetime ranks &amp; cosmetics
+					</ButtonLink>
+				</ShopActions>
 			</PageHero>
 			{subscriptions.length ? (
 				<section className="catalog-section">

@@ -34,6 +34,26 @@ export default function JoinGuide() {
 					</p>
 				</section>
 			</div>
+			<section className="grid gap-4">
+				<h2>Choose a game in the Hub</h2>
+				<div className="grid gap-4 md:grid-cols-3">
+					<Command value="/survival">
+						<a className="underline" href="/survival">
+							Survival and land claims
+						</a>
+					</Command>
+					<Command value="/creative">
+						<a className="underline" href="/creative">
+							Creative plots
+						</a>
+					</Command>
+					<Command value="/partygames">
+						<a className="underline" href="/party-games">
+							Party Games · 4 players to start
+						</a>
+					</Command>
+				</div>
+			</section>
 			<section id="help">
 				<h2>Help joining</h2>
 				<Disclosure open summary="Can I play on Bedrock Edition?">
@@ -52,7 +72,7 @@ export default function JoinGuide() {
 					.
 				</Disclosure>
 				<Disclosure summary="How do I switch games without a compass?">
-					Type <code>/game</code> to open the menu, or go straight to <code>/survival</code>, <code>/creative</code> or <code>/partygames</code>.
+					Type <code>/game</code> to open the menu, or use a command to switch games directly.
 				</Disclosure>
 				<p className="pt-5">
 					Still stuck?{' '}

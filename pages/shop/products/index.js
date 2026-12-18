@@ -3,6 +3,7 @@ import { market } from '@left4craft/ui/scenes/market';
 import { useState } from 'react';
 import Cart from '../../../components/cart';
 import ProductCard from '../../../components/product_card';
+import { ShopActions } from '../../../components/profile';
 import { useCart } from '../../../utils/cart';
 import { stripe } from '../../../utils/stripe';
 
@@ -21,9 +22,11 @@ export default function ProductPage({ catalog }) {
 	return (
 		<>
 			<PageHero scene={market} title="One-time purchases">
-				<ButtonLink href="/shop" size="small">
-					Rank subscriptions
-				</ButtonLink>
+				<ShopActions showLogin>
+					<ButtonLink href="/shop" size="small">
+						Rank subscriptions
+					</ButtonLink>
+				</ShopActions>
 			</PageHero>
 			{categories.length ? (
 				<div className="catalog-section">

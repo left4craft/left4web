@@ -1,6 +1,7 @@
 import { ButtonLink, PageHero } from '@left4craft/ui';
 import { delivery } from '@left4craft/ui/scenes/delivery';
 import { useEffect } from 'react';
+import { ShopActions } from '../../components/profile';
 import { getServerSession } from '../../utils/auth';
 import { finishCheckout } from '../../utils/cart';
 import { stripe } from '../../utils/stripe';
@@ -16,12 +17,12 @@ export default function ShopFinished({ mode, orderId }) {
 	return (
 		<PageHero scene={delivery} title={title}>
 			{!mode && <p>Check your purchase history before placing another order.</p>}
-			<div className="flex flex-wrap gap-3">
+			<ShopActions>
 				<ButtonLink href={subscription ? '/api/subscribe/manage' : '/shop/history'} variant="primary">
 					{subscription ? 'Manage subscriptions' : 'View purchase history'}
 				</ButtonLink>
 				<ButtonLink href="/shop">Back to shop</ButtonLink>
-			</div>
+			</ShopActions>
 		</PageHero>
 	);
 }

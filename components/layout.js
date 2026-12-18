@@ -1,11 +1,9 @@
 import { ButtonLink, SiteFooter, SiteHeader } from '@left4craft/ui';
-import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { discord, wiki } from '../utils/links';
 import { PlayLabel } from './join';
-
-const ShopAccount = dynamic(() => import('./profile'));
+import { modes } from './tour/tour';
 
 function navigation(home) {
 	return [
@@ -31,7 +29,7 @@ function resources(home) {
 }
 
 function firstFrame(pathname, args = []) {
-	if (pathname === '/') return;
+	if (pathname === '/' || modes.some((mode) => mode.path === pathname)) return;
 	if (pathname === '/punishments/[[...args]]') {
 		const [scope, target] = args;
 		if (scope === 'for' || scope === 'by') pathname = '/punishments/history';
@@ -53,39 +51,16 @@ export default function Layout({ children }) {
 				href={pathname === '/' ? '#' : '/'}
 				brand={
 					<>
-						<Image src="/images/logo.png" width={39} height={39} alt="" loading="eager" />
+						<Image draggable={false} src="/images/logo.png" width={39} height={39} alt="" loading="eager" />
 						Left4Craft
 					</>
 				}
 				links={navigation(pathname === '/')}
 				active={shop ? '/shop' : pathname.startsWith('/vote') ? '/vote' : pathname}
 				actions={
-					shop ? (
-						<ShopAccount showLogin={pathname === '/shop' || pathname === '/shop/products'} />
-					) : (
-						<>
-							{pathname === '/' && (
-								<ButtonLink href="/?view=3d" className="switch-tour" size="small">
-									<svg
-										width="18"
-										height="18"
-										viewBox="0 0 24 24"
-										fill="none"
-										stroke="currentColor"
-										strokeWidth="2"
-										strokeLinejoin="round"
-										aria-hidden="true"
-									>
-										<path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10" />
-									</svg>
-									3D tour
-								</ButtonLink>
-							)}
-							<ButtonLink href={join} variant="primary" size="small">
-								<PlayLabel />
-							</ButtonLink>
-						</>
-					)
+					<ButtonLink href={join} variant="primary" size="small">
+						<PlayLabel />
+					</ButtonLink>
 				}
 			/>
 			<main id="main" className={pathname === '/' ? 'site-home' : 'site-content'} style={firstFrame(pathname, query.args)}>

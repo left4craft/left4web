@@ -1,5 +1,8 @@
 import { Steps } from '@left4craft/ui';
 
+// Keep the recommended version in sync with the server's Modrinth listing.
+export const recommendedVersion = '26.2';
+
 export function PlayLabel({ mode }) {
 	return (
 		<>
@@ -26,7 +29,7 @@ export function JoinSteps({ mode }) {
 		<Steps
 			items={[
 				<>
-					Open <strong>Minecraft Java Edition</strong> and choose <strong>Multiplayer → Add Server</strong>.
+					Open <strong>Minecraft Java Edition {recommendedVersion}</strong> and choose <strong>Multiplayer → Add Server</strong>.
 				</>,
 				<>
 					Name it <strong>Left4Craft</strong> and paste the address above into <strong>Server Address</strong>. Click <strong>Done</strong>, then

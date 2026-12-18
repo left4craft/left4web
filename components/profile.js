@@ -7,12 +7,21 @@ const accountLinks = [
 	{ href: '/api/subscribe/manage', label: 'Manage subscriptions' }
 ];
 
-export default function ShopAccount({ showLogin }) {
+export function ShopActions({ children, showLogin = false }) {
+	return (
+		<div className="shop-actions flex flex-wrap items-center gap-2 empty:hidden">
+			{children}
+			<ShopAccount showLogin={showLogin} />
+		</div>
+	);
+}
+
+function ShopAccount({ showLogin }) {
 	const { data } = useSession();
 	const [open, setOpen] = useState(false);
 	if (!data?.user)
 		return showLogin ? (
-			<Button size="small" onClick={signIn}>
+			<Button className="requires-js" size="small" onClick={signIn}>
 				Log in
 			</Button>
 		) : null;

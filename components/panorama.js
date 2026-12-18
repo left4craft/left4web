@@ -48,6 +48,7 @@ export function Panorama() {
 					<picture key={side}>
 						<source type="image/avif" media="(scripting: enabled)" srcSet={`/images/panorama/${side}.avif`} suppressHydrationWarning />
 						<Image
+							draggable={false}
 							src={`/images/panorama/${side}.jpg`}
 							width={1000}
 							height={1000}

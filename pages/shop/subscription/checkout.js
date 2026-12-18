@@ -3,6 +3,7 @@ import { subscription } from '@left4craft/ui/scenes/subscription';
 import { useRouter } from 'next/router';
 import { useEffect, useState } from 'react';
 import Checkout, { CheckoutLoading } from '../../../components/checkout';
+import { ShopActions } from '../../../components/profile';
 
 import { getRanks } from '../../../utils/ranks';
 import { toReadablePrice } from '../../../utils/readable_price';
@@ -21,11 +22,13 @@ export default function SubscriptionCheckout({ ranks }) {
 	return (
 		<>
 			<PageHero scene={subscription} title="Rank subscription">
-				{ready && rank && (
-					<ButtonLink href="/shop" size="small">
-						Compare ranks
-					</ButtonLink>
-				)}
+				<ShopActions>
+					{ready && rank && (
+						<ButtonLink href="/shop" size="small">
+							Compare ranks
+						</ButtonLink>
+					)}
+				</ShopActions>
 			</PageHero>
 			{!ready ? (
 				<CheckoutLoading title="Loading subscription…" />

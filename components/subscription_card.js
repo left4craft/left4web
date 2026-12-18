@@ -10,7 +10,7 @@ export function SubscriptionCard({ rank, annual }) {
 	const query = new URLSearchParams({ price_id: rank.price_id[index] });
 	return (
 		<ProductCard
-			art={<Image alt="" src={rankArt[rank.name] ?? rankArt['User+ Rank']} width={64} height={64} />}
+			art={<Image draggable={false} alt="" src={rankArt[rank.name] ?? rankArt['User+ Rank']} width={64} height={64} />}
 			name={rank.name}
 			price={
 				<>

@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @import "@left4craft/ui/tailwind.css";
 @import "./home.css";
+@import "./game-mode.css";
 @import "./tour.css";
 @import "./catalog.css";
 @import "./moderation.css";
@@ -9,6 +10,16 @@
 @source "../components";
 @source "../pages";
 
+html:not([data-tour]) {
+	scrollbar-gutter: stable;
+}
+img,
+a:has(img) {
+	-webkit-user-drag: none;
+}
+img {
+	user-select: none;
+}
 body {
 	margin: 0;
 }
@@ -60,11 +71,17 @@ body {
 .l4c-check a {
 	text-decoration: underline;
 }
+.l4c-header svg {
+	flex: none;
+}
+.l4c-header .l4c-button {
+	white-space: nowrap;
+}
 @media (max-width: 420px) {
 	.l4c-header nav {
 		gap: 4px;
 	}
-	.l4c-header .l4c-button {
+	.l4c-header .l4c-button[data-size] {
 		padding-inline: 10px;
 	}
 }

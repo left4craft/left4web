@@ -1,6 +1,7 @@
 import { ButtonLink, Cart, Feedback, PageHero } from '@left4craft/ui';
 import { checkout } from '@left4craft/ui/scenes/checkout';
 import Checkout, { CheckoutLoading } from '../../../components/checkout';
+import { ShopActions } from '../../../components/profile';
 import { useCart } from '../../../utils/cart';
 import { toReadablePrice } from '../../../utils/readable_price';
 
@@ -9,11 +10,13 @@ export default function ProductCheckout() {
 	return (
 		<>
 			<PageHero scene={checkout} title="Checkout">
-				{items.length > 0 && (
-					<ButtonLink href="/shop/products" size="small">
-						Continue shopping
-					</ButtonLink>
-				)}
+				<ShopActions>
+					{items.length > 0 && (
+						<ButtonLink href="/shop/products" size="small">
+							Continue shopping
+						</ButtonLink>
+					)}
+				</ShopActions>
 			</PageHero>
 			{!ready ? (
 				<CheckoutLoading title="Loading cart…" />

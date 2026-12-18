@@ -1,0 +1,103 @@
+.mode-story {
+	--reading-width: 680px;
+	width: min(100%, 1060px);
+	margin-inline: auto;
+	font-size: clamp(16px, 1.4vw, 18px);
+	line-height: 1.8;
+}
+.mode-story header {
+	text-align: center;
+	max-width: 715px;
+	margin: clamp(10px, 2vw, 28px) auto clamp(28px, 3.5vw, 48px);
+	text-wrap: balance;
+}
+.mode-story h1 {
+	font: 400 clamp(60px, 8vw, 104px) / 0.95 var(--l4c-display);
+	letter-spacing: -0.02em;
+	margin-bottom: 16px;
+}
+.mode-story header p {
+	color: var(--l4c-text);
+	font-size: clamp(18px, 1.65vw, 22px);
+	line-height: 1.55;
+}
+.mode-story figure {
+	margin: clamp(30px, 4vw, 52px) auto;
+	max-width: 880px;
+}
+.mode-story .mode-lead {
+	max-width: none;
+	margin-top: 0;
+}
+.mode-story figure img {
+	display: block;
+	width: 100%;
+	height: auto;
+	border-radius: 6px;
+}
+.mode-story figcaption {
+	margin-top: 10px;
+	color: var(--l4c-muted);
+	text-align: center;
+	font-size: 14px;
+	line-height: 1.5;
+}
+.mode-story section,
+.mode-story footer,
+.mode-story nav {
+	max-width: var(--reading-width);
+	margin-inline: auto;
+}
+.mode-story section p {
+	text-wrap: pretty;
+}
+.mode-story code {
+	white-space: nowrap;
+}
+.mode-story section p + p {
+	margin-top: 1em;
+}
+.mode-story h2 {
+	margin-bottom: 0.5em;
+}
+.mode-story p a {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+}
+.mode-story a:hover {
+	color: var(--l4c-text);
+}
+.mode-story footer {
+	margin-top: clamp(36px, 5vw, 64px);
+	border-top: 1px solid var(--l4c-rule);
+	padding-top: 32px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 20px;
+	font-size: 16px;
+}
+.mode-story footer > div:first-child {
+	flex: 1 1 340px;
+}
+.mode-story nav {
+	display: flex;
+	gap: 24px;
+	margin-top: 28px;
+	font-size: 15px;
+	font-weight: 700;
+}
+@media (max-width: 600px) {
+	.mode-story .mode-lead {
+		margin-inline: calc(-4vw);
+	}
+	.mode-story .mode-lead img {
+		border-radius: 0;
+	}
+	.mode-story header,
+	.mode-story section,
+	.mode-story footer,
+	.mode-story nav {
+		padding-inline: 6px;
+	}
+}

@@ -66,6 +66,15 @@
 	text-wrap: balance;
 }
 
+html:not([data-tour]) .home-hero .actions {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 14px;
+	text-shadow: none;
+}
+
 .home-hero .l4c-address {
 	padding: 6px 6px 6px 16px;
 	box-shadow: 0 4px 12px #07161547;

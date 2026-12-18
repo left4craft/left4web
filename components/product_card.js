@@ -26,7 +26,7 @@ export default function ShopProduct({ product, item, ready, add }) {
 
 	return (
 		<>
-			<ProductCard art={<Image src={image} width={80} height={80} alt="" />} name={product.name} price={price}>
+			<ProductCard art={<Image draggable={false} src={image} width={80} height={80} alt="" />} name={product.name} price={price}>
 				{description && <p className="static-only whitespace-pre-line">{description}</p>}
 				<div className="catalog-actions requires-js">
 					{addButton}
@@ -40,7 +40,7 @@ export default function ShopProduct({ product, item, ready, add }) {
 			<Modal open={open} onClose={() => setOpen(false)} title={product.name}>
 				{open && (
 					<div className="catalog-details">
-						<Image src={image} alt="" width={144} height={144} />
+						<Image draggable={false} src={image} alt="" width={144} height={144} />
 						{description && <p>{description}</p>}
 						<strong>{price}</strong>
 						{addButton}
