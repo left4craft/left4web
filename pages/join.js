@@ -1,13 +1,13 @@
 import { Command, Disclosure, PageHero, Panel, ServerAddress } from '@left4craft/ui';
 import { join } from '@left4craft/ui/scenes/join';
 import { JoinSteps } from '../components/join';
-import { discord, wiki } from '../utils/links';
+import { discord, serverAddress, wiki } from '../utils/links';
 
 export default function JoinGuide() {
 	return (
 		<>
-			<PageHero title="Join Left4Craft" scene={join}>
-				<ServerAddress />
+			<PageHero title="How to join Left4Craft" scene={join}>
+				<ServerAddress address={serverAddress} />
 			</PageHero>
 			<div className="grid gap-8 md:grid-cols-2">
 				<Panel id="connect" className="flex flex-col gap-6">
@@ -56,13 +56,19 @@ export default function JoinGuide() {
 			</section>
 			<section id="help">
 				<h2>Help joining</h2>
-				<Disclosure open summary="Can I play on Bedrock Edition?">
-					Yes, if you also have a Java Edition account. Add Left4Craft to your server list using the address above and leave the port at its default.
-					See the{' '}
+				<Disclosure open summary="Can I play on Bedrock?">
+					Yes, if you also have a Java Edition account. Add <code>mc.left4craft.org</code> and leave the port at its default. Follow the{' '}
 					<a className="underline" href={`${wiki}/welcome/`}>
-						Bedrock instructions
+						Bedrock setup guide
 					</a>{' '}
-					for the sign-in steps.
+					to sign in.
+				</Disclosure>
+				<Disclosure summary="Do I need to pay?">
+					Joining is free with a Java Edition account. Optional ranks include perks such as extra homes and Creative plots. See the{' '}
+					<a className="underline" href="/shop">
+						shop
+					</a>{' '}
+					for the full list.
 				</Disclosure>
 				<Disclosure summary="Why can’t Minecraft find the server?">
 					Check that the address has no spaces or <code>https://</code> prefix. You can also check the{' '}

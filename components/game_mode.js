@@ -1,5 +1,6 @@
 import { ServerAddress } from '@left4craft/ui';
 import Image from 'next/image';
+import { serverAddress } from '../utils/links';
 import { recommendedVersion } from './join';
 import { modes } from './tour/tour';
 
@@ -37,7 +38,7 @@ export function GameMode({ id, intro, children }) {
 						<a href="/join">Join Left4Craft</a> on Minecraft Java Edition {recommendedVersion} and type <code>{`/${mode.wiki}`}</code> in the Hub.
 					</p>
 				</div>
-				<ServerAddress />
+				<ServerAddress address={serverAddress} />
 			</footer>
 			<nav aria-label="Other game modes">
 				{modes

@@ -18,6 +18,7 @@ for (const file of globSync('**/*.html', { cwd: folder })) {
 	const head = html.split('</head>')[0];
 	const url = origin + (file === 'index.html' ? '/' : `/${file.slice(0, -5)}`);
 	const mode = modes.find((stop) => origin + stop.path === url);
+	const structuredData = Array.from(head.matchAll(/<script type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs), ([, json]) => JSON.parse(json));
 	for (const [img] of html.matchAll(/<img\b[^>]*>/g)) {
 		assert.match(img, /draggable="false"/, `Draggable image on ${url}`);
 		assert.match(img, /\balt="/, `Missing image alt attribute on ${url}`);
@@ -39,18 +40,26 @@ for (const file of globSync('**/*.html', { cwd: folder })) {
 	}
 	const main = html.split('<main')[1]?.split('</main>')[0];
 	if (file === 'index.html' || file === 'join.html') {
+		assert.match(head, /mc\.community/, url);
 		const views = file === 'index.html' ? main.split('class="home-content"') : [main];
 		if (file === 'index.html') assert.equal(views.length, 2);
+		for (const view of views) assert.match(view, /<code[^>]*>mc\.community<\/code>/, url);
 		for (const stop of modes) {
 			for (const view of views) assert.ok(view.includes(`href="${stop.path}"`), `Check links to ${stop.path} in ${file}`);
 		}
 	}
 	if (file === 'index.html') {
+		const website = structuredData.find((entry) => entry['@type'] === 'WebSite');
+		assert.equal(website?.publisher?.['@type'], 'Organization');
+		assert.equal(website.publisher['@id'], `${origin}/#organization`);
+		assert.equal(website.publisher.url, url);
+		assert.equal(website.publisher.logo, `${origin}/images/logo.png`);
+		assert.ok(readFileSync('public/images/logo.png').length);
 		const tourHeader = main.match(/<header>.*?<\/header>/s)?.[0];
 		assert.ok(tourHeader?.includes('Classic site'), 'Missing tour navigation');
 		assert.doesNotMatch(tourHeader, />(Vote|Shop|Wiki|Discord)</);
 		assert.match(main, /href="\/\?view=3d"/);
-		assert.match(main, /mc\.left4craft\.org/);
+		assert.match(main.replace(/<br\s*\/?>/g, ' ').replace(/\s+/g, ' '), /A small server with a long history\./);
 		assert.match(main, /href="\/join"/);
 		assert.match(main, /id="join"/);
 		assert.match(main, /id="community"/);
@@ -70,12 +79,28 @@ for (const file of globSync('**/*.html', { cwd: folder })) {
 			assert.ok(readFileSync(`public${src}`).length, `Missing screenshot on ${url}`);
 			assert.match(img, /alt="[^"]+"/, url);
 		}
-		assert.match(html, /mc\.left4craft\.org/, url);
+		assert.match(main, /<code[^>]*>mc\.community<\/code>/, url);
 		assert.ok(html.includes(`/${mode.wiki}</code>`), url);
 		assert.ok(urls.includes(url), url);
 	} else {
 		const scene = html.match(/\/images\/scenes\/[^"<>]+?\.webp/)?.[0];
 		assert.ok(scene && readFileSync(`public${scene}`).length, `Missing static artwork on ${url}`);
+	}
+	const description = head.match(/name="description" content="([^"]+)"/)?.[1];
+	if (file === 'shop/products.html') {
+		const products = Object.values(JSON.parse(readFileSync(`${folder}/shop/products.json`, 'utf8')).pageProps.catalog).flat();
+		const list = structuredData.find((entry) => entry['@type'] === 'ItemList');
+		if (products.length) {
+			assert.equal(list?.numberOfItems, products.length);
+			assert.deepEqual(
+				list.itemListElement.map((item) => item.name),
+				products.map((product) => product.name)
+			);
+		} else assert.equal(list, undefined, 'Do not publish an empty catalog');
+	}
+	if (file.endsWith('/checkout.html')) {
+		assert.ok(description, url);
+		assert.match(head, /name="robots" content="noindex"/, url);
 	}
 	if (head.includes('name="robots" content="noindex"')) {
 		assert.ok(!head.includes('rel="canonical"'), file);
@@ -84,9 +109,10 @@ for (const file of globSync('**/*.html', { cwd: folder })) {
 
 	published.push(url);
 	const title = head.match(/<title[^>]*>([^<]+)<\/title>/)?.[1];
-	const description = head.match(/name="description" content="([^"]+)"/)?.[1];
 	assert.ok(title && !titles.has(title), `Missing or duplicate title on ${url}`);
 	assert.ok(description && !descriptions.has(description), `Missing or duplicate description on ${url}`);
+	const length = description.replace(/&(?:amp|quot|lt|gt|#x27);/g, '_').length;
+	assert.ok(length >= 100 && length <= 160, `Review ${length}-character description on ${url}`);
 	titles.add(title);
 	descriptions.add(description);
 

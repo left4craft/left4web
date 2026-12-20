@@ -1,10 +1,12 @@
 import { ButtonLink, Feedback, PageHero, SegmentedControl } from '@left4craft/ui';
 import { market } from '@left4craft/ui/scenes/market';
+import Head from 'next/head';
 import { useState } from 'react';
 import Cart from '../../../components/cart';
 import ProductCard from '../../../components/product_card';
 import { ShopActions } from '../../../components/profile';
 import { useCart } from '../../../utils/cart';
+import { catalogJsonLd } from '../../../utils/catalog_schema';
 import { stripe } from '../../../utils/stripe';
 
 const categoryNotes = {
@@ -15,12 +17,18 @@ const categoryNotes = {
 
 export default function ProductPage({ catalog }) {
 	const categories = Object.keys(catalog);
+	const jsonLd = catalogJsonLd(catalog);
 	const [category, setCategory] = useState(categories[0]);
 	const { items, ready, add, setQuantity } = useCart();
 	const count = items.reduce((total, item) => total + item.quantity, 0);
 
 	return (
 		<>
+			{jsonLd && (
+				<Head>
+					<script type="application/ld+json">{jsonLd}</script>
+				</Head>
+			)}
 			<PageHero scene={market} title="One-time purchases">
 				<ShopActions showLogin>
 					<ButtonLink href="/shop" size="small">

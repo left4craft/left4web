@@ -1,5 +1,5 @@
 import { ButtonLink, GameModeCard, Panel, ServerAddress } from '@left4craft/ui';
-import { discord, wiki } from '../utils/links';
+import { discord, serverAddress, wiki } from '../utils/links';
 import { PlayerHead, useHeadTracking } from './3d_head';
 import { Campfire } from './campfire';
 import { JoinSteps } from './join';
@@ -7,9 +7,9 @@ import { SpawnTour } from './tour';
 import { modes } from './tour/tour';
 
 const cards = [
-	['survival', 'Claim land, trade with other players and build a town together.'],
-	['creative', 'Test redstone or plan your next base on your own 101 × 101 plot.'],
-	['party', 'Bring three friends for six rounds of custom minigames.']
+	['survival', 'Semi-vanilla Survival with land claims, player trading and PvP by consent.'],
+	['creative', '101 × 101 plots, free WorldEdit tools and over a decade of player builds.'],
+	['party', 'We’ve made over a dozen minigames. Four players can start a match.']
 ];
 
 function Community() {
@@ -22,8 +22,14 @@ function Community() {
 					<PlayerHead key={player} player={player} />
 				))}
 			</div>
-			<h2 id="community-heading">Meet your neighbors</h2>
-			<p>Show us your latest build or find a fourth for Party Games.</p>
+			<h2 id="community-heading">Our community</h2>
+			<p>Hundreds of people have played on Left4Craft over the years. A few of the people who joined in the early days still play here.</p>
+			<p>
+				<a className="underline" href={`${wiki}/discord/sync/`}>
+					Link your accounts
+				</a>{' '}
+				to chat with people in game from Discord.
+			</p>
 			<ButtonLink href={discord}>Join Discord</ButtonLink>
 		</section>
 	);
@@ -58,7 +64,7 @@ export function Homepage() {
 						<h2 id="join-heading">
 							<span id="play">How to join Left4Craft</span>
 						</h2>
-						<ServerAddress />
+						<ServerAddress address={serverAddress} />
 						<JoinSteps />
 						<a className="font-bold hover:underline" href="/join#help">
 							Bedrock setup and troubleshooting <span aria-hidden="true">→</span>

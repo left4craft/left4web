@@ -3,20 +3,23 @@ import { discord, wiki } from '../utils/links';
 
 export default function PartyGames() {
 	return (
-		<GameMode id="party" intro="Bring three friends for six Minecraft minigames. You can win the whole match without winning a single round.">
+		<GameMode
+			id="party"
+			intro="We made Party Games for Left4Craft. Four players are enough for a match. You’ll play six different minigames, picked at random from over a dozen."
+		>
 			<section>
 				<h2>Thirty seconds to go</h2>
 				<p>
-					When the fourth player joins the lobby, the countdown begins. Left4Craft picks six different games at random. Watch chat for the rules. You
-					have ten seconds to get ready for each round. Arrive late and you can watch until the next one starts.
+					The countdown starts when the fourth player joins the lobby. Before each round, you have ten seconds to read the rules in chat and get
+					ready. If you join mid-round, you can watch until the next game starts.
 				</p>
 				<p>
 					In Spleef, dig a trench in the snow to cut off a friend’s escape. In TNT Run, keep an eye on the sandstone underfoot. When it turns orange,
 					it’s about to disappear.
 				</p>
 				<p>
-					Then there’s Hoe Hoe Hoe. Turn any grass block into wool with your hoe. From there, you can only take blocks that share an edge with your
-					color. A single line across the field can box someone in.
+					In Hoe Hoe Hoe, turn a grass block into wool with your hoe. From there, you can only take blocks that share an edge with your color. A
+					single line across the field can box someone in.
 				</p>
 			</section>
 			<Screenshot

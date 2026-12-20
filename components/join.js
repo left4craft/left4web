@@ -1,4 +1,5 @@
 import { Steps } from '@left4craft/ui';
+import { serverAddress } from '../utils/links';
 
 // Keep the recommended version in sync with the server's Modrinth listing.
 export const recommendedVersion = '26.2';
@@ -32,7 +33,7 @@ export function JoinSteps({ mode }) {
 					Open <strong>Minecraft Java Edition {recommendedVersion}</strong> and choose <strong>Multiplayer → Add Server</strong>.
 				</>,
 				<>
-					Name it <strong>Left4Craft</strong> and paste the address above into <strong>Server Address</strong>. Click <strong>Done</strong>, then
+					Enter <strong>Left4Craft</strong> as the name and <code>{serverAddress}</code> as the address. Click <strong>Done</strong>, then
 					double-click Left4Craft.
 				</>,
 				mode ? (
@@ -41,7 +42,7 @@ export function JoinSteps({ mode }) {
 					</>
 				) : (
 					<>
-						In the Hub, right-click your compass to pick a game or type <code>/survival</code> to start building.
+						In the Hub, type <code>/survival</code>. Find unclaimed ground and place your first chest to protect a 9 × 9 area.
 					</>
 				)
 			]}

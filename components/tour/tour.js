@@ -1,7 +1,9 @@
+import { discord, serverAddress, wiki } from '../../utils/links.js';
+
 export const stops = [
 	{ id: 'spawn', title: 'Spawn' },
 	{
-		copy: 'Build your first home on protected land. Trade with other players, invite friends to your claim and turn a few houses into a town.',
+		copy: 'You decide who can build on your land. We don’t allow griefing or raiding, and PvP is by mutual consent. Staff can undo damage even if you never claimed your base.',
 		cover: {
 			alt: 'Wooden docks and a striped lighthouse reflected in the water on Left4Craft Survival',
 			name: 'survival-harbor'
@@ -9,12 +11,12 @@ export const stops = [
 		eyebrow: 'Semi-vanilla',
 		id: 'survival',
 		path: '/survival',
-		tip: 'Place your first chest to protect a 9 × 9 area.',
+		tip: 'Place your first chest on unclaimed ground to protect a 9 × 9 area.',
 		title: 'Survival',
 		wiki: 'survival'
 	},
 	{
-		copy: 'Six games, shuffled each time. Dig the snow out from under a friend in Spleef or outrun the crumbling floor in TNT Run.',
+		copy: 'We’ve made over a dozen minigames for Left4Craft. Four people are enough for a match, and we pick six different games at random each time.',
 		cover: {
 			alt: 'Floating parkour blocks winding up the cliff above the Party Games lobby',
 			name: 'party-lobby'
@@ -27,7 +29,7 @@ export const stops = [
 		wiki: 'partygames'
 	},
 	{
-		copy: 'Plan your next Survival base with unlimited blocks. Test a redstone idea on your own plot or invite a friend to build alongside you.',
+		copy: 'We’ve got thousands of builds in Creative, some over a decade old. Everyone gets a plot and free access to a selection of WorldEdit tools.',
 		cover: {
 			alt: 'Blue domes overlooking a twisting glass spire and rows of pink trees on Left4Craft Creative',
 			name: 'creative-towers'
@@ -40,28 +42,28 @@ export const stops = [
 		wiki: 'creative'
 	},
 	{
-		copy: 'You can play for free with a Java Edition account. Open Multiplayer and add Left4Craft to your server list.',
+		copy: `It’s free to play with a Java Edition account. Add ${serverAddress} in Multiplayer, then type /survival in the Hub.`,
 		eyebrow: 'Minecraft Java Edition',
 		id: 'play',
 		title: 'Join Left4Craft'
 	},
 	{
-		copy: 'Show us your latest build, find a neighbor for your Survival town or round up a group for Party Games.',
-		eyebrow: 'Together since 2013',
+		copy: 'Hundreds of people have played on Left4Craft over the years. A few of the people who joined in the early days still play here.',
+		eyebrow: 'Since 2013',
 		id: 'community',
-		link: ['Join Discord', 'https://l4c.link/discord', 'discord'],
-		title: 'Meet your neighbors'
+		link: ['Join Discord', discord, 'discord'],
+		title: 'Our community'
 	},
 	{
-		copy: 'Deep in a mine while your friends are in Creative? Our chat plugin keeps you talking across worlds and Discord. We build our own minigames, too.',
+		copy: 'Survival, Creative and Party Games run on separate servers. We wrote our own chat plugin so everyone can talk to each other, including people on Discord.',
 		eyebrow: 'Made by Left4Craft',
 		id: 'plugins',
-		link: ['Explore our code', 'https://github.com/Left4Craft', 'external'],
-		title: 'Custom plugins'
+		link: ['Link your accounts', `${wiki}/discord/sync/`, 'discord'],
+		title: 'Chat across worlds'
 	},
 	{
-		copy: 'Add Left4Craft to your server list. When you arrive, right-click your compass to choose a game.',
-		eyebrow: 'Left4Craft • Java Edition',
+		copy: 'Type /survival in the Hub to start. Right-click your compass to see the other games.',
+		eyebrow: 'Left4Craft · Java Edition',
 		id: 'sky',
 		title: 'See you at spawn'
 	}

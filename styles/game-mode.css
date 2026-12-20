@@ -48,6 +48,9 @@
 	max-width: var(--reading-width);
 	margin-inline: auto;
 }
+.mode-story section + section {
+	margin-top: 1.5em;
+}
 .mode-story section p {
 	text-wrap: pretty;
 }

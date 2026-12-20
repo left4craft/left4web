@@ -5,24 +5,23 @@ import { useCallback, useEffect, useState } from 'react';
 
 const sites = [
 	{
-		href: 'https://minecraftservers.org/vote/691880',
-		label: 'MinecraftServers.org'
+		href: 'https://topg.org/minecraft-servers/server-685174',
+		label: 'TopG'
 	},
 	{
-		href: 'https://www.planetminecraft.com/server/left4craft-survival-horde-no-lag-247/vote/',
-		label: 'Planet Minecraft'
-	},
-	{
-		href: 'https://minecraft-server-list.com/server/394241/vote/',
+		href: 'https://minecraft-server-list.com/server/394241/#vote',
 		label: 'Minecraft Server List'
 	},
 	{
+		href: 'https://minecraftservers.org/vote/691880',
+		label: 'MinecraftServers.org'
+	}
+];
+
+const extraSites = [
+	{
 		href: 'https://minecraft-mp.com/server/27140/vote/',
 		label: 'Minecraft MP'
-	},
-	{
-		href: 'https://topg.org/minecraft-servers/server-685174',
-		label: 'TopG'
 	},
 	{
 		href: 'https://minecraft.buzz/vote/left4craft',
@@ -71,7 +70,7 @@ export default function Vote() {
 		<>
 			<PageHero scene={vote} title="Vote for Left4Craft">
 				<p className="text-base">
-					Earn <strong>$100 in-game</strong> for each vote.
+					Your votes help new players find us. Each confirmed vote adds <strong>$100</strong> to your in-game balance.
 				</p>
 			</PageHero>
 			<div className="grid gap-5">
@@ -81,7 +80,7 @@ export default function Vote() {
 							Stop opening sites
 						</Button>
 					) : next ? (
-						<Button onClick={openNext}>{sequence ? 'Open next site' : 'Open sites in order'}</Button>
+						<Button onClick={openNext}>{sequence ? 'Open next site' : 'Open recommended sites'}</Button>
 					) : (
 						<ButtonLink variant="primary" href="/vote/finished">
 							Finish
@@ -99,7 +98,7 @@ export default function Vote() {
 						) : null}
 					</div>
 					<span className="ml-auto text-sm font-bold tabular-nums">
-						{visited.length} of {sites.length} opened
+						{sites.filter((site) => visited.includes(site.href)).length} of {sites.length} opened
 					</span>
 				</div>
 				<VoteList
@@ -110,6 +109,17 @@ export default function Vote() {
 						markOpened(site);
 					}}
 				/>
+				<details>
+					<summary className="cursor-pointer font-bold">More voting sites</summary>
+					<VoteList
+						sites={extraSites}
+						visited={visited}
+						onVisit={(site) => {
+							setSequence(null);
+							markOpened(site);
+						}}
+					/>
+				</details>
 			</div>
 		</>
 	);

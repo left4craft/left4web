@@ -2,7 +2,7 @@ import { ButtonLink, ModeSprite, ServerAddress } from '@left4craft/ui';
 import Head from 'next/head';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
-import { discord, wiki } from '../../utils/links';
+import { discord, serverAddress, wiki } from '../../utils/links';
 import { JoinSteps, PlayLabel } from '../join';
 import { Panorama } from '../panorama';
 import { selectView } from './entry';
@@ -49,17 +49,17 @@ function Home() {
 		<section id="home" className="frame home-hero" data-id="spawn">
 			<Panorama />
 			<div className="headline">
-				<span className="kicker">Building together since 2013</span>
+				<span className="kicker">Minecraft Java Edition · Since 2013</span>
 				<h1>
-					Minecraft is better
-					<br /> with neighbors.
+					A small server
+					<br /> with a long history.
 				</h1>
 				<p className="intro">
-					Play semi-vanilla Survival on a small Minecraft Java server. Claim land, trade with neighbors and build a home for free.
+					We’ve got players from all over the world. Our main game is semi-vanilla Survival, and we’d love to have a few more regulars.
 				</p>
 			</div>
 			<div className="actions">
-				<ServerAddress className="address" />
+				<ServerAddress address={serverAddress} className="address" />
 				<ButtonLink href="/?view=3d" className="switch-tour" size="small">
 					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
 						<path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10" />
@@ -97,7 +97,7 @@ function Chapter({ stop: s }) {
 						<Icon name={link[2]} />
 					</a>
 				) : (
-					<ServerAddress className="address" />
+					<ServerAddress address={serverAddress} className="address" />
 				)}
 			</div>
 		</section>
@@ -160,9 +160,9 @@ function Dialogs({ mode }) {
 					Back to menu
 				</button>
 				<p className="kicker">Minecraft Java Edition</p>
-				<h2 id="connect-title">Play {mode?.title || 'Left4Craft'}</h2>
+				<h2 id="connect-title">{mode ? `Play ${mode.title}` : 'How to join Left4Craft'}</h2>
 				<p>Join for free with a Java Edition account.</p>
-				<ServerAddress className="address" />
+				<ServerAddress address={serverAddress} className="address" />
 				<JoinSteps mode={mode} />
 				<div className="links">
 					<a href="/join">

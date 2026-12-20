@@ -1,12 +1,11 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import { origin } from '../utils/links';
+import { origin, serverAddress } from '../utils/links';
 import { modes } from './tour/tour';
 
 const pages = {
 	'/': {
-		description:
-			'Join Left4Craft, a small Minecraft Java community since 2013. Play semi-vanilla Survival with land claims, build on Creative plots or try custom minigames.',
+		description: `Join Left4Craft at ${serverAddress} for semi-vanilla Minecraft Java Survival. Claim land, trade with other players and choose who can build with you.`,
 		title: 'Left4Craft — Small Minecraft Survival Server Since 2013'
 	},
 	'/creative': {
@@ -15,8 +14,7 @@ const pages = {
 		title: 'Minecraft Creative Plot Server • 101 × 101 Plots | Left4Craft'
 	},
 	'/join': {
-		description:
-			'Connect to mc.left4craft.org in Minecraft Java Edition. Find Survival from the Hub, protect your first home and get help if you can’t connect.',
+		description: `Add ${serverAddress} to Minecraft Java Edition and type /survival in the Hub. Bedrock players also need a Java Edition account.`,
 		title: 'How to Join Left4Craft — Minecraft Server IP and Setup'
 	},
 	'/party-games': {
@@ -41,8 +39,8 @@ const pages = {
 	},
 	'/survival': {
 		description:
-			'Join Left4Craft’s small semi-vanilla Minecraft Survival server. Protect your first home, build with friends and trade on the player market. PvP is by agreement.',
-		title: 'Semi-Vanilla Minecraft Survival Server with Land Claims | Left4Craft'
+			'Play semi-vanilla Survival on Left4Craft, a small Java server with land claims, a player economy, PvP by consent and old world downloads.',
+		title: 'Semi-Vanilla Minecraft Survival with Land Claims | Left4Craft'
 	},
 	'/tos': {
 		description:
@@ -50,8 +48,7 @@ const pages = {
 		title: 'Terms of Service | Left4Craft'
 	},
 	'/vote': {
-		description:
-			'Vote for Left4Craft on Minecraft server lists to earn in-game rewards and help new players discover our community. Vote one site at a time or open the full list.',
+		description: 'Vote for Left4Craft on Minecraft server lists and earn $100 in-game per vote. Choose a site or open the voting links in order.',
 		title: 'Vote for Left4Craft and Earn Minecraft Rewards'
 	}
 };
@@ -73,10 +70,27 @@ const utilityTitles = {
 	'/vote/finished': 'Voting Complete'
 };
 
+// Keep shared previews independent of the current player, account and cart.
+const utilityDescriptions = {
+	'/punishments/[[...args]]':
+		'Search Left4Craft moderation records by Minecraft username and check the dates and reasons for bans, kicks, mutes and warnings.',
+	'/shop/products/checkout': 'Review your one-time purchases in the Left4Craft shop and confirm the Minecraft account that should receive the items.',
+	'/shop/subscription/checkout':
+		'Review your Left4Craft rank, billing interval and renewal terms. Confirm the recipient’s Minecraft username before checkout.'
+};
+
 const website = {
 	'@context': 'https://schema.org',
 	'@type': 'WebSite',
 	name: 'Left4Craft',
+	publisher: {
+		'@id': `${origin}/#organization`,
+		'@type': 'Organization',
+		logo: `${origin}/images/logo.png`,
+		name: 'Left4Craft',
+		sameAs: ['https://github.com/Left4Craft'],
+		url: `${origin}/`
+	},
 	url: `${origin}/`
 };
 
@@ -85,9 +99,11 @@ export function Seo() {
 	const page = pages[pathname];
 	if (!page) {
 		const title = utilityTitles[pathname];
+		const description = utilityDescriptions[pathname];
 		return (
 			<Head>
 				{title && <title>{`${title} | Left4Craft`}</title>}
+				{description && <meta name="description" content={description} />}
 				<meta name="robots" content="noindex" />
 			</Head>
 		);
