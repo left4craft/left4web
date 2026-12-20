@@ -48,7 +48,8 @@ const pages = {
 		title: 'Terms of Service | Left4Craft'
 	},
 	'/vote': {
-		description: 'Vote for Left4Craft on Minecraft server lists and earn $100 in-game per vote. Choose a site or open the voting links in order.',
+		description:
+			'Vote for Left4Craft on Minecraft server lists, earn $100 in-game per confirmed vote on participating sites and visit our Modrinth profile.',
 		title: 'Vote for Left4Craft and Earn Minecraft Rewards'
 	}
 };

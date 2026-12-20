@@ -15,10 +15,7 @@ const sites = [
 	{
 		href: 'https://minecraftservers.org/vote/691880',
 		label: 'MinecraftServers.org'
-	}
-];
-
-const extraSites = [
+	},
 	{
 		href: 'https://minecraft-mp.com/server/27140/vote/',
 		label: 'Minecraft MP'
@@ -26,6 +23,15 @@ const extraSites = [
 	{
 		href: 'https://minecraft.buzz/vote/left4craft',
 		label: 'Minecraft Buzz'
+	},
+	{
+		href: 'https://www.planetminecraft.com/server/left4craft-survival-horde-no-lag-247/vote/',
+		label: 'Planet Minecraft'
+	},
+	{
+		href: 'https://modrinth.com/server/left4craft',
+		label: 'Modrinth',
+		profileOnly: true
 	}
 ];
 
@@ -70,7 +76,7 @@ export default function Vote() {
 		<>
 			<PageHero scene={vote} title="Vote for Left4Craft">
 				<p className="text-base">
-					Your votes help new players find us. Each confirmed vote adds <strong>$100</strong> to your in-game balance.
+					Your votes help new players find us. Earn <strong>$100 in-game</strong> per confirmed vote on participating sites.
 				</p>
 			</PageHero>
 			<div className="grid gap-5">
@@ -80,7 +86,7 @@ export default function Vote() {
 							Stop opening sites
 						</Button>
 					) : next ? (
-						<Button onClick={openNext}>{sequence ? 'Open next site' : 'Open recommended sites'}</Button>
+						<Button onClick={openNext}>{sequence ? 'Open next site' : 'Open sites in order'}</Button>
 					) : (
 						<ButtonLink variant="primary" href="/vote/finished">
 							Finish
@@ -89,7 +95,8 @@ export default function Vote() {
 					<div className="order-last w-full empty:hidden md:order-none md:flex-1" aria-live="polite">
 						{sequence?.tab ? (
 							<p>
-								After voting on {sequence.site.label}, close its tab to {next ? 'open the next site' : 'finish'}.
+								{sequence.site.profileOnly ? 'After visiting' : 'After voting on'} {sequence.site.label}, close its tab to{' '}
+								{next ? 'open the next site' : 'finish'}.
 							</p>
 						) : sequence ? (
 							<div role="alert" className="text-(--l4c-danger)">
@@ -98,7 +105,7 @@ export default function Vote() {
 						) : null}
 					</div>
 					<span className="ml-auto text-sm font-bold tabular-nums">
-						{sites.filter((site) => visited.includes(site.href)).length} of {sites.length} opened
+						{visited.length} of {sites.length} opened
 					</span>
 				</div>
 				<VoteList
@@ -109,17 +116,6 @@ export default function Vote() {
 						markOpened(site);
 					}}
 				/>
-				<details>
-					<summary className="cursor-pointer font-bold">More voting sites</summary>
-					<VoteList
-						sites={extraSites}
-						visited={visited}
-						onVisit={(site) => {
-							setSequence(null);
-							markOpened(site);
-						}}
-					/>
-				</details>
 			</div>
 		</>
 	);
