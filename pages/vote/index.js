@@ -27,11 +27,6 @@ const sites = [
 	{
 		href: 'https://www.planetminecraft.com/server/left4craft-survival-horde-no-lag-247/vote/',
 		label: 'Planet Minecraft'
-	},
-	{
-		href: 'https://modrinth.com/server/left4craft',
-		label: 'Modrinth',
-		profileOnly: true
 	}
 ];
 
@@ -95,8 +90,7 @@ export default function Vote() {
 					<div className="order-last w-full empty:hidden md:order-none md:flex-1" aria-live="polite">
 						{sequence?.tab ? (
 							<p>
-								{sequence.site.profileOnly ? 'After visiting' : 'After voting on'} {sequence.site.label}, close its tab to{' '}
-								{next ? 'open the next site' : 'finish'}.
+								After voting on {sequence.site.label}, close its tab to {next ? 'open the next site' : 'finish'}.
 							</p>
 						) : sequence ? (
 							<div role="alert" className="text-(--l4c-danger)">
