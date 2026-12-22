@@ -27,6 +27,11 @@
 	"routes": [
 		{
 			"custom_domain": true,
+			"pattern": "www.left4craft.com"
+		},
+		// Keeps the old hostname and its DNS record in place for the zone's redirect to .com.
+		{
+			"custom_domain": true,
 			"pattern": "www.left4craft.org"
 		}
 	],
@@ -40,7 +45,7 @@
 	"vars": {
 		"EMAIL_FROM": "Left4Craft <noreply@left4craft.org>",
 		"SES_REGION": "us-east-1",
-		"SITE_URL": "https://www.left4craft.org"
+		"SITE_URL": "https://www.left4craft.com"
 	},
 	"workers_dev": false
 }

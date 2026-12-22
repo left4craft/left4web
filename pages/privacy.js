@@ -8,7 +8,7 @@ export default function Privacy() {
 			<div className="mx-auto w-full max-w-[72ch] text-base">
 				<Article updated="Last updated: July 21, 2022">
 					<p>
-						At Left4Craft, accessible from https://www.left4craft.org, one of our main priorities is the privacy of our visitors. This Privacy Policy
+						At Left4Craft, accessible from https://www.left4craft.com, one of our main priorities is the privacy of our visitors. This Privacy Policy
 						document contains types of information that is collected and recorded by Left4Craft and how we use it. Left4Craft is not affiliated with
 						Mojang AB.
 					</p>

@@ -1,6 +1,6 @@
 # left4web
 
-The [left4craft.org](https://www.left4craft.org) website: [Next.js](https://nextjs.org/) (pages router), deployed to
+The [left4craft.com](https://www.left4craft.com) website: [Next.js](https://nextjs.org/) (pages router), deployed to
 **Cloudflare Workers** via [OpenNext](https://opennext.js.org/cloudflare).
 
 ## Architecture

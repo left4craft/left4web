@@ -9,7 +9,7 @@ import { sendEmail } from './ses';
 export function getAuth() {
 	return betterAuth({
 		baseURL: {
-			allowedHosts: ['localhost:*', '127.0.0.1:*', 'left4craft.org', '*.left4craft.org', '*.workers.dev'],
+			allowedHosts: ['localhost:*', '127.0.0.1:*', 'left4craft.com', '*.left4craft.com', 'left4craft.org', '*.left4craft.org', '*.workers.dev'],
 			fallback: siteUrl()
 		},
 		database: db(),

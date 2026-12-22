@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { globSync, readFileSync } from 'node:fs';
 import { modes } from '../components/tour/tour.js';
 
-const origin = 'https://www.left4craft.org';
+const origin = 'https://www.left4craft.com';
 const folder = '.next/server/pages';
 const sitemap = readFileSync('public/sitemap.xml', 'utf8');
 const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => url);
@@ -40,10 +40,10 @@ for (const file of globSync('**/*.html', { cwd: folder })) {
 	}
 	const main = html.split('<main')[1]?.split('</main>')[0];
 	if (file === 'index.html' || file === 'join.html') {
-		assert.match(head, /mc\.community/, url);
+		assert.match(head, /mc\.left4craft\.com/, url);
 		const views = file === 'index.html' ? main.split('class="home-content"') : [main];
 		if (file === 'index.html') assert.equal(views.length, 2);
-		for (const view of views) assert.match(view, /<code[^>]*>mc\.community<\/code>/, url);
+		for (const view of views) assert.match(view, /<code[^>]*>mc\.left4craft\.com<\/code>/, url);
 		for (const stop of modes) {
 			for (const view of views) assert.ok(view.includes(`href="${stop.path}"`), `Check links to ${stop.path} in ${file}`);
 		}
@@ -79,7 +79,7 @@ for (const file of globSync('**/*.html', { cwd: folder })) {
 			assert.ok(readFileSync(`public${src}`).length, `Missing screenshot on ${url}`);
 			assert.match(img, /alt="[^"]+"/, url);
 		}
-		assert.match(main, /<code[^>]*>mc\.community<\/code>/, url);
+		assert.match(main, /<code[^>]*>mc\.left4craft\.com<\/code>/, url);
 		assert.ok(html.includes(`/${mode.wiki}</code>`), url);
 		assert.ok(urls.includes(url), url);
 	} else {

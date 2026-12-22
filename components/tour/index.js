@@ -196,7 +196,7 @@ function Dialogs({ mode }) {
 					<a href={discord}>Discord</a>
 					<a href={`${wiki}/rules/`}>Rules</a>
 					<a href="/vote">Vote</a>
-					<a href="https://status.left4craft.org/">Status</a>
+					<a href="https://status.left4craft.com/">Status</a>
 					<a href="/punishments">Punishments</a>
 					<a href="/tos">Terms</a>
 					<a href="/privacy">Privacy</a>

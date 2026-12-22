@@ -57,7 +57,7 @@ export default function JoinGuide() {
 			<section id="help">
 				<h2>Help joining</h2>
 				<Disclosure open summary="Can I play on Bedrock?">
-					Yes, if you also have a Java Edition account. Add <code>mc.left4craft.org</code> and leave the port at its default. Follow the{' '}
+					Yes, if you also have a Java Edition account. Add <code>{serverAddress}</code> and leave the port at its default. Follow the{' '}
 					<a className="underline" href={`${wiki}/welcome/`}>
 						Bedrock setup guide
 					</a>{' '}
@@ -72,7 +72,7 @@ export default function JoinGuide() {
 				</Disclosure>
 				<Disclosure summary="Why can’t Minecraft find the server?">
 					Check that the address has no spaces or <code>https://</code> prefix. You can also check the{' '}
-					<a className="underline" href="https://status.left4craft.org/">
+					<a className="underline" href="https://status.left4craft.com/">
 						server status
 					</a>
 					.

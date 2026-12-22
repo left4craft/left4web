@@ -11,7 +11,7 @@ export default function Terms() {
 					<p>Welcome to Left4Craft!</p>
 					<p>
 						These terms and conditions outline the rules and regulations for the use of Left4Craft&apos;s Website, located at{' '}
-						<a href="/">https://www.left4craft.org</a>. Left4Craft is not affiliated with Mojang AB.
+						<a href="/">https://www.left4craft.com</a>. Left4Craft is not affiliated with Mojang AB.
 					</p>
 					<p>
 						By accessing this website we assume you accept these terms and conditions. Do not continue to use Left4Craft if you do not agree to all of
@@ -45,10 +45,10 @@ export default function Terms() {
 					<p>
 						We reserve the right to restrict your access to any of our services, including but not limited to our Minecraft Server and Website, for
 						any reason, without refund. This would typically be the result of violating our rules, as specified at{' '}
-						<a href="https://wiki.left4craft.org/rules/">https://wiki.left4craft.org/rules/</a>.
+						<a href="https://wiki.left4craft.com/rules/">https://wiki.left4craft.com/rules/</a>.
 					</p>
 					<p>
-						You are free to cancel a subscription purchases at any time. To do so, log in at <Link href="/shop">https://left4craft.org/shop</Link> and
+						You are free to cancel a subscription purchases at any time. To do so, log in at <Link href="/shop">https://left4craft.com/shop</Link> and
 						click the &quot;Manage Account&quot; button. Cancelling a subscription will stop future payments for that subscription, and you will lose
 						access to the subscription benefits at the end of the most recent subscription period.
 					</p>

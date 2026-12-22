@@ -21,7 +21,7 @@ function resources(home) {
 		{ href: home ? '#community' : '/#community', label: 'Community' },
 		{ href: `${wiki}/rules/`, label: 'Rules' },
 		{ href: '/punishments', label: 'Punishments' },
-		{ href: 'https://status.left4craft.org/', label: 'Status' },
+		{ href: 'https://status.left4craft.com/', label: 'Status' },
 		{ href: 'https://github.com/Left4Craft/left4web/', label: 'GitHub' },
 		{ href: '/tos', label: 'Terms of service' },
 		{ href: '/privacy', label: 'Privacy' }
