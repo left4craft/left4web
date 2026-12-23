@@ -45,7 +45,7 @@ export default function App({ Component, pageProps }) {
       `}</style>
 			<Seo />
 			{process.env.NODE_ENV === 'production' && (
-				<Script src="https://analytics.ahrefs.com/analytics.js" data-key="nhOc9TBo6ykbaDieJxn7fA" strategy="lazyOnload" />
+				<Script src="https://analytics.ahrefs.com/analytics.js" data-key="3tvdf+DJUEP5ZTVQbe6fvA" strategy="lazyOnload" />
 			)}
 			<Layout>
 				<Component {...pageProps} />
