@@ -28,11 +28,6 @@
 		{
 			"custom_domain": true,
 			"pattern": "www.left4craft.com"
-		},
-		// Keeps the old hostname and its DNS record in place for the zone's redirect to .com.
-		{
-			"custom_domain": true,
-			"pattern": "www.left4craft.org"
 		}
 	],
 	// OpenNext revalidates cached pages through this binding.
