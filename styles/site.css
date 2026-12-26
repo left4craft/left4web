@@ -54,11 +54,6 @@ body {
 .l4c-page-hero > canvas {
 	background: var(--page-scene) 72% center / cover no-repeat;
 }
-.l4c-modal .l4c-account {
-	flex-direction: column;
-	align-items: flex-start;
-	overflow-wrap: anywhere;
-}
 .l4c-footer {
 	margin-block: 0;
 }
@@ -66,9 +61,7 @@ body {
 	padding-inline-start: 1.5em;
 	list-style: revert;
 }
-.l4c-article a,
-.l4c-account a,
-.l4c-check a {
+.l4c-article a {
 	text-decoration: underline;
 }
 .l4c-header svg {
@@ -98,7 +91,6 @@ html.static-site {
 	.l4c-command button,
 	.l4c-header nav button,
 	.l4c-votes progress,
-	.l4c-account,
 	.requires-js {
 		display: none;
 	}

@@ -1,66 +1,56 @@
-import { Button, ButtonLink, Feedback, PageHero, Panel } from '@left4craft/ui';
+import { Button, ButtonLink, Feedback, PageHero, Panel, TextField } from '@left4craft/ui';
 import { history } from '@left4craft/ui/scenes/history';
 import History from '../../components/history';
-import { ShopActions } from '../../components/profile';
-import { getServerSession } from '../../utils/auth';
-import { signIn, useSession } from '../../utils/auth-client';
-import { stripe } from '../../utils/stripe';
-import { getStripeCustomerId } from '../../utils/stripe_customer';
+import { findPurchases, readToken } from '../../utils/history';
+import { supportEmail } from '../../utils/links';
 
-export default function HistoryPage({ orders, userId, failed }) {
-	const { data: session, isPending, error } = useSession();
+export default function HistoryPage({ expired, failed, orders, sent }) {
 	return (
 		<>
 			<PageHero scene={history} title="Purchase history">
-				<ShopActions>
-					<ButtonLink href="/shop" size="small">
-						Back to shop
-					</ButtonLink>
-				</ShopActions>
+				<ButtonLink href="/shop" size="small">
+					Back to shop
+				</ButtonLink>
 			</PageHero>
-			<Panel className="shop-history grid min-w-0 gap-5">
-				{isPending ? (
-					<>
-						<div className="requires-js">
-							<Feedback state="loading" title="Loading purchases…" />
-						</div>
-						<p className="static-only">Enable JavaScript to view your receipts.</p>
-					</>
-				) : failed || (error && error.status !== 401) || (session && session.user.id !== userId) ? (
-					<Feedback state="error" title="Could not load purchases" retry={() => window.location.reload()} />
-				) : !session ? (
-					<div className="flex justify-center">
-						<Button onClick={signIn}>Log in to see your receipts</Button>
-					</div>
-				) : (
+			{orders ? (
+				<Panel className="shop-history grid min-w-0 gap-5">
 					<History orders={orders} />
-				)}
-			</Panel>
+				</Panel>
+			) : failed ? (
+				<Feedback state="error" title="Could not load purchases" retry={() => window.location.reload()} />
+			) : (
+				<Panel className="mx-auto grid w-full max-w-md gap-5">
+					{sent ? (
+						<p role="status">If that email has purchases, a link is on its way.</p>
+					) : (
+						<form method="post" action="/api/history" className="l4c-form">
+							{expired && <p role="alert">That link expired. Get a new one.</p>}
+							<TextField label="Email you paid with" name="email" type="email" autoComplete="email" maxLength={254} required />
+							<Button type="submit">Send link</Button>
+						</form>
+					)}
+					<p>
+						Wrong email at checkout? <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
+					</p>
+				</Panel>
+			)}
 		</>
 	);
 }
 
-export async function getServerSideProps({ req }) {
+export async function getServerSideProps({ query, req, res }) {
+	res.setHeader('Cache-Control', 'private, no-store');
+	res.setHeader('Referrer-Policy', 'no-referrer');
 	try {
-		const session = await getServerSession(req);
-		if (!session) return { props: { orders: [] } };
-
-		const customer = await getStripeCustomerId(session.user.email);
-		if (!customer) return { props: { orders: [], userId: session.user.id } };
-		const charges = await stripe.charges.list({ customer, limit: 100 });
-
-		const orders = charges.data
-			.filter((charge) => charge.status === 'succeeded' && charge.paid)
-			.map((charge) => ({
-				amount: charge.amount,
-				currency: charge.currency,
-				id: charge.id,
-				name: charge.description || charge.receipt_number || 'Shop order',
-				receipt: charge.receipt_url || null,
-				refund: charge.amount_refunded,
-				timestamp: charge.created * 1000
-			}));
-		return { props: { orders, userId: session.user.id } };
+		if (query.token) {
+			if (!readToken(query.token)) return { props: { expired: true } };
+			// Take the token out of the address before any script or bookmark can keep it.
+			res.setHeader('Set-Cookie', `history=${query.token}; HttpOnly; Secure; SameSite=Lax; Path=/shop/history; Max-Age=3600`);
+			return { redirect: { destination: '/shop/history', permanent: false } };
+		}
+		if (query.sent) return { props: { sent: true } };
+		const email = readToken(req.cookies.history);
+		return { props: email ? { orders: (await findPurchases(email)).orders } : {} };
 	} catch (error) {
 		console.error('Could not load purchase history', error);
 		return { props: { failed: true } };

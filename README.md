@@ -5,15 +5,17 @@ The [left4craft.com](https://www.left4craft.com) website: [Next.js](https://next
 
 ## Architecture
 
-- **Hosting**: Cloudflare Workers (`@opennextjs/cloudflare` + `wrangler`). ISR pages (`/shop`, `/punishments/*`)
+- **Hosting**: Cloudflare Workers (`@opennextjs/cloudflare` + `wrangler`). ISR pages (`/punishments/*`)
   are cached in the `left4web-inc-cache` R2 bucket.
 - **Database**: PlanetScale Postgres, reached through pgbouncer via a **Hyperdrive** binding. Holds
-  better-auth tables, Stripe customer/trial/event tables, the `job_queue` table, and the LiteBans data.
-- **Auth**: [better-auth](https://better-auth.com) — Discord OAuth + email magic links (sent with SES v2 over
-  HTTP via `aws4fetch`). Routes live under `/api/auth/*`.
-- **Shop**: Stripe Checkout. The webhook (`/api/stripe/webhook`) records events idempotently in
-  `stripe_events` and enqueues rank commands into `job_queue`, which the Left4Hub plugin polls with
-  `FOR UPDATE SKIP LOCKED`.
+  the `patrons` table and the LiteBans data.
+- **Shop**: one rank, Patron, sold monthly or forever through guest Stripe Checkout. Prices are in
+  `utils/offers.js`. There are no accounts.
+- **Patrons**: Stripe is the record. The webhook (`/api/stripe/webhook`) and the success page both call `refresh()`
+  in `utils/patrons.js`, which reads every Patron purchase from Stripe and rewrites the `patrons` table. The proxy
+  polls `/api/patrons` with `PATRON_SYNC_SECRET` and sets the rank.
+- **Purchase history**: `/shop/history` emails a signed link that works for an hour. It is sent with Cloudflare's
+  `send_email` binding to the address Stripe has.
 - **Punishments**: LiteBans tables queried directly (`utils/litebans.js`); `/api/punishments/check`
   serves the client-side ban search.
 
@@ -35,7 +37,10 @@ npm run dev                      # next dev with wrangler's local binding proxy
 Restart `npm run dev` after editing `.dev.vars`. Set `SITE_URL` to the local origin for checkout redirects. Set `CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE`
 to use Wrangler's local proxy, or leave it unset to use `DATABASE_URL` directly.
 
-Set `STRIPE_SECRET_KEY` to pre-render the shop. The Worker loads moderation records on the first
+Use a Stripe test key. Forward events with `stripe listen --forward-to localhost:3000/api/stripe/webhook`.
+Requesting a purchase history link needs the Worker bindings, so set the Hyperdrive string or use `npm run preview`.
+
+The Worker loads moderation records on the first
 request for each page and revalidates them every five minutes.
 
 ## Spawn tour
@@ -55,9 +60,28 @@ npm run preview   # build + run the real worker locally
 npm run deploy    # build + deploy to Cloudflare
 ```
 
-One-time setup: create the R2 bucket (`npx wrangler r2 bucket create left4web-inc-cache`), apply
-`migrations/*.sql` to Postgres, and set secrets with `npx wrangler secret put` (see `.dev.vars.example`
-for the list).
+One-time setup:
+
+1. Create the R2 bucket: `npx wrangler r2 bucket create left4web-inc-cache`.
+2. Apply `migrations/*.sql` to Postgres. Run `005_drop_old_shop_after_export.sql` only after exporting the old tables.
+3. Set the secrets in `.dev.vars.example`, except the database ones and `SITE_URL`, with `npx wrangler secret put`.
+4. Add `left4craft.com` to Email Sending in Cloudflare Email Service. Sending to buyers needs the Workers Paid plan.
+   Leave Email Routing off: Google handles incoming mail.
+
+In Stripe:
+
+1. Use a restricted key: Checkout Sessions and Subscriptions write; Charges, Customers and PaymentIntents read.
+2. Send these events to `https://www.left4craft.com/api/stripe/webhook`: `charge.succeeded`, `charge.refunded`,
+   `charge.dispute.created`, `customer.subscription.created`, `customer.subscription.updated` and
+   `customer.subscription.deleted`.
+3. Turn on the customer portal login link, with cancellation at the end of the period. Set `STRIPE_PORTAL_URL` to the link.
+4. Limit customers to one subscription, in the Checkout settings. The portal link opens only the newest subscription of an
+   email, so a buyer couldn't cancel an older one. Paying monthly for two players takes two emails.
+5. Retry failed payments within one week, then cancel the subscription. Don't leave it past due.
+6. Cancel subscriptions when a payment is disputed.
+7. Turn on receipts for payments and refunds.
+
+A full refund of a forever purchase removes Patron. Refunding a monthly payment doesn't: cancel the subscription too.
 
 ## Linting
 

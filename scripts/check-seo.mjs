@@ -87,21 +87,6 @@ for (const file of globSync('**/*.html', { cwd: folder })) {
 		assert.ok(scene && readFileSync(`public${scene}`).length, `Missing static artwork on ${url}`);
 	}
 	const description = head.match(/name="description" content="([^"]+)"/)?.[1];
-	if (file === 'shop/products.html') {
-		const products = Object.values(JSON.parse(readFileSync(`${folder}/shop/products.json`, 'utf8')).pageProps.catalog).flat();
-		const list = structuredData.find((entry) => entry['@type'] === 'ItemList');
-		if (products.length) {
-			assert.equal(list?.numberOfItems, products.length);
-			assert.deepEqual(
-				list.itemListElement.map((item) => item.name),
-				products.map((product) => product.name)
-			);
-		} else assert.equal(list, undefined, 'Do not publish an empty catalog');
-	}
-	if (file.endsWith('/checkout.html')) {
-		assert.ok(description, url);
-		assert.match(head, /name="robots" content="noindex"/, url);
-	}
 	if (head.includes('name="robots" content="noindex"')) {
 		assert.ok(!head.includes('rel="canonical"'), file);
 		continue;

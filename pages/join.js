@@ -64,7 +64,7 @@ export default function JoinGuide() {
 					to sign in.
 				</Disclosure>
 				<Disclosure summary="Do I need to pay?">
-					Joining is free with a Java Edition account. Optional ranks include perks such as extra homes and Creative plots. See the{' '}
+					Joining is free with a Java Edition account. Patron adds perks such as extra homes and Creative plots. See the{' '}
 					<a className="underline" href="/shop">
 						shop
 					</a>{' '}

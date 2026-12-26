@@ -15,7 +15,9 @@
 	"main": ".open-next/worker.js",
 	"name": "left4web",
 	"observability": {
-		"enabled": true
+		"enabled": true,
+		// Purchase history links carry a token.
+		"redact_query_string": true
 	},
 	"preview_urls": false,
 	"r2_buckets": [
@@ -24,10 +26,28 @@
 			"bucket_name": "left4web-inc-cache"
 		}
 	],
+	"ratelimits": [
+		{
+			"name": "HISTORY_IP_LIMIT",
+			"namespace_id": "4001",
+			"simple": { "limit": 5, "period": 60 }
+		},
+		{
+			"name": "HISTORY_EMAIL_LIMIT",
+			"namespace_id": "4002",
+			"simple": { "limit": 1, "period": 60 }
+		}
+	],
 	"routes": [
 		{
 			"custom_domain": true,
 			"pattern": "www.left4craft.com"
+		}
+	],
+	"send_email": [
+		{
+			"allowed_sender_addresses": ["support@left4craft.com"],
+			"name": "EMAIL"
 		}
 	],
 	// OpenNext revalidates cached pages through this binding.
@@ -38,8 +58,6 @@
 		}
 	],
 	"vars": {
-		"EMAIL_FROM": "Left4Craft <noreply@left4craft.org>",
-		"SES_REGION": "us-east-1",
 		"SITE_URL": "https://www.left4craft.com"
 	},
 	"workers_dev": false

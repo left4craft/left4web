@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/router';
 import { discord, wiki } from '../utils/links';
 import { PlayLabel } from './join';
+import { Legal } from './legal';
 import { modes } from './tour/tour';
 
 function navigation(home) {
@@ -67,8 +68,7 @@ export default function Layout({ children }) {
 				{children}
 			</main>
 			<SiteFooter links={resources(pathname === '/')}>
-				© {new Date().getFullYear()} Left4Craft · Website by <a href="https://github.com/CaptnSisko/">Sisko</a> and{' '}
-				<a href="https://github.com/eartharoid/">Earth</a>
+				<Legal />
 			</SiteFooter>
 		</>
 	);

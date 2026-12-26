@@ -21,7 +21,7 @@ export default function History({ orders }) {
 			<tbody>
 				{orders.map((order) => {
 					const { id, timestamp, name, refund, receipt, currency } = order;
-					const date = new Date(timestamp).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+					const date = new Date(timestamp).toLocaleDateString('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 					return (
 						<tr key={id}>
 							<td className="font-bold">{name}</td>

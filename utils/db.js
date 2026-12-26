@@ -30,12 +30,3 @@ export function db() {
 }
 
 export const query = (text, params) => db().query(text, params);
-
-export async function enqueueJob(dedupeId, payload) {
-	await query(
-		`INSERT INTO job_queue (dedupe_id, payload)
-		 VALUES ($1, $2)
-		 ON CONFLICT (dedupe_id) DO NOTHING`,
-		[dedupeId, JSON.stringify(payload)]
-	);
-}

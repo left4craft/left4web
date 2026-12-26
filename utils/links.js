@@ -1,6 +1,7 @@
 export const serverAddress = 'mc.left4craft.com';
 export const discord = 'https://l4c.link/discord';
 export const wiki = 'https://wiki.left4craft.com';
+export const supportEmail = 'support@left4craft.com';
 export const origin = 'https://www.left4craft.com';
 
 export function siteUrl() {

@@ -6,7 +6,7 @@ export default function Privacy() {
 		<>
 			<PageHero title="Privacy Policy for Left4Craft" scene={privacy} />
 			<div className="mx-auto w-full max-w-[72ch] text-base">
-				<Article updated="Last updated: July 21, 2022">
+				<Article updated="Last updated: December 23, 2026">
 					<p>
 						At Left4Craft, accessible from https://www.left4craft.com, one of our main priorities is the privacy of our visitors. This Privacy Policy
 						document contains types of information that is collected and recorded by Left4Craft and how we use it. Left4Craft is not affiliated with
@@ -34,10 +34,21 @@ export default function Privacy() {
 						If you contact us directly, we may receive additional information about you such as your name, email address, phone number, the contents
 						of the message and/or attachments you may send us, and any other information you may choose to provide.
 					</p>
-					<p>
-						When you register for an Account, we may ask for your contact information, including items such as name, company name, address, email
-						address, and telephone number.
-					</p>
+					<p>This website has no accounts.</p>
+
+					<h2>Purchases</h2>
+					<ul>
+						<li>We send the Minecraft username you enter to Mojang to find the account. Your browser loads the skin from mc-heads.net.</li>
+						<li>Stripe takes the payment and collects your email address and payment details. We never see your full card number.</li>
+						<li>
+							We store the Minecraft username and UUID that Patron was bought for, when it ends, whether it renews and whether it was a gift. The game
+							server uses this to give the rank.
+						</li>
+						<li>
+							When you ask for your purchase history, we look up your email address at Stripe and send the link through Cloudflare. Opening it sets a
+							cookie that lasts one hour.
+						</li>
+					</ul>
 
 					<h2>How We Use Your Information</h2>
 
@@ -64,6 +75,7 @@ export default function Privacy() {
 						linked to any information that is personally identifiable. The purpose of the information is for analyzing trends, administering the site,
 						tracking users&apos; movement on the website, and gathering demographic information.
 					</p>
+					<p>Cloudflare hosts this website. Ahrefs Web Analytics counts visits.</p>
 
 					<h2>Cookies and Web Beacons</h2>
 

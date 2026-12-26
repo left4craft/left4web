@@ -1,6 +1,7 @@
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { origin, serverAddress } from '../utils/links';
+import { price } from '../utils/offers';
 import { modes } from './tour/tour';
 
 const pages = {
@@ -24,18 +25,12 @@ const pages = {
 	},
 	'/privacy': {
 		description:
-			'Read how Left4Craft collects and uses information on its website, including account details, log files and cookies, and learn about your privacy rights.',
+			'Read how Left4Craft collects and uses information on its website, including purchases, log files and cookies, and learn about your privacy rights.',
 		title: 'Privacy Policy | Left4Craft'
 	},
 	'/shop': {
-		description:
-			'Compare Left4Craft ranks, monthly and annual prices, and perks for Survival and Creative. See how the free trial works or choose a lifetime rank.',
-		title: 'Minecraft Server Ranks and Perks | Left4Craft Shop'
-	},
-	'/shop/products': {
-		description:
-			'Browse one-time purchases for Left4Craft. Compare lifetime Minecraft ranks, cosmetic coins and chest keys without a recurring subscription.',
-		title: 'Lifetime Ranks, Cosmetic Coins and Keys | Left4Craft Shop'
+		description: `Patron is ${price('monthly')} a month or ${price('forever')} once. Vibrant nicknames, 10 homes, 16 Creative plots, /craft, /enderchest, and /back on death.`,
+		title: 'Support Left4Craft'
 	},
 	'/survival': {
 		description:
@@ -44,7 +39,7 @@ const pages = {
 	},
 	'/tos': {
 		description:
-			'Read the terms for using the Left4Craft website and shop, including purchase conditions, subscription billing, cancellations and refunds.',
+			'Read the terms for using the Left4Craft website and shop, including purchase conditions, monthly billing, cancellations and refunds.',
 		title: 'Terms of Service | Left4Craft'
 	},
 	'/vote': {
@@ -56,27 +51,21 @@ const pages = {
 const utilityTitles = {
 	'/404': 'Page Not Found',
 	'/500': 'Server Error',
-	'/login': 'Log In',
 	'/onboarding/guangxin': 'FizzBuzz — Guangxin',
 	'/onboarding/james': 'FizzBuzz — James',
 	'/onboarding/kylernorr8': 'FizzBuzz — kylernorr8',
 	'/onboarding/trevor': 'FizzBuzz — Trevor',
 	'/onboarding/trevordemo': 'FizzBuzz — Trevor’s demo',
 	'/punishments/[[...args]]': 'Punishments',
-	'/shop/history': 'Purchase History',
-	'/shop/products/checkout': 'Checkout',
-	'/shop/subscription/checkout': 'Rank Subscription Checkout',
-	'/shop/success': 'Order Confirmation',
+	'/shop/history': 'Purchase history',
+	'/shop/success': 'Patron',
 	'/vote/finished': 'Voting Complete'
 };
 
-// Keep shared previews independent of the current player, account and cart.
+// Keep shared previews independent of the current player.
 const utilityDescriptions = {
 	'/punishments/[[...args]]':
-		'Search Left4Craft moderation records by Minecraft username and check the dates and reasons for bans, kicks, mutes and warnings.',
-	'/shop/products/checkout': 'Review your one-time purchases in the Left4Craft shop and confirm the Minecraft account that should receive the items.',
-	'/shop/subscription/checkout':
-		'Review your Left4Craft rank, billing interval and renewal terms. Confirm the recipient’s Minecraft username before checkout.'
+		'Search Left4Craft moderation records by Minecraft username and check the dates and reasons for bans, kicks, mutes and warnings.'
 };
 
 const website = {

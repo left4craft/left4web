@@ -1,45 +1,51 @@
 import { ButtonLink, PageHero } from '@left4craft/ui';
 import { delivery } from '@left4craft/ui/scenes/delivery';
-import { useEffect } from 'react';
-import { ShopActions } from '../../components/profile';
-import { getServerSession } from '../../utils/auth';
-import { finishCheckout } from '../../utils/cart';
+import { refresh } from '../../utils/patrons';
 import { stripe } from '../../utils/stripe';
-import { getStripeCustomerId } from '../../utils/stripe_customer';
 
-export default function ShopFinished({ mode, orderId }) {
-	useEffect(() => {
-		if (mode === 'payment') finishCheckout(orderId);
-	}, [mode, orderId]);
+const PROCESSING = 'Payment received. Your rank will show up in a minute.';
 
-	const subscription = mode === 'subscription';
-	const title = subscription ? 'Subscription started' : mode === 'payment' ? 'Order complete' : 'Order status';
+export default function ShopFinished({ name, status }) {
 	return (
-		<PageHero scene={delivery} title={title}>
-			{!mode && <p>Check your purchase history before placing another order.</p>}
-			<ShopActions>
-				<ButtonLink href={subscription ? '/api/subscribe/manage' : '/shop/history'} variant="primary">
-					{subscription ? 'Manage subscriptions' : 'View purchase history'}
+		<PageHero scene={delivery} title={name ? `${name} is a Patron` : 'Patron'}>
+			<p>{status}</p>
+			<div className="flex flex-wrap gap-2">
+				<ButtonLink href="/shop/history" size="small">
+					Purchase history
 				</ButtonLink>
-				<ButtonLink href="/shop">Back to shop</ButtonLink>
-			</ShopActions>
+				<ButtonLink href="/shop" size="small">
+					Back to shop
+				</ButtonLink>
+			</div>
 		</PageHero>
 	);
 }
 
-export async function getServerSideProps({ req, query }) {
-	const id = query.session_id;
-	const unknown = { props: {} };
-	if (typeof id !== 'string' || !/^cs_[a-zA-Z0-9_]+$/.test(id)) return unknown;
+export async function getServerSideProps({ query }) {
+	const shop = { redirect: { destination: '/shop', permanent: false } };
+	if (!/^cs_\w+$/.test(query.session_id)) return shop;
+	let checkout;
 	try {
-		const session = await getServerSession(req);
-		if (!session) return unknown;
-		const customer = await getStripeCustomerId(session.user.email);
-		if (!customer) return unknown;
-		const checkout = await stripe.checkout.sessions.retrieve(id);
-		if (checkout.customer !== customer || checkout.status !== 'complete' || checkout.payment_status === 'unpaid') return unknown;
-		return { props: { mode: checkout.mode, orderId: id } };
-	} catch {
-		return unknown;
+		checkout = await stripe.checkout.sessions.retrieve(query.session_id, { expand: ['payment_intent', 'subscription'] });
+	} catch (error) {
+		if (error.statusCode === 404) return shop;
+		console.error('Could not read a checkout session', error);
+		return { props: { status: PROCESSING } };
 	}
+	const { mc_name: name, mc_uuid: uuid } = (checkout.subscription ?? checkout.payment_intent)?.metadata ?? {};
+	const recent = checkout.created > Date.now() / 1000 - 2 * 86400;
+	if (!name || checkout.status !== 'complete' || !recent) return shop;
+	if (checkout.payment_status === 'unpaid') return { props: { status: PROCESSING } };
+	let patron;
+	try {
+		patron = (await refresh()).find((row) => row.uuid === uuid);
+	} catch (error) {
+		console.error('Could not refresh patrons', error);
+	}
+	if (!patron) return { props: { name, status: PROCESSING } };
+	if (patron.until === null) return { props: { name, status: 'Forever.' } };
+	// Refunded or cancelled since.
+	if (!patron.renews) return shop;
+	const renewal = new Date(patron.paidUntil * 1000);
+	return { props: { name, status: `Renews ${renewal.toLocaleDateString('en-US', { day: 'numeric', month: 'short', timeZone: 'UTC' })}.` } };
 }

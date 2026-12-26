@@ -2,21 +2,15 @@
 DATABASE_URL=postgres://user:pass@pgbouncer-host:6432/left4craft
 CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE=postgres://user:pass@pgbouncer-host:6432/left4craft
 
-# better-auth
-BETTER_AUTH_SECRET=generate-with-openssl-rand-base64-32
-
-# Discord OAuth callback path is /api/auth/callback/discord
-DISCORD_CLIENT_ID=
-DISCORD_CLIENT_SECRET=
-
 # Stripe (use test keys locally)
 STRIPE_SECRET_KEY=
 STRIPE_WEBHOOK_SECRET=
+# The customer portal login link, for "Cancel renewal"
+STRIPE_PORTAL_URL=
 
-# SES (IAM user scoped to ses:SendEmail only)
-SES_ACCESS_KEY_ID=
-SES_SECRET_ACCESS_KEY=
-SES_REGION=us-east-1
-EMAIL_FROM="Left4Craft <noreply@left4craft.org>"
+# Signs purchase history links. Generate with openssl rand -base64 32
+LINK_SECRET=
+# Shared with the proxy, which polls /api/patrons. Generate the same way
+PATRON_SYNC_SECRET=
 
 SITE_URL=http://localhost:3000

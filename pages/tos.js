@@ -1,13 +1,14 @@
 import { Article, PageHero } from '@left4craft/ui';
 import { terms } from '@left4craft/ui/scenes/terms';
-import Link from 'next/link';
+import { supportEmail } from '../utils/links';
+import { price } from '../utils/offers';
 
 export default function Terms() {
 	return (
 		<>
 			<PageHero title="Terms and Conditions" scene={terms} />
 			<div className="mx-auto w-full max-w-[72ch] text-base">
-				<Article updated="Last updated: July 21, 2022">
+				<Article updated="Last updated: December 23, 2026">
 					<p>Welcome to Left4Craft!</p>
 					<p>
 						These terms and conditions outline the rules and regulations for the use of Left4Craft&apos;s Website, located at{' '}
@@ -32,25 +33,28 @@ export default function Terms() {
 
 					<h2>Purchases</h2>
 					<p>
-						You must be at least 18 years old to make a purchase. You may make a purchase on behalf of someone else by specifying their Minecraft
-						username during the checkout process. You are responsible for ensuring the accuracy of the Minecraft account information before completing
-						the transaction.
+						You must be at least 18 years old to make a purchase. Patron costs {price('monthly')} a month, renewing until you cancel, or{' '}
+						{price('forever')} once. Stripe takes the payment.
 					</p>
 					<p>
-						By purchasing intangible items from Left4Craft, you agree to a no refund policy. Left4Craft is not required to give a refund after items
-						are purchased. Left4Craft will make a good-faith effort to deliver the virtual items as described, but we cannot guarentee their delivery.
+						You may buy Patron for someone else by entering their Minecraft username. You are responsible for checking the username before you pay.
+					</p>
+					<p>
+						Email us within 14 days for a refund. <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
+					</p>
+					<p>Forever means as long as Left4Craft is online.</p>
+					<p>
+						To cancel a monthly payment, use the Cancel renewal link in the <a href="/shop">shop</a>. You keep Patron until the end of the month you
+						paid for.
+					</p>
+					<p>
 						All virtual items purchased have no real world value. We reserve the right to transform or change any rank or any other virtual item, at
 						any time, without prior notice.
 					</p>
 					<p>
 						We reserve the right to restrict your access to any of our services, including but not limited to our Minecraft Server and Website, for
-						any reason, without refund. This would typically be the result of violating our rules, as specified at{' '}
+						any reason. This would typically be the result of violating our rules, as specified at{' '}
 						<a href="https://wiki.left4craft.com/rules/">https://wiki.left4craft.com/rules/</a>.
-					</p>
-					<p>
-						You are free to cancel a subscription purchases at any time. To do so, log in at <Link href="/shop">https://left4craft.com/shop</Link> and
-						click the &quot;Manage Account&quot; button. Cancelling a subscription will stop future payments for that subscription, and you will lose
-						access to the subscription benefits at the end of the most recent subscription period.
 					</p>
 
 					<h2>Cookies</h2>

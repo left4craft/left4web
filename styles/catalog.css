@@ -1,203 +1,89 @@
-.catalog-section,
-.catalog-category,
-.catalog-details {
-	display: grid;
-	gap: 20px;
-	min-width: 0;
+.shop-title {
+	margin: 0;
+	font-size: 26px;
+	line-height: 1.2;
 }
 
-.catalog-toolbar {
+.shop-perks {
+	display: grid;
+	gap: 12px;
+	padding: 0;
+	padding-inline-start: 0.9em;
+	font-size: 17px;
+	list-style: "✓";
+}
+
+.shop-perks li {
+	padding-inline-start: 0.6em;
+}
+
+.shop-perks li::marker {
+	color: var(--l4c-success);
+	font-weight: 800;
+}
+
+.shop-vibrant {
+	font-weight: 800;
+	color: transparent;
+	background: linear-gradient(90deg, var(--l4c-danger), var(--l4c-accent), var(--l4c-success), var(--l4c-info)) text;
+}
+
+.shop-plans .l4c-segments {
 	display: flex;
-	flex-wrap: wrap;
+}
+
+.shop-plans button {
+	flex: 1;
+	font-size: 16px;
+	padding: 12px 8px;
+}
+
+.shop-player {
+	display: flex;
 	align-items: center;
-	justify-content: space-between;
 	gap: 16px;
+	/* Room for the skin, so the page stays put when it loads. */
+	min-height: 120px;
+	font-size: 18px;
+	font-weight: 700;
+	overflow-wrap: anywhere;
 }
 
-.catalog-toolbar h2,
-.catalog-faq h2 {
-	margin-bottom: 8px;
-}
-
-.catalog-ranks,
-.catalog-products {
-	display: grid;
-	gap: 20px;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-}
-
-.catalog-products {
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.catalog-section img {
-	object-fit: contain;
+/* Forms center their images. */
+.shop-player.shop-player img {
+	margin: 0;
 	image-rendering: pixelated;
 }
 
-.catalog-section .l4c-product {
-	overflow-wrap: anywhere;
+/* Stands in for the skin until there is a name. */
+.shop-player svg {
+	fill: currentColor;
+	opacity: 0.2;
 }
 
-.catalog-products :where(.l4c-product) > img {
-	height: 80px;
-}
-
-.catalog-details img {
-	height: 144px;
-	margin: auto;
-}
-
-.catalog-details p {
-	white-space: pre-line;
-	overflow-wrap: anywhere;
-}
-
-.catalog-details strong {
-	font-size: 20px;
-	color: var(--l4c-accent);
-	text-align: center;
-}
-
-.catalog-faq svg {
-	flex: none;
-}
-
-.catalog-ranks .l4c-product > strong {
-	font-size: 22px;
-}
-
-.catalog-ranks small {
-	font-size: 14px;
-	font-weight: 500;
-}
-
-.catalog-ranks .l4c-product ul {
+.shop-time {
 	display: grid;
-	gap: 8px;
-	width: 100%;
+	gap: 6px;
+	margin: 0;
+	font-size: clamp(22px, 6vw, 32px);
+	letter-spacing: -0.01em;
+	line-height: 1.2;
 }
 
-.catalog-ranks .l4c-product > ul {
-	padding-top: 16px;
-	border-top: 1px solid var(--l4c-rule);
+.shop-time > :first-child {
+	font-size: 15px;
+	letter-spacing: normal;
 }
 
-.catalog-ranks .l4c-product li {
-	align-items: start;
+/* The timer starts in the browser. */
+.shop-time [role="timer"]:empty::before {
+	content: "\a0";
 }
 
-.catalog-ranks li svg {
-	flex: none;
-	margin-top: 4px;
-}
-
-.catalog-ranks .l4c-product > div:last-child {
+.shop-links {
 	display: flex;
-	flex-direction: column;
-	flex: 1;
-	margin-top: 0;
-}
-
-.catalog-ranks .l4c-button {
-	margin-top: auto;
-}
-
-.catalog-excluded {
-	color: var(--l4c-muted);
-}
-
-.catalog-time {
-	font-size: 14px;
-	text-align: center;
-}
-
-.catalog-time [role="timer"]:not(:empty)::before {
-	content: " · ";
-}
-
-.catalog-faq {
-	width: min(100%, 830px);
-	margin: 8px auto 0;
-	overflow-wrap: anywhere;
-}
-
-.catalog-faq a {
-	text-decoration: underline;
-}
-
-.catalog-faq p + p {
-	margin-top: 8px;
-}
-
-.catalog-actions {
-	display: grid;
-	gap: 8px;
-}
-
-.catalog-actions button[aria-haspopup] {
-	min-height: 36px;
-	font-weight: 650;
-}
-
-.catalog-actions button[aria-haspopup]:hover {
-	color: var(--l4c-accent);
-}
-
-.catalog-cart {
-	scroll-margin-top: 16px;
-	overflow-wrap: anywhere;
-}
-
-.catalog-cart .l4c-cart {
-	margin-top: 12px;
-}
-
-html:not(.static-site) {
-	.catalog-category[data-selected="false"] {
-		display: none;
-	}
-
-	.catalog-category h2 {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		overflow: hidden;
-		clip-path: inset(50%);
-	}
-}
-
-@media (max-width: 1080px) {
-	.catalog-ranks {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-
-@media (max-width: 840px) {
-	.catalog-products {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-
-@media (max-width: 560px) {
-	.catalog-ranks,
-	.catalog-products {
-		grid-template-columns: 1fr;
-	}
-
-	.catalog-toolbar > .l4c-segments {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		width: 100%;
-	}
-
-	.catalog-cart .l4c-cart > div > span {
-		flex-basis: 100%;
-	}
-
-	.catalog-cart .l4c-quantity {
-		margin-right: auto;
-	}
+	flex-wrap: wrap;
+	gap: 8px 24px;
 }
 
 @media (max-width: 760px) {
@@ -238,9 +124,4 @@ html:not(.static-site) {
 	.shop-history [data-refund="true"]::before {
 		content: "Refunded ";
 	}
-}
-/* Keep Log in and Account in the same space while the session resolves. */
-.shop-actions > button.l4c-button {
-	min-width: 90px;
-	padding-inline: 12px;
 }
