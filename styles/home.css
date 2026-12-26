@@ -110,36 +110,18 @@ html:not([data-tour]) .home-hero .actions {
 
 .home-community {
 	container-type: inline-size;
-	position: relative;
-	isolation: isolate;
-	overflow: hidden;
-	border-radius: var(--l4c-panel-radius);
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	text-align: center;
 	padding: 36px 16px 160px;
-	color: #2f2125;
 }
 
-.campfire {
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	image-rendering: pixelated;
-	background:
-		url("/images/scenes/campfire.webp") center / 100% 100%,
-		linear-gradient(#ffda91 60%, #102625 90%);
+.home-community .l4c-button {
+	text-shadow: none;
 }
 
-.campfire .l4c-campfire {
-	background: transparent;
-}
-
-@container (max-width: 400px) {
-	.campfire {
-		background-image: url("/images/scenes/campfire-compact.webp"), linear-gradient(#ffda91 60%, #102625 90%);
-	}
+.home-community .backdrop {
+	object-position: bottom;
 }
 
 .home-community h2 {
@@ -231,7 +213,7 @@ html:not([data-tour]) .home-hero .actions {
 	/* A wide ellipse approximates a linear fade with less work in Firefox. */
 	background-image:
 		radial-gradient(ellipse 5000% 100% at top, transparent 86%, var(--l4c-background)),
-		radial-gradient(ellipse at center, #041413b3, #04141366 51%, #04141317);
+		radial-gradient(ellipse at center, #04141347, #04141329 51%, #04141309);
 }
 
 @property --panorama-pitch {

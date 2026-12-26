@@ -1,25 +1,23 @@
-import { ButtonLink, Feedback, PageHero, Panel } from '@left4craft/ui';
-import { moderation } from '@left4craft/ui/scenes/moderation';
-import { records } from '@left4craft/ui/scenes/records';
-import { report } from '@left4craft/ui/scenes/report';
+import { ButtonLink, Feedback, Panel } from '@left4craft/ui';
 import { useEffect, useState } from 'react';
 import { SearchBar } from '../../components/ban_search';
 import { HistoryTable } from '../../components/history_table';
 import { InfoTable, Player, punishmentTypes, RecordTime } from '../../components/info_table';
 import { Categories, ListTable } from '../../components/list_table';
+import { PhotoHero } from '../../components/photo_hero';
 import { getRecords } from '../../utils/litebans';
 
 function Heading({ type, minecraft }) {
 	const [view, category, id] = type;
-	if (view === 'info') return <PageHero scene={report} title={`${punishmentTypes[category]} #${id}`} />;
+	if (view === 'info') return <PhotoHero photo="punishment" title={`${punishmentTypes[category]} #${id}`} />;
 	if (view === 'history') {
 		return (
-			<PageHero scene={records} title="Player history">
+			<PhotoHero photo="player-history" title="Player history">
 				{minecraft && <Player name={minecraft.username} uuid={minecraft.uuid} />}
-			</PageHero>
+			</PhotoHero>
 		);
 	}
-	return <PageHero scene={moderation} title="Punishments" />;
+	return <PhotoHero photo="punishments" title="Punishments" />;
 }
 
 function BackToRecords({ category }) {

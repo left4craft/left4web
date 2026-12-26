@@ -1,12 +1,12 @@
-import { Article, PageHero } from '@left4craft/ui';
-import { terms } from '@left4craft/ui/scenes/terms';
+import { Article } from '@left4craft/ui';
+import { PhotoHero } from '../components/photo_hero';
 import { supportEmail } from '../utils/links';
 import { price } from '../utils/offers';
 
 export default function Terms() {
 	return (
 		<>
-			<PageHero title="Terms and Conditions" scene={terms} />
+			<PhotoHero title="Terms and Conditions" photo="tos" />
 			<div className="mx-auto w-full max-w-[72ch] text-base">
 				<Article updated="Last updated: December 23, 2026">
 					<p>Welcome to Left4Craft!</p>

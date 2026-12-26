@@ -1,9 +1,11 @@
-import { ButtonLink, ModeSprite, ServerAddress } from '@left4craft/ui';
+import { ButtonLink, ServerAddress } from '@left4craft/ui';
+import { Box, ChevronDown } from 'lucide-react';
 import Head from 'next/head';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { discord, serverAddress, wiki } from '../../utils/links';
 import { JoinSteps, PlayLabel } from '../join';
+import { ModeIcon } from '../mode_icon';
 import { Panorama } from '../panorama';
 import { selectView } from './entry';
 import { Icon } from './icon';
@@ -61,16 +63,14 @@ function Home() {
 			<div className="actions">
 				<ServerAddress address={serverAddress} className="address" />
 				<ButtonLink href="/?view=3d" className="switch-tour" size="small">
-					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
-						<path d="M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10" />
-					</svg>
+					<Box size={18} aria-hidden="true" />
 					3D tour
 				</ButtonLink>
 			</div>
 			<nav className="modes" aria-label="Explore game modes">
 				{modes.map((s) => (
 					<button key={s.id} type="button" data-jump={stops.indexOf(s)}>
-						<ModeSprite mode={s.wiki} />
+						<ModeIcon mode={s.wiki} />
 						{s.title}
 					</button>
 				))}
@@ -84,7 +84,7 @@ function Chapter({ stop: s }) {
 	return (
 		<section className="frame chapter" data-id={s.id}>
 			<p className="kicker">
-				{s.wiki && <ModeSprite mode={s.wiki} />}
+				{s.wiki && <ModeIcon mode={s.wiki} />}
 				{s.eyebrow}
 			</p>
 			<h2>{s.title}</h2>
@@ -127,9 +127,7 @@ function Controls() {
 				</div>
 				<button type="button" id="explore" hidden>
 					<span>Keep exploring</span>
-					<svg width="21" height="12" viewBox="0 0 24 12" aria-hidden="true" fill="currentColor">
-						<path d="M2 0h4v3h4v3h4V3h4V0h4v4h-3v3h-4v3H9V7H5V4H2Z" />
-					</svg>
+					<ChevronDown size={24} aria-hidden="true" />
 				</button>
 			</div>
 			<footer>

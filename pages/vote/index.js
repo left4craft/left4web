@@ -1,7 +1,7 @@
-import { Button, ButtonLink, PageHero, VoteList } from '@left4craft/ui';
-import { vote } from '@left4craft/ui/scenes/vote';
+import { Button, ButtonLink, VoteList } from '@left4craft/ui';
 import { useRouter } from 'next/router';
 import { useCallback, useEffect, useState } from 'react';
+import { PhotoHero } from '../../components/photo_hero';
 
 const sites = [
 	{
@@ -69,11 +69,11 @@ export default function Vote() {
 
 	return (
 		<>
-			<PageHero scene={vote} title="Vote for Left4Craft">
+			<PhotoHero photo="vote" title="Vote for Left4Craft">
 				<p className="text-base">
 					Your votes help new players find us. Earn <strong>$100 in-game</strong> per confirmed vote on participating sites.
 				</p>
-			</PageHero>
+			</PhotoHero>
 			<div className="grid gap-5">
 				<div className="requires-js flex flex-wrap items-center gap-3 md:gap-5">
 					{sequence?.tab ? (

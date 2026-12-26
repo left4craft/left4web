@@ -1,10 +1,10 @@
-import { Article, PageHero } from '@left4craft/ui';
-import { privacy } from '@left4craft/ui/scenes/privacy';
+import { Article } from '@left4craft/ui';
+import { PhotoHero } from '../components/photo_hero';
 
 export default function Privacy() {
 	return (
 		<>
-			<PageHero title="Privacy Policy for Left4Craft" scene={privacy} />
+			<PhotoHero title="Privacy Policy for Left4Craft" photo="privacy" />
 			<div className="mx-auto w-full max-w-[72ch] text-base">
 				<Article updated="Last updated: December 23, 2026">
 					<p>

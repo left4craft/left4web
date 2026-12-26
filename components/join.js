@@ -1,4 +1,5 @@
 import { Steps } from '@left4craft/ui';
+import { ArrowRight } from 'lucide-react';
 import { serverAddress } from '../utils/links';
 
 // Keep the recommended version in sync with the server's Modrinth listing.
@@ -8,19 +9,7 @@ export function PlayLabel({ mode }) {
 	return (
 		<>
 			Play {mode || 'now'}
-			<svg
-				width="17"
-				height="17"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				strokeWidth="2.5"
-				strokeLinecap="round"
-				strokeLinejoin="round"
-				aria-hidden="true"
-			>
-				<path d="M4 12h16m-7-7 7 7-7 7" />
-			</svg>
+			<ArrowRight size={17} strokeWidth={2.5} aria-hidden="true" />
 		</>
 	);
 }

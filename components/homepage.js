@@ -1,7 +1,7 @@
-import { ButtonLink, GameModeCard, Panel, ServerAddress } from '@left4craft/ui';
+import { ButtonLink, Panel, ServerAddress } from '@left4craft/ui';
+import Image from 'next/image';
 import { discord, serverAddress, wiki } from '../utils/links';
 import { PlayerHead, useHeadTracking } from './3d_head';
-import { Campfire } from './campfire';
 import { JoinSteps } from './join';
 import { SpawnTour } from './tour';
 import { modes } from './tour/tour';
@@ -16,7 +16,7 @@ function Community() {
 	const players = useHeadTracking();
 	return (
 		<section id="community" className="home-community" aria-labelledby="community-heading">
-			<Campfire />
+			<Image className="backdrop" draggable={false} src="/images/banners/community.webp" width={922} height={771} alt="" loading="lazy" />
 			<div ref={players} className="flex justify-center gap-2">
 				{['eartharoid', 'captain_sisko', 'cpt_myles', 'snickreny', 'twigo', 'xtimbo'].map((player) => (
 					<PlayerHead key={player} player={player} />
@@ -48,13 +48,25 @@ export function Homepage() {
 							Player guide <span aria-hidden="true">↗</span>
 						</a>
 					</div>
-					<div className="grid gap-x-5 gap-y-10 pt-10 md:grid-cols-3">
+					<div className="grid gap-x-5 gap-y-8 pt-6 md:grid-cols-3">
 						{cards.map(([id, description]) => {
-							const { title, wiki: mode, path } = modes.find((stop) => stop.id === id);
+							const { title, path } = modes.find((stop) => stop.id === id);
 							return (
-								<GameModeCard key={path} id={id === 'survival' ? undefined : id} mode={mode} name={title} href={path} draggable={false}>
-									{description}
-								</GameModeCard>
+								<a key={path} id={id === 'survival' ? undefined : id} className="mode-card" href={path} draggable={false}>
+									<div className="mode-photo">
+										<Image
+											className="backdrop"
+											draggable={false}
+											src={`/images/banners/mode-${id}.webp`}
+											width={1120}
+											height={560}
+											alt=""
+											loading="lazy"
+										/>
+										<h3>{title}</h3>
+									</div>
+									<p>{description}</p>
+								</a>
 							);
 						})}
 					</div>

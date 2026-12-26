@@ -5,6 +5,7 @@
 @import "./tour.css";
 @import "./catalog.css";
 @import "./moderation.css";
+@import "./photos.css";
 @import "./vote.css";
 
 @source "../components";
@@ -51,9 +52,6 @@ body {
 	padding-block: clamp(20px, 3vw, 36px) 64px;
 	gap: 32px;
 }
-.l4c-page-hero > canvas {
-	background: var(--page-scene) 72% center / cover no-repeat;
-}
 .l4c-footer {
 	margin-block: 0;
 }
@@ -63,6 +61,15 @@ body {
 }
 .l4c-article a {
 	text-decoration: underline;
+}
+.l4c-footer p a,
+.l4c-panel p a:not(.l4c-button) {
+	text-decoration: underline;
+}
+/* Controls need 3:1 against the panel behind them. */
+.l4c-field :is(input, select),
+.l4c-search {
+	border-color: color-mix(in srgb, var(--l4c-text) 55%, transparent);
 }
 .l4c-header svg {
 	flex: none;

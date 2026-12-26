@@ -1,7 +1,7 @@
-import { Button, Checkbox, PageHero, Panel, SegmentedControl, TextField } from '@left4craft/ui';
-import { ranks } from '@left4craft/ui/scenes/ranks';
+import { Button, Checkbox, Panel, SegmentedControl, TextField } from '@left4craft/ui';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import { PhotoHero } from '../../components/photo_hero';
 import { OnlineTime } from '../../components/time_online';
 import { offers, price } from '../../utils/offers';
 
@@ -116,9 +116,9 @@ function Checkout() {
 export default function Shop() {
 	return (
 		<>
-			<PageHero scene={ranks} title="Support Left4Craft">
+			<PhotoHero photo="shop" title="Support Left4Craft">
 				<p>Help keep the server running.</p>
-			</PageHero>
+			</PhotoHero>
 			<div className="grid gap-6 md:grid-cols-2">
 				<Panel className="grid min-w-0 content-start gap-5">
 					<h2 className="shop-title">Patron Rank</h2>
