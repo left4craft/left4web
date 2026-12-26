@@ -35,7 +35,7 @@ for (const file of globSync('**/*.html', { cwd: folder })) {
 	if (file !== '404.html' && file !== '500.html') {
 		assert.equal(html.match(/<main\b/g)?.length, 1, url);
 		assert.equal(html.match(/<h1\b/g)?.length, 1, url);
-		if (!mode) assert.equal(html.match(/<canvas\b/g)?.length, 1, url);
+		assert.equal(html.match(/<canvas\b/g)?.length ?? 0, file === 'index.html' ? 1 : 0, url);
 		assert.match(head, /<title[^>]*>[^<]+<\/title>/, url);
 	}
 	const main = html.split('<main')[1]?.split('</main>')[0];
@@ -83,8 +83,9 @@ for (const file of globSync('**/*.html', { cwd: folder })) {
 		assert.ok(html.includes(`/${mode.wiki}</code>`), url);
 		assert.ok(urls.includes(url), url);
 	} else {
-		const scene = html.match(/\/images\/scenes\/[^"<>]+?\.webp/)?.[0];
-		assert.ok(scene && readFileSync(`public${scene}`).length, `Missing static artwork on ${url}`);
+		const banners = html.match(/\/images\/banners\/[^"<> ]+?\.webp/g);
+		assert.ok(banners, `Missing banner on ${url}`);
+		for (const src of banners) assert.ok(readFileSync(`public${src}`).length, `Missing ${src} on ${url}`);
 	}
 	const description = head.match(/name="description" content="([^"]+)"/)?.[1];
 	if (head.includes('name="robots" content="noindex"')) {

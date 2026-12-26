@@ -1,17 +1,17 @@
-import { Button, ButtonLink, Feedback, PageHero, Panel, TextField } from '@left4craft/ui';
-import { history } from '@left4craft/ui/scenes/history';
+import { Button, ButtonLink, Feedback, Panel, TextField } from '@left4craft/ui';
 import History from '../../components/history';
+import { PhotoHero } from '../../components/photo_hero';
 import { findPurchases, readToken } from '../../utils/history';
 import { supportEmail } from '../../utils/links';
 
 export default function HistoryPage({ expired, failed, orders, sent }) {
 	return (
 		<>
-			<PageHero scene={history} title="Purchase history">
+			<PhotoHero photo="shop-history" title="Purchase history">
 				<ButtonLink href="/shop" size="small">
 					Back to shop
 				</ButtonLink>
-			</PageHero>
+			</PhotoHero>
 			{orders ? (
 				<Panel className="shop-history grid min-w-0 gap-5">
 					<History orders={orders} />

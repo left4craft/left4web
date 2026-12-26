@@ -1,5 +1,5 @@
-import { ButtonLink, PageHero } from '@left4craft/ui';
-import { delivery } from '@left4craft/ui/scenes/delivery';
+import { ButtonLink } from '@left4craft/ui';
+import { PhotoHero } from '../../components/photo_hero';
 import { refresh } from '../../utils/patrons';
 import { stripe } from '../../utils/stripe';
 
@@ -7,9 +7,9 @@ const PROCESSING = 'Payment received. Your rank will show up in a minute.';
 
 export default function ShopFinished({ name, status }) {
 	return (
-		<PageHero scene={delivery} title={name ? `${name} is a Patron` : 'Patron'}>
+		<PhotoHero photo="shop-success" title={name ? `${name} is a Patron` : 'Patron'}>
 			<p>{status}</p>
-			<div className="flex flex-wrap gap-2">
+			<div className="flex flex-wrap justify-center gap-2">
 				<ButtonLink href="/shop/history" size="small">
 					Purchase history
 				</ButtonLink>
@@ -17,7 +17,7 @@ export default function ShopFinished({ name, status }) {
 					Back to shop
 				</ButtonLink>
 			</div>
-		</PageHero>
+		</PhotoHero>
 	);
 }
 

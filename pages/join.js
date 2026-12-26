@@ -1,14 +1,14 @@
-import { Command, Disclosure, PageHero, Panel, ServerAddress } from '@left4craft/ui';
-import { join } from '@left4craft/ui/scenes/join';
+import { Command, Disclosure, Panel, ServerAddress } from '@left4craft/ui';
 import { JoinSteps } from '../components/join';
+import { PhotoHero } from '../components/photo_hero';
 import { discord, serverAddress, wiki } from '../utils/links';
 
 export default function JoinGuide() {
 	return (
 		<>
-			<PageHero title="How to join Left4Craft" scene={join}>
+			<PhotoHero title="How to join Left4Craft" photo="join">
 				<ServerAddress address={serverAddress} />
-			</PageHero>
+			</PhotoHero>
 			<div className="grid gap-8 md:grid-cols-2">
 				<Panel id="connect" className="flex flex-col gap-6">
 					<h2>Connect from Java Edition</h2>

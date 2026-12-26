@@ -4,7 +4,6 @@ import { useRouter } from 'next/router';
 import { discord, wiki } from '../utils/links';
 import { PlayLabel } from './join';
 import { Legal } from './legal';
-import { modes } from './tour/tour';
 
 function navigation(home) {
 	return [
@@ -29,18 +28,8 @@ function resources(home) {
 	];
 }
 
-function firstFrame(pathname, args = []) {
-	if (pathname === '/' || modes.some((mode) => mode.path === pathname)) return;
-	if (pathname === '/punishments/[[...args]]') {
-		const [scope, target] = args;
-		if (scope === 'for' || scope === 'by') pathname = '/punishments/history';
-		else pathname = target === 'info' ? '/punishments/info' : '/punishments';
-	}
-	return { '--page-scene': `url("/images/scenes${pathname}.webp")` };
-}
-
 export default function Layout({ children }) {
-	const { pathname, query } = useRouter();
+	const { pathname } = useRouter();
 	const shop = pathname.startsWith('/shop');
 	const join = pathname === '/' ? '#join' : pathname === '/join' ? '#connect' : '/join';
 	return (
@@ -64,7 +53,7 @@ export default function Layout({ children }) {
 					</ButtonLink>
 				}
 			/>
-			<main id="main" className={pathname === '/' ? 'site-home' : 'site-content'} style={firstFrame(pathname, query.args)}>
+			<main id="main" className={pathname === '/' ? 'site-home' : 'site-content'}>
 				{children}
 			</main>
 			<SiteFooter links={resources(pathname === '/')}>

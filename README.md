@@ -22,9 +22,12 @@ The [left4craft.com](https://www.left4craft.com) website: [Next.js](https://next
 ## Design system
 
 The website uses React 19, Tailwind CSS v4 and [Ember Pixel](https://github.com/Left4Craft/design).
-The lockfile pins `@left4craft/ui` to a Git commit with the compiled package and artwork.
-Import individual scenes from `@left4craft/ui/scenes/<name>` to keep other pages’ art out of the route bundle.
+The lockfile pins `@left4craft/ui` to a Git commit with the compiled package.
 After publishing a design update, run `npm install github:left4craft/design#<commit>` and include both npm files in the update.
+
+Page banners are screenshots of the server, shown with `PhotoHero`. To add one, crop it to 2.4:1 with no HUD, chat, usernames or
+coordinates in view, then save `<name>.webp` (1920 × 800) and `<name>-small.webp` (1200 × 500) in `public/images/banners`.
+Icons come from [Lucide](https://lucide.dev), except the Discord logo from [Simple Icons](https://simpleicons.org).
 
 ## Development
 

@@ -1,10 +1,10 @@
-import { ButtonLink, PageHero } from '@left4craft/ui';
-import { festival } from '@left4craft/ui/scenes/festival';
+import { ButtonLink } from '@left4craft/ui';
+import { PhotoHero } from '../../components/photo_hero';
 
 export default function VoteFinished() {
 	return (
-		<PageHero scene={festival} title="Thanks for voting!">
+		<PhotoHero photo="vote-finished" title="Thanks for voting!">
 			<ButtonLink href="/vote">Back to voting sites</ButtonLink>
-		</PageHero>
+		</PhotoHero>
 	);
 }

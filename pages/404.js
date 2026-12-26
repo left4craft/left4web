@@ -1,10 +1,10 @@
-import { ButtonLink, PageHero } from '@left4craft/ui';
-import { unknown } from '@left4craft/ui/scenes/unknown';
+import { ButtonLink } from '@left4craft/ui';
+import { PhotoHero } from '../components/photo_hero';
 
 export default function NotFound() {
 	return (
-		<PageHero scene={unknown} title="Page not found">
+		<PhotoHero photo="404" title="Page not found">
 			<ButtonLink href="/">Back to Left4Craft</ButtonLink>
-		</PageHero>
+		</PhotoHero>
 	);
 }

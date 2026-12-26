@@ -51,11 +51,6 @@ const pages = {
 const utilityTitles = {
 	'/404': 'Page Not Found',
 	'/500': 'Server Error',
-	'/onboarding/guangxin': 'FizzBuzz — Guangxin',
-	'/onboarding/james': 'FizzBuzz — James',
-	'/onboarding/kylernorr8': 'FizzBuzz — kylernorr8',
-	'/onboarding/trevor': 'FizzBuzz — Trevor',
-	'/onboarding/trevordemo': 'FizzBuzz — Trevor’s demo',
 	'/punishments/[[...args]]': 'Punishments',
 	'/shop/history': 'Purchase history',
 	'/shop/success': 'Patron',
