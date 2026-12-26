@@ -38,7 +38,7 @@ export default function Privacy() {
 
 					<h2>Purchases</h2>
 					<ul>
-						<li>We send the Minecraft username you enter to Mojang to find the account. Your browser loads the skin from mc-heads.net.</li>
+						<li>We send the Minecraft username you enter to PlayerDB to find the account. Your browser loads the skin from mc-heads.net.</li>
 						<li>Stripe takes the payment and collects your email address and payment details. We never see your full card number.</li>
 						<li>
 							We store the Minecraft username and UUID that Patron was bought for, when it ends, whether it renews and whether it was a gift. The game

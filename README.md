@@ -63,7 +63,7 @@ npm run deploy    # build + deploy to Cloudflare
 One-time setup:
 
 1. Create the R2 bucket: `npx wrangler r2 bucket create left4web-inc-cache`.
-2. Apply `migrations/*.sql` to Postgres. Run `005_drop_old_shop_after_export.sql` only after exporting the old tables.
+2. Apply `migrations/*.sql` to Postgres, and grant the Hyperdrive user `SELECT, INSERT, UPDATE` on `patrons`. Run `005_drop_old_shop_after_export.sql` only after exporting the old tables.
 3. Set the secrets in `.dev.vars.example`, except the database ones and `SITE_URL`, with `npx wrangler secret put`.
 4. Add `left4craft.com` to Email Sending in Cloudflare Email Service. Sending to buyers needs the Workers Paid plan.
    Leave Email Routing off: Google handles incoming mail.

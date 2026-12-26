@@ -34,7 +34,7 @@ function Checkout() {
 	async function lookup() {
 		const wanted = name.current;
 		const result = await call(`/api/minecraft/getuuid/${encodeURIComponent(wanted)}`);
-		// The name may have changed while Mojang answered.
+		// The name may have changed during the lookup.
 		if (wanted !== name.current) return null;
 		setError(result.error ?? '');
 		setPlayer(result.error ? null : result);

@@ -1,9 +1,10 @@
-// Returns null when no Java account has the name, and throws when Mojang can't say.
+// Mojang blocks requests from Cloudflare Workers, so names are looked up through PlayerDB.
+// Returns null when no Java account has the name, and throws when PlayerDB can't say.
 export async function findPlayer(name) {
 	if (typeof name !== 'string' || !/^\w{1,16}$/.test(name)) return null;
-	const response = await fetch(`https://api.mojang.com/users/profiles/minecraft/${name}`);
-	if (response.status === 404 || response.status === 204) return null;
-	if (!response.ok) throw new Error(`Mojang responded ${response.status}`);
-	const player = await response.json();
-	return { name: player.name, uuid: player.id.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5') };
+	const response = await fetch(`https://playerdb.co/api/player/minecraft/${name}`);
+	const { code, data } = await response.json();
+	if (code === 'minecraft.invalid_username') return null;
+	if (code !== 'player.found') throw new Error(`PlayerDB responded ${response.status} ${code}`);
+	return { name: data.player.username, uuid: data.player.id };
 }

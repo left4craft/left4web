@@ -4,12 +4,12 @@ import { fake, reset, send, uuid } from './fakes.js';
 
 const { default: checkout } = await import('../pages/api/checkout.js');
 
-let mojang;
+let playerdb;
 beforeEach(() => {
 	reset();
-	mojang = () => Response.json({ id: uuid.replaceAll('-', ''), name: 'Notch' });
+	playerdb = () => Response.json({ code: 'player.found', data: { player: { id: uuid, username: 'Notch' } } });
 });
-mock.method(globalThis, 'fetch', async () => mojang());
+mock.method(globalThis, 'fetch', async () => playerdb());
 
 const buy = (plan, name = 'notch', gift = false) => send(checkout, { body: { gift, name, plan }, method: 'POST' });
 
@@ -40,9 +40,9 @@ test('Checkout refuses bad input before asking Stripe', async () => {
 	assert.equal((await buy('toString')).statusCode, 400);
 	assert.equal((await send(checkout, { body: null, method: 'POST' })).statusCode, 400);
 	assert.deepEqual((await buy('monthly', '../a')).body, { error: 'No Java account with that name.' });
-	mojang = () => new Response(null, { status: 404 });
+	playerdb = () => Response.json({ code: 'minecraft.invalid_username', data: {} }, { status: 400 });
 	assert.deepEqual((await buy('monthly')).body, { error: 'No Java account with that name.' });
-	mojang = () => new Response(null, { status: 503 });
+	playerdb = () => Response.json({ code: 'minecraft.api_failure', data: {} }, { status: 500 });
 	assert.equal((await buy('monthly')).statusCode, 500);
 	assert.equal(fake.created.length, 0);
 });
