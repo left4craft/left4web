@@ -135,6 +135,8 @@ html[data-tour] #tour {
 	.scrim,
 	.side-shade {
 		background-size: 100% 100%;
+		/* Chrome misdraws the edges of a layer that holds only a stretched image. This adds an invisible color. */
+		background-color: #00000001;
 		will-change: opacity;
 	}
 	.scrim {
@@ -142,7 +144,7 @@ html[data-tour] #tour {
 		background-image: url("/views/shade/center.webp");
 	}
 	.side-shade {
-		opacity: calc(0.4 * var(--shade, 0));
+		opacity: calc(0.7 * var(--shade, 0));
 		background-image: url("/views/shade/left.webp");
 	}
 	.stage,
@@ -181,14 +183,6 @@ html[data-tour] #tour {
 		width: 100%;
 		height: 100%;
 	}
-	.brand,
-	#explore,
-	.modes button,
-	#loading {
-		text-shadow:
-			0 2px 4px #000a,
-			0 1px 14px #031311;
-	}
 	.brand {
 		display: flex;
 		align-items: center;
@@ -208,7 +202,6 @@ html[data-tour] #tour {
 		color: #061c0b;
 		font-size: 15px;
 		letter-spacing: -0.025em;
-		text-shadow: none;
 		padding: 10px 19px;
 		min-height: 42px;
 		box-shadow:
@@ -328,7 +321,6 @@ html[data-tour] #tour {
 		min-height: 0;
 		gap: 0;
 		display: block;
-		text-shadow: none;
 		width: min(82vw, 1120px);
 		top: 50.5%;
 	}
@@ -336,9 +328,6 @@ html[data-tour] #tour {
 		font: 400 clamp(21px, 1.5vw, 25px) / 1 var(--l4c-display);
 		color: var(--gold);
 		text-transform: uppercase;
-		text-shadow:
-			0 2px 1px #061915,
-			0 0 7px #000;
 	}
 	dialog .kicker {
 		max-width: calc(100% - 42px);
@@ -360,9 +349,6 @@ html[data-tour] #tour {
 	h2 {
 		font: 400 clamp(52px, min(6.8vw + 17px, 12vh), 112px) / 0.84 var(--pixel);
 		letter-spacing: -0.015em;
-		text-shadow:
-			0 0.05em 0 #0c2421e6,
-			0 8px 24px #0008;
 		text-wrap: balance;
 	}
 	h1 {
@@ -383,9 +369,6 @@ html[data-tour] #tour {
 		font-weight: 750;
 		line-height: 1.45;
 		text-wrap: balance;
-		text-shadow:
-			0 2px 3px #00110f,
-			0 2px 14px #000d;
 		view-transition-name: intro;
 	}
 	.frame > *,
@@ -472,7 +455,6 @@ html[data-tour] #tour {
 		font-size: 15px;
 		white-space: nowrap;
 		min-height: 44px;
-		filter: drop-shadow(0 2px 4px #030e14bb);
 	}
 	.modes button:nth-child(2) {
 		min-width: 8.7em;
@@ -558,7 +540,6 @@ html[data-tour] #tour {
 		top: 52%;
 		transform: translateY(-50%);
 		text-align: left;
-		text-shadow: 0 2px 9px #030608;
 	}
 	.chapter .kicker {
 		display: flex;
@@ -906,6 +887,8 @@ html[data-tour] #tour {
 			background-image: url("/views/shade/phone.webp");
 		}
 		.side-shade {
+			/* This image is already lighter, with a dark bottom edge to hide where the path is cut off. */
+			opacity: var(--shade, 0);
 			background-image: url("/views/shade/bottom.webp");
 		}
 		.chapter[data-id] {
