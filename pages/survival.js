@@ -20,8 +20,8 @@ export default function Survival() {
 			<section>
 				<h2>Trading</h2>
 				<p>
-					The <a href={`${wiki}/economy/`}>player market</a> lets you buy and sell items even when the seller is offline. Type <code>/mt market</code>{' '}
-					to see what’s for sale. For a direct trade, both players can check the offer before they accept.
+					Put up a <code>[Trade]</code> sign and people can swap items with you while you’re offline, or send money with <code>/pay</code>. The{' '}
+					<a href={`${wiki}/economy/`}>economy guide</a> has the details.
 				</p>
 			</section>
 			<section>
