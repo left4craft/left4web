@@ -66,6 +66,8 @@ npm run preview   # build + run the real worker locally
 npm run deploy    # build + deploy to Cloudflare
 ```
 
+Pushing to `main` deploys too. If a change adds a file to `migrations`, run it on the database first.
+
 One-time setup:
 
 1. Create the R2 bucket: `npx wrangler r2 bucket create left4web-inc-cache`.
