@@ -5,15 +5,18 @@ The [left4craft.com](https://www.left4craft.com) website: [Next.js](https://next
 
 ## Architecture
 
-- **Hosting**: Cloudflare Workers (`@opennextjs/cloudflare` + `wrangler`). ISR pages (`/punishments/*`)
+- **Hosting**: Cloudflare Workers (`@opennextjs/cloudflare` + `wrangler`). ISR pages (`/punishments/*` and `/vote`)
   are cached in the `left4web-inc-cache` R2 bucket.
 - **Database**: PlanetScale Postgres, reached through pgbouncer via a **Hyperdrive** binding. Holds
-  the `patrons` table and the LiteBans data.
+  the `patrons`, `votes` and `streaks` tables and the LiteBans data.
 - **Shop**: one rank, Patron, sold monthly or forever through guest Stripe Checkout. Prices are in
   `utils/offers.js`. There are no accounts.
 - **Patrons**: Stripe is the record. The webhook (`/api/stripe/webhook`) and the success page both call `refresh()`
   in `utils/patrons.js`, which reads every Patron purchase from Stripe and rewrites the `patrons` table. The proxy
   polls `/api/patrons` with `PATRON_SYNC_SECRET` and sets the rank.
+- **Voting streaks**: the proxy plugin counts votes and is the only writer of `streaks`. `/vote` shows the leaderboard and
+  is rebuilt at most once a minute. `/api/streak/<name>` looks up one player. A row can be older than today, so read it
+  the way `utils/streaks.js` does.
 - **Purchase history**: `/shop/history` emails a signed link that works for an hour. It is sent with Cloudflare's
   `send_email` binding to the address Stripe has.
 - **Punishments**: LiteBans tables queried directly (`utils/litebans.js`); `/api/punishments/check`
@@ -66,7 +69,7 @@ npm run deploy    # build + deploy to Cloudflare
 One-time setup:
 
 1. Create the R2 bucket: `npx wrangler r2 bucket create left4web-inc-cache`.
-2. Apply `migrations/*.sql` to Postgres, and grant the Hyperdrive user `SELECT, INSERT, UPDATE` on `patrons`. Run `005_drop_old_shop_after_export.sql` only after exporting the old tables.
+2. Apply `migrations/*.sql` to Postgres, and grant the Hyperdrive user `SELECT, INSERT, UPDATE` on `patrons`. Run `005_drop_old_shop_after_export.sql` only after exporting the old tables. `006_votes.sql` copies its grants from `patrons` and `discord_users`, so run it after those exist.
 3. Set the secrets in `.dev.vars.example`, except the database ones and `SITE_URL`, with `npx wrangler secret put`.
 4. Add `left4craft.com` to Email Sending in Cloudflare Email Service. Sending to buyers needs the Workers Paid plan.
    Leave Email Routing off: Google handles incoming mail.

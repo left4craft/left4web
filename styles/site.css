@@ -97,7 +97,6 @@ html.static-site {
 	.l4c-address button,
 	.l4c-command button,
 	.l4c-header nav button,
-	.l4c-votes progress,
 	.requires-js {
 		display: none;
 	}

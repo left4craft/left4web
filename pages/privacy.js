@@ -6,7 +6,7 @@ export default function Privacy() {
 		<>
 			<PhotoHero title="Privacy Policy for Left4Craft" photo="privacy" />
 			<div className="mx-auto w-full max-w-[72ch] text-base">
-				<Article updated="Last updated: December 23, 2026">
+				<Article updated="Last updated: December 29, 2026">
 					<p>
 						At Left4Craft, accessible from https://www.left4craft.com, one of our main priorities is the privacy of our visitors. This Privacy Policy
 						document contains types of information that is collected and recorded by Left4Craft and how we use it. Left4Craft is not affiliated with
@@ -48,6 +48,23 @@ export default function Privacy() {
 							When you ask for your purchase history, we look up your email address at Stripe and send the link through Cloudflare. Opening it sets a
 							cookie that lasts one hour.
 						</li>
+					</ul>
+
+					<h2>Voting</h2>
+					<ul>
+						<li>
+							Voting sites send the game server the Minecraft username you enter there. We store your Minecraft username and UUID, the site and time
+							of each vote, and your streak. Your username and streak can appear on the vote page, in the game and on Discord.
+						</li>
+						<li>
+							The vote page keeps the username you enter in your browser. If that player has no votes, we send the username to PlayerDB to find the
+							account. Your browser loads the skin from mc-heads.net.
+						</li>
+						<li>
+							When you join the game server, it stores a salted hash of your IP address with your Minecraft UUID for 90 days. It uses this to show
+							your streak in the server list.
+						</li>
+						<li>If you use voting streak reminders, we store your Discord ID and whether they are on.</li>
 					</ul>
 
 					<h2>How We Use Your Information</h2>

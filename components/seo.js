@@ -43,7 +43,8 @@ const pages = {
 		title: 'Terms of Service | Left4Craft'
 	},
 	'/vote': {
-		description: 'Vote for Left4Craft on Minecraft server lists and earn $100 in-game per confirmed vote on participating sites.',
+		description:
+			'Vote for Left4Craft on 3 server lists a day to build a streak. Unlock /craft, 10 homes, nicknames and Patron, and get $100 in Survival per site, once a day.',
 		title: 'Vote for Left4Craft and Earn Minecraft Rewards'
 	}
 };
