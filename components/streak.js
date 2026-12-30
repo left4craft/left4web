@@ -29,12 +29,14 @@ export function useStreak() {
 	useEffect(() => {
 		const wanted = name.trim();
 		if (!wanted) return;
-		let current = true;
+		let latest = 0;
 		const timers = [];
+		let reset;
 
 		async function load() {
+			const request = ++latest;
 			const result = await lookup(wanted);
-			if (!current) return;
+			if (request !== latest) return;
 			setError(result.error ?? '');
 			if (!result.error) setPlayer(result);
 		}
@@ -45,11 +47,21 @@ export function useStreak() {
 		}
 
 		check();
-		timers.push(setTimeout(load, nextVoteDay(Date.now()) - Date.now() + 1000));
+		function onNextDay() {
+			reset = setTimeout(
+				() => {
+					load();
+					onNextDay();
+				},
+				nextVoteDay(Date.now()) - Date.now() + 1000
+			);
+		}
+		onNextDay();
 		document.addEventListener('visibilitychange', check);
 		return () => {
-			current = false;
+			latest = -1;
 			timers.forEach(clearTimeout);
+			clearTimeout(reset);
 			document.removeEventListener('visibilitychange', check);
 		};
 	}, [name]);
