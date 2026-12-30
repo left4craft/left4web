@@ -21,7 +21,7 @@ export default function HistoryPage({ expired, failed, orders, sent }) {
 			) : (
 				<Panel className="mx-auto grid w-full max-w-md gap-5">
 					{sent ? (
-						<p role="status">If that email has purchases, a link is on its way.</p>
+						<p role="status">If that email has purchases, a link is on its way. Check your junk folder.</p>
 					) : (
 						<form method="post" action="/api/history" className="l4c-form">
 							{expired && <p role="alert">That link expired. Get a new one.</p>}
