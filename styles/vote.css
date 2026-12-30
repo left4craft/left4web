@@ -3,26 +3,9 @@
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
 	gap: 12px;
 }
+/* The page counts opened sites in text. */
 .l4c-votes progress {
-	grid-column: 1 / -1;
-	margin-bottom: 8px;
-	appearance: none;
-	height: 6px;
-	background: var(--l4c-rule);
-	border: 0;
-	border-radius: 6px;
-	overflow: hidden;
-}
-.l4c-votes progress::-webkit-progress-bar {
-	background: transparent;
-}
-.l4c-votes progress::-webkit-progress-value {
-	background: var(--l4c-primary);
-	border-radius: inherit;
-}
-.l4c-votes progress::-moz-progress-bar {
-	background: var(--l4c-primary);
-	border-radius: inherit;
+	display: none;
 }
 .l4c-votes a {
 	border: 1px solid var(--l4c-stroke);
@@ -35,4 +18,69 @@
 }
 .l4c-votes a span {
 	flex-shrink: 0;
+}
+
+.vote-player {
+	display: grid;
+	gap: 4px;
+	min-width: 0;
+}
+.vote-player strong {
+	color: var(--l4c-accent);
+	font: 400 40px / 1 var(--l4c-display);
+}
+.vote-perks {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	margin: 0;
+}
+/* The rows share the height of the leaderboard beside them. */
+.vote-perks > div {
+	display: grid;
+	flex: 1;
+	grid-template-columns: 7.5em minmax(0, 1fr);
+	align-items: center;
+	gap: 16px;
+	padding-block: 12px;
+}
+.vote-perks > div + div {
+	border-top: 1px solid var(--l4c-rule);
+}
+.vote-perks dt {
+	font-weight: 700;
+	color: var(--l4c-accent);
+}
+.vote-perks dd {
+	margin: 0;
+}
+.vote-leaders {
+	display: grid;
+	gap: 12px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: place;
+}
+.vote-leaders li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+.vote-leaders li::before {
+	counter-increment: place;
+	content: counter(place);
+	width: 1.5em;
+	color: var(--l4c-muted);
+}
+.vote-leaders li > img {
+	border-radius: 6px;
+	image-rendering: pixelated;
+}
+.vote-leaders li > span {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
 }
