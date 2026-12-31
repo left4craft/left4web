@@ -25,6 +25,12 @@
 	"overrides": {
 		"@node-minify/terser": {
 			"terser": "^5.51.4"
+		},
+		"@opennextjs/cloudflare": {
+			"glob": "^15.0.20"
+		},
+		"miniflare": {
+			"ws": "^8.23.4"
 		}
 	},
 	"private": true,
