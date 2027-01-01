@@ -2,3 +2,5 @@ User-agent: *
 Disallow: /api/
 
 Sitemap: https://www.left4craft.com/sitemap.xml
+Sitemap: https://wiki.left4craft.com/sitemap.xml
+Sitemap: https://status.left4craft.com/sitemap.xml

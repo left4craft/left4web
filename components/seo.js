@@ -61,7 +61,9 @@ const utilityTitles = {
 // Keep shared previews independent of the current player.
 const utilityDescriptions = {
 	'/punishments/[[...args]]':
-		'Search Left4Craft moderation records by Minecraft username and check the dates and reasons for bans, kicks, mutes and warnings.'
+		'Search Left4Craft moderation records by Minecraft username and check the dates and reasons for bans, kicks, mutes and warnings.',
+	'/shop/history':
+		'Look up your Left4Craft purchases. Enter the email you paid with and we will send you a link to your orders that works for one hour.'
 };
 
 const website = {
