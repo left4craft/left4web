@@ -11,7 +11,7 @@ const descriptions = new Set();
 const published = [];
 
 // Crawlers that start here only learn about the other sites' sitemaps from this file.
-const robots = readFileSync('public/robots.txt', 'utf8');
+const robots = readFileSync('public/robots.txt', 'utf8').split(/\r?\n/);
 for (const site of [origin, 'https://wiki.left4craft.com', 'https://status.left4craft.com']) {
 	assert.ok(robots.includes(`Sitemap: ${site}/sitemap.xml`), `Missing ${site} sitemap in robots.txt`);
 }
