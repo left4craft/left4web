@@ -10,7 +10,11 @@ const titles = new Set();
 const descriptions = new Set();
 const published = [];
 
-assert.ok(readFileSync('public/robots.txt', 'utf8').includes(`Sitemap: ${origin}/sitemap.xml`));
+// Crawlers that start here only learn about the other sites' sitemaps from this file.
+const robots = readFileSync('public/robots.txt', 'utf8');
+for (const site of [origin, 'https://wiki.left4craft.com', 'https://status.left4craft.com']) {
+	assert.ok(robots.includes(`Sitemap: ${site}/sitemap.xml`), `Missing ${site} sitemap in robots.txt`);
+}
 assert.ok(urls.includes(`${origin}/`));
 
 for (const file of globSync('**/*.html', { cwd: folder })) {

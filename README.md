@@ -32,6 +32,12 @@ Page banners are screenshots of the server, shown with `PhotoHero`. To add one, 
 coordinates in view, then save `<name>.webp` (1920 × 800) and `<name>-small.webp` (1200 × 500) in `public/images/banners`.
 Icons come from [Lucide](https://lucide.dev), except the Discord logo from [Simple Icons](https://simpleicons.org).
 
+## Search engines
+
+`public/robots.txt` lists the sitemaps of this site, the wiki and the status page, so a crawl that starts here finds all three.
+`public/007a21589d930d4a6b16b4510a415cfe.txt` is the [IndexNow](https://www.indexnow.org) key. It is public. The wiki serves the same file. To submit changed
+pages from Ahrefs, enter the key under Crawl settings in Site Audit.
+
 ## Development
 
 ```bash
